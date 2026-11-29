@@ -1,6 +1,6 @@
 # 08　權限設定與沙盒
 
-> ★★★ 深入　｜　[← 07 Subagent 子代理](07-subagents.md)　｜　[章節首頁](README.md)　｜　下一站：[09 指令模式與 Herdr →](09-cli-run.md)
+> ★★★ 深入　｜　[← 07 Subagent 子代理](07-subagents.md)　｜　[章節首頁](./)　｜　下一站：[09 指令模式與 Herdr →](09-cli-run.md)
 
 **這一站你會學到**：控制 AI 哪些事可以直接做、哪些要先問你、哪些完全禁止，以及用終端機沙盒保護電腦安全。
 
@@ -8,7 +8,7 @@
 
 ## 開始前：建立本節練習資料夾
 
-先完成[課堂練習準備](../practice/README.md)的工具確認與教材下載，再在**一般終端機**逐行執行：
+先完成[課堂練習準備](../practice/)的工具確認與教材下載，再在**一般終端機**逐行執行：
 
 ```bash
 python3 ~/terminal-ai-course/practice/prepare.py ~/terminal-ai-labs/agy/08
@@ -199,4 +199,4 @@ MCP 請先完成 [04 的 lab-files 實作](04-config.md#5-連接外部工具mcp)
 
 ---
 
-[← 07 Subagent 子代理](07-subagents.md)　｜　[章節首頁](README.md)　｜　下一站：[09 指令模式與 Herdr →](09-cli-run.md)
+[← 07 Subagent 子代理](07-subagents.md)　｜　[章節首頁](./)　｜　下一站：[09 指令模式與 Herdr →](09-cli-run.md)

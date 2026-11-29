@@ -29,4 +29,4 @@
 | [參數速查與疑難排解](reference.md) | 所有常用參數、按鍵、常見問題 |
 | [官方 GitHub](https://github.com/charmbracelet/glow) | Glow 官方專案 |
 
-← [回到專案首頁](../README.md)
+← [回到專案首頁](../)

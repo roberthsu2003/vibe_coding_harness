@@ -1,6 +1,6 @@
 # 07　實戰情境
 
-> ★★★ 深入　｜　[← 06 Worktree 完整流程](06-worktree-lifecycle.md)　｜　[章節首頁](README.md)　｜　📚 [指令速查與疑難排解](reference.md)
+> ★★★ 深入　｜　[← 06 Worktree 完整流程](06-worktree-lifecycle.md)　｜　[章節首頁](./)　｜　📚 [指令速查與疑難排解](reference.md)
 
 **這一站你會學到**：八種用 AI 工作時常見的狀況，以及最省事的處理方式。
 
@@ -436,7 +436,7 @@ git worktree add .worktrees/feature-loss-function -b feature/loss-function
 
 > 兩個 AI 都會在 `README.md` 索引的最後加一行，第二條分支合併時很可能發生衝突。這兩行互不相關，兩行都留下就好，見 [03 站第 4 節](03-merge-conflict.md#4-處理衝突)。
 
-> 想讓主管 AI 自動完成這整套流程？見 [Herdr 動手練習第 5 關](../herdr/practice/05-parallel-worktrees/README.md)。
+> 想讓主管 AI 自動完成這整套流程？見 [Herdr 動手練習第 5 關](../herdr/practice/05-parallel-worktrees/)。
 
 ---
 

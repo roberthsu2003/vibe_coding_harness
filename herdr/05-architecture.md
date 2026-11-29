@@ -1,6 +1,6 @@
 # 05　底層原理：為什麼關掉視窗，AI 還在跑？
 
-> ★★★ 深入　｜　[← 04 實戰情境](04-scenarios.md)　｜　[章節首頁](README.md)　｜　下一站：[06 多 Agent 協同 →](06-supervisor-subagent.md)
+> ★★★ 深入　｜　[← 04 實戰情境](04-scenarios.md)　｜　[章節首頁](./)　｜　下一站：[06 多 Agent 協同 →](06-supervisor-subagent.md)
 
 **這一站你會學到**：Client／Server 架構、Daemon（背景常駐程式）、PTY（虛擬終端）三個概念。不懂也能用 Herdr，懂了會更清楚它為什麼這樣設計。
 

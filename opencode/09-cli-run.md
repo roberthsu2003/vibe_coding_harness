@@ -1,6 +1,6 @@
 # 09　指令模式與 Herdr
 
-> ★★★ 深入　｜　[← 08 權限設定](08-permissions.md)　｜　[章節首頁](README.md)　｜　下一站：[10 實戰情境 →](10-scenarios.md)
+> ★★★ 深入　｜　[← 08 權限設定](08-permissions.md)　｜　[章節首頁](./)　｜　下一站：[10 實戰情境 →](10-scenarios.md)
 
 **這一站你會學到**：不進入對話介面，直接用一行指令叫 OpenCode 做事；以及搭配 Herdr 同時跑好幾個工作。
 
@@ -8,7 +8,7 @@
 
 ## 開始前：建立本節練習資料夾
 
-先完成[課堂練習準備](../practice/README.md)的工具確認與教材下載，再在**一般終端機**逐行執行：
+先完成[課堂練習準備](../practice/)的工具確認與教材下載，再在**一般終端機**逐行執行：
 
 ```bash
 python3 ~/terminal-ai-course/practice/prepare.py ~/terminal-ai-labs/opencode/09
@@ -62,16 +62,16 @@ opencode run "請只讀 main.py，列出 TODO 註解，不修改" --format json
 > [!NOTE]
 > **斜線指令在 `opencode run` 裡沒有作用。** `opencode run "/hello 小明"` 會把這串文字原封不動送給 AI。請直接寫出你要它做的事。
 
-> 💡 搭配 [Glow](../glow/README.md) 閱讀長回答：`opencode run "說明專案架構" | glow -p`
+> 💡 搭配 [Glow](../glow/) 閱讀長回答：`opencode run "說明專案架構" | glow -p`
 
 ---
 
 ## 2. 搭配 Herdr
 
-想一邊讓 OpenCode 寫程式、一邊跑測試或看檔案，或是同時跑好幾個 OpenCode，可以搭配 [Herdr](../herdr/README.md)：
+想一邊讓 OpenCode 寫程式、一邊跑測試或看檔案，或是同時跑好幾個 OpenCode，可以搭配 [Herdr](../herdr/)：
 
 1. 在 Herdr 的窗格執行 `opencode`。
-2. 按 `prefix+v` 切出旁邊的窗格，跑測試、看 `git diff`，或開 [Yazi](../yazi/README.md) 看檔案。
+2. 按 `prefix+v` 切出旁邊的窗格，跑測試、看 `git diff`，或開 [Yazi](../yazi/) 看檔案。
 3. Herdr 的狀態燈號會顯示 OpenCode 是在工作（🟡）、等你回應（🔴），還是做完了（🟢）。
 
 （選用）安裝 Herdr 官方整合，狀態顯示會更準確：
@@ -80,7 +80,7 @@ opencode run "請只讀 main.py，列出 TODO 註解，不修改" --format json
 herdr integration install opencode
 ```
 
-> 詳細說明見 [在 Herdr 中使用 OpenCode](../herdr/opencode-integration.md)；讓主管 AI 指揮多個 OpenCode 見 [Herdr 動手練習](../herdr/practice/README.md)。
+> 詳細說明見 [在 Herdr 中使用 OpenCode](../herdr/opencode-integration.md)；讓主管 AI 指揮多個 OpenCode 見 [Herdr 動手練習](../herdr/practice/)。
 
 ---
 

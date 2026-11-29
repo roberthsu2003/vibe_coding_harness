@@ -1,6 +1,6 @@
 # 03　合併與衝突
 
-> ★★ 進階　｜　[← 02 Branch 基本流程](02-branch-basics.md)　｜　[章節首頁](README.md)　｜　下一站：[04 為什麼需要 Worktree →](04-why-worktree.md)
+> ★★ 進階　｜　[← 02 Branch 基本流程](02-branch-basics.md)　｜　[章節首頁](./)　｜　下一站：[04 為什麼需要 Worktree →](04-why-worktree.md)
 
 **這一站你會學到**：怎麼安全地合併、遇到衝突怎麼處理，以及合併完才後悔怎麼辦。
 

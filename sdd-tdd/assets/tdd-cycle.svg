@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 300" width="840" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">加上數字規則的 TDD 循環</title>
+  <desc id="desc">Red 新增缺少數字的測試並看見失敗。Green 補上規則，全部測試通過。Refactor 改用 string.digits 並重跑測試，然後挑下一項行為。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    .title { font-size: 24px; font-weight: 750; fill: #0f172a; }
+    .phase { font-size: 23px; font-weight: 750; }
+    .detail { font-size: 20px; fill: #334155; }
+    .result { font-size: 19px; font-weight: 700; }
+    .loop { font-size: 18px; font-weight: 650; fill: #475569; }
+  </style>
+
+  <rect x="1" y="1" width="838" height="298" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="24" y="41" class="title">第二輪 · 加上數字規則</text>
+
+  <g fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M271 141h22"/>
+    <path d="M547 141h22"/>
+    <path d="M696 226v20q0 16-16 16H160q-16 0-16-16v-20" stroke-dasharray="6 5"/>
+  </g>
+  <rect x="332" y="246" width="176" height="32" rx="16" fill="#f1f5f9"/>
+  <text x="420" y="268" class="loop" text-anchor="middle">挑下一項行為</text>
+
+  <g transform="translate(24 64)">
+    <rect width="240" height="154" rx="14" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="16" y="38" class="phase" fill="#9f1239">Red · 紅燈</text>
+    <text x="16" y="78" class="detail">加入缺少數字的測試</text>
+    <text x="16" y="122" class="result" fill="#9f1239">3 個測試 · 1 個失敗</text>
+  </g>
+
+  <g transform="translate(300 64)">
+    <rect width="240" height="154" rx="14" fill="#ecfdf5" stroke="#86efac"/>
+    <text x="16" y="38" class="phase" fill="#166534">Green · 綠燈</text>
+    <text x="16" y="78" class="detail">補上 0 到 9 的檢查</text>
+    <text x="16" y="122" class="result" fill="#166534">3 個測試 · 全部通過</text>
+  </g>
+
+  <g transform="translate(576 64)">
+    <rect width="240" height="154" rx="14" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="16" y="38" class="phase" fill="#1e40af">Refactor · 重構</text>
+    <text x="16" y="78" class="detail">改用 string.digits</text>
+    <text x="16" y="122" class="result" fill="#1e40af">重跑測試 · 仍全數通過</text>
+  </g>
+</svg>

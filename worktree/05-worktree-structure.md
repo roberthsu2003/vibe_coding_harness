@@ -1,6 +1,6 @@
 # 05　目錄與原理
 
-> ★ 入門　｜　[← 04 為什麼需要 Worktree](04-why-worktree.md)　｜　[章節首頁](README.md)　｜　下一站：[06 Worktree 完整流程 →](06-worktree-lifecycle.md)
+> ★ 入門　｜　[← 04 為什麼需要 Worktree](04-why-worktree.md)　｜　[章節首頁](./)　｜　下一站：[06 Worktree 完整流程 →](06-worktree-lifecycle.md)
 
 **這一站你會學到**：worktree 建議放在哪裡、為什麼要加進 `.gitignore`、它為什麼比較省空間，以及哪些東西隔離了、哪些還是共用。
 

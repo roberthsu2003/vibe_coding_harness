@@ -1,6 +1,6 @@
 # 09　指令模式與 Herdr
 
-> ★★★ 深入　｜　[← 08 權限設定與沙盒](08-permissions.md)　｜　[章節首頁](README.md)　｜　下一站：[10 實戰情境 →](10-scenarios.md)
+> ★★★ 深入　｜　[← 08 權限設定與沙盒](08-permissions.md)　｜　[章節首頁](./)　｜　下一站：[10 實戰情境 →](10-scenarios.md)
 
 **這一站你會學到**：不進入對話畫面，直接用一行指令叫 `agy` 做事（`agy -p`）；以及搭配 Herdr 同時跑好幾個工作。
 
@@ -8,7 +8,7 @@
 
 ## 開始前：建立本節練習資料夾
 
-先完成[課堂練習準備](../practice/README.md)的工具確認與教材下載，再在**一般終端機**逐行執行：
+先完成[課堂練習準備](../practice/)的工具確認與教材下載，再在**一般終端機**逐行執行：
 
 ```bash
 python3 ~/terminal-ai-course/practice/prepare.py ~/terminal-ai-labs/agy/09
@@ -65,7 +65,7 @@ git diff -- calc.py tests/test_calc.py
 | `--output-format` | | 輸出格式：`text`（預設）、`json` 或 `stream-json` |
 | `--print-timeout` | | 設定最長等待時間（例如 `300s`） |
 
-> 💡 **搭配 [Glow](../glow/README.md) 閱讀排版好的長回答**：
+> 💡 **搭配 [Glow](../glow/) 閱讀排版好的長回答**：
 > ```bash
 > agy -p "說明這個專案的架構" | glow -p
 > ```
@@ -76,12 +76,12 @@ Orchestrator 的方案與模型分工見 [01 模型選擇教學](01-install.md#o
 
 ## 2. 搭配 Herdr 多工開發
 
-AI 在改程式或跑測試時通常要花一點時間。搭配終端機多工工具 [Herdr](../herdr/README.md)，你可以把畫面切開，一邊讓 `agy` 工作，一邊看測試結果或瀏覽檔案：
+AI 在改程式或跑測試時通常要花一點時間。搭配終端機多工工具 [Herdr](../herdr/)，你可以把畫面切開，一邊讓 `agy` 工作，一邊看測試結果或瀏覽檔案：
 
 1. 在 Herdr 的左側窗格執行 `agy` 寫程式。
 2. 按 `prefix+v` 切出右邊的窗格，再按 `prefix+s` 上下切開：
    - **右上窗格**：跑 `python3 -m unittest discover -s tests -v` 或啟動本地伺服器，隨時看結果。
-   - **右下窗格**：開 [Yazi](../yazi/README.md) 看 AI 改了哪些檔案，或跑 `git status`。
+   - **右下窗格**：開 [Yazi](../yazi/) 看 AI 改了哪些檔案，或跑 `git status`。
 3. 看一眼 Herdr 的狀態燈號，就能知道 `agy` 是在工作（🟡）、等你同意權限（🔴），還是已經做完了（🟢）。
 
 ```text
@@ -94,9 +94,9 @@ AI 在改程式或跑測試時通常要花一點時間。搭配終端機多工�
 +-----------------------+-----------------------+
 ```
 
-如果要同時做好幾個新功能，還可以搭配 [Git Worktree](../worktree/README.md)，在 Herdr 的不同分頁各開一個 `agy`，讓多個 AI 同時動工互不干擾！
+如果要同時做好幾個新功能，還可以搭配 [Git Worktree](../worktree/)，在 Herdr 的不同分頁各開一個 `agy`，讓多個 AI 同時動工互不干擾！
 
-> 詳細操作請見 [Herdr 教材](../herdr/README.md)。
+> 詳細操作請見 [Herdr 教材](../herdr/)。
 
 ---
 
@@ -116,4 +116,4 @@ AI 在改程式或跑測試時通常要花一點時間。搭配終端機多工�
 
 ---
 
-[← 08 權限設定與沙盒](08-permissions.md)　｜　[章節首頁](README.md)　｜　下一站：[10 實戰情境 →](10-scenarios.md)
+[← 08 權限設定與沙盒](08-permissions.md)　｜　[章節首頁](./)　｜　下一站：[10 實戰情境 →](10-scenarios.md)

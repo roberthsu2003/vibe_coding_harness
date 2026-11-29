@@ -1,6 +1,6 @@
 # 07　Subagent 子代理
 
-> ★★★ 深入　｜　[← 06 AGENTS.md](06-agents-md.md)　｜　[章節首頁](README.md)　｜　下一站：[08 權限設定 →](08-permissions.md)
+> ★★★ 深入　｜　[← 06 AGENTS.md](06-agents-md.md)　｜　[章節首頁](./)　｜　下一站：[08 權限設定 →](08-permissions.md)
 
 **這一站你會學到**：主代理和子代理的差別、怎麼呼叫子代理，以及自訂專屬的子代理。
 
@@ -8,7 +8,7 @@
 
 ## 開始前：建立本節練習資料夾
 
-先完成[課堂練習準備](../practice/README.md)的工具確認與教材下載，再在**一般終端機**逐行執行：
+先完成[課堂練習準備](../practice/)的工具確認與教材下載，再在**一般終端機**逐行執行：
 
 ```bash
 python3 ~/terminal-ai-course/practice/prepare.py ~/terminal-ai-labs/opencode/07
@@ -111,7 +111,7 @@ mode: subagent
 2. 將範例一完整存成 `.opencode/agents/reviewer.md`，輸入 `/reload`，打 `@rev`，確認選單右邊標示 agent。範例模型若無法使用，刪除 `model` 欄位以沿用目前可用模型。
 3. 先在 Build 送出 `請在 calc.py 的 divide 上方加上一句註解「除法練習」，不改邏輯。`，製造可供審查的差異。
 4. 送出 `@reviewer 請審查目前 git diff 與 calc.py，檢查除以零的邊界問題，只回報不修改。`。**驗收**：報告指出零除數風險，`git diff -- calc.py` 仍只有剛才那句註解。
-5. 將範例二存成 `.opencode/agents/tester.md`。先依[練習準備](../practice/README.md)安裝 uv，再於本章終端機執行 `uv sync`。輸入 `/reload`，送出：
+5. 將範例二存成 `.opencode/agents/tester.md`。先依[練習準備](../practice/)安裝 uv，再於本章終端機執行 `uv sync`。輸入 `/reload`，送出：
 
 ```text
 @tester 請只在 tests/test_auth.py 補上帳號與密碼為空字串時應登入失敗的測試，不改 src/，執行 uv run pytest tests/，全部通過後回報測試數。

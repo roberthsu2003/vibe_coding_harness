@@ -1,6 +1,6 @@
 # 02　基本操作
 
-> ★ 入門　｜　[← 01 安裝與登入](01-install.md)　｜　[章節首頁](README.md)　｜　下一站：[03 斜線指令 →](03-slash-commands.md)
+> ★ 入門　｜　[← 01 安裝與登入](01-install.md)　｜　[章節首頁](./)　｜　下一站：[03 斜線指令 →](03-slash-commands.md)
 
 **這一站你會學到**：啟動與離開 agy、四種輸入方式、執行模式，以及常用快捷鍵。
 
@@ -8,7 +8,7 @@
 
 ## 開始前：建立本節練習資料夾
 
-先完成[課堂練習準備](../practice/README.md)的工具確認與教材下載，再在**一般終端機**逐行執行：
+先完成[課堂練習準備](../practice/)的工具確認與教材下載，再在**一般終端機**逐行執行：
 
 ```bash
 python3 ~/terminal-ai-course/practice/prepare.py ~/terminal-ai-labs/agy/02
@@ -153,4 +153,4 @@ python3 -m unittest discover -s tests -v
 
 ---
 
-[← 01 安裝與登入](01-install.md)　｜　[章節首頁](README.md)　｜　下一站：[03 斜線指令 →](03-slash-commands.md)
+[← 01 安裝與登入](01-install.md)　｜　[章節首頁](./)　｜　下一站：[03 斜線指令 →](03-slash-commands.md)

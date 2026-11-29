@@ -1,6 +1,6 @@
 # 06　離開時切換目錄
 
-> ★★★ 深入　｜　[← 05 搭配 AI 與 Herdr](05-ai-workflow.md)　｜　[章節首頁](README.md)　｜　📚 [快捷鍵總表與疑難排解](reference.md)
+> ★★★ 深入　｜　[← 05 搭配 AI 與 Herdr](05-ai-workflow.md)　｜　[章節首頁](./)　｜　📚 [快捷鍵總表與疑難排解](reference.md)
 
 **這一站你會學到**：讓 Yazi 變成「找資料夾的工具」——在 Yazi 裡走到某個資料夾，離開後終端機就停在那裡。
 

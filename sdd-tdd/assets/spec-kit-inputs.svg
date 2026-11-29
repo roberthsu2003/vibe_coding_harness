@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 246" width="840" height="246" role="img" aria-labelledby="title desc">
+  <title id="title">GitHub Spec Kit 的兩個輸入位置</title>
+  <desc id="desc">在一般終端機建立專案、切換到專案目錄並啟動 agent，再在對話框使用 Antigravity CLI 的 /speckit-specify 或 OpenCode 的 /speckit.specify。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    .title { font-size: 25px; font-weight: 750; fill: #0f172a; }
+    .command { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 19px; fill: #0f172a; }
+    .detail { font-size: 18px; fill: #475569; }
+    .agent { font-size: 18px; font-weight: 650; fill: #4c1d95; }
+    .separator { font-weight: 800; fill: #7e22ce; }
+  </style>
+
+  <rect x="1" y="1" width="838" height="244" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <path d="M396 123h48" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <g transform="translate(24 24)">
+    <rect width="360" height="198" rx="14" fill="#fff" stroke="#cbd5e1"/>
+    <text x="18" y="39" class="title">一般終端機</text>
+    <path d="M18 56h324" stroke="#cbd5e1"/>
+    <text x="18" y="88" class="command">specify init …</text>
+    <text x="230" y="88" class="detail">初始化專案</text>
+    <text x="18" y="125" class="command">cd …</text>
+    <text x="230" y="125" class="detail">進入專案目錄</text>
+    <text x="18" y="162" class="command">agy</text>
+    <text x="62" y="162" class="detail">或</text>
+    <text x="89" y="162" class="command">opencode</text>
+    <text x="230" y="162" class="detail">啟動 agent</text>
+  </g>
+
+  <g transform="translate(456 24)">
+    <rect width="360" height="198" rx="14" fill="#fff" stroke="#d8b4fe"/>
+    <text x="18" y="39" class="title">Agent 對話框</text>
+    <path d="M18 56h324" stroke="#ddd6fe"/>
+    <text x="18" y="84" class="agent">Antigravity CLI</text>
+    <text x="18" y="109" class="command">/speckit<tspan class="separator">-</tspan>specify</text>
+    <text x="18" y="151" class="agent">OpenCode</text>
+    <text x="18" y="176" class="command">/speckit<tspan class="separator">.</tspan>specify</text>
+  </g>
+</svg>

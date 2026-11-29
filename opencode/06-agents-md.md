@@ -1,6 +1,6 @@
 # 06　AGENTS.md 專案規則
 
-> ★★ 進階　｜　[← 05 Skill 配置](05-skills.md)　｜　[章節首頁](README.md)　｜　下一站：[07 Subagent 子代理 →](07-subagents.md)
+> ★★ 進階　｜　[← 05 Skill 配置](05-skills.md)　｜　[章節首頁](./)　｜　下一站：[07 Subagent 子代理 →](07-subagents.md)
 
 **這一站你會學到**：用 `AGENTS.md` 告訴 AI 這個專案的規矩，讓它照你的方式工作。
 
@@ -8,7 +8,7 @@
 
 ## 開始前：建立本節練習資料夾
 
-先完成[課堂練習準備](../practice/README.md)的工具確認與教材下載，再在**一般終端機**逐行執行：
+先完成[課堂練習準備](../practice/)的工具確認與教材下載，再在**一般終端機**逐行執行：
 
 ```bash
 python3 ~/terminal-ai-course/practice/prepare.py ~/terminal-ai-labs/opencode/06
@@ -137,7 +137,7 @@ mkdir -p docs/規範
 
 想測試全域規則時，備份既有 `~/.config/opencode/AGENTS.md`，追加「一律用繁體中文回覆」，再從另一個空資料夾啟動 OpenCode，送出 `Explain coding agents in one sentence.`。**驗收**：使用繁體中文回答；練完移除本次追加的規則，還原原內容。
 
-想套用第 3 節的 uv 範本，先依[練習準備](../practice/README.md)安裝 uv，在本章資料夾執行 `uv sync`，再讓 AI 執行 `uv run pytest tests/`，應 4 個測試通過；`broken/` 為另一道修復題，不在本次測試範圍。
+想套用第 3 節的 uv 範本，先依[練習準備](../practice/)安裝 uv，在本章資料夾執行 `uv sync`，再讓 AI 執行 `uv run pytest tests/`，應 4 個測試通過；`broken/` 為另一道修復題，不在本次測試範圍。
 
 ## ✅ 自我檢查
 

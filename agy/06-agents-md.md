@@ -1,6 +1,6 @@
 # 06　專案規範與規則
 
-> ★★ 進階　｜　[← 05 Skill 配置](05-skills.md)　｜　[章節首頁](README.md)　｜　下一站：[07 Subagent 子代理 →](07-subagents.md)
+> ★★ 進階　｜　[← 05 Skill 配置](05-skills.md)　｜　[章節首頁](./)　｜　下一站：[07 Subagent 子代理 →](07-subagents.md)
 
 **這一站你會學到**：用 `AGENTS.md` 與專案規則（Rules）告訴 AI 這個專案的規矩，並透過實際小範例親眼驗證 AI 真的有照做。
 
@@ -8,7 +8,7 @@
 
 ## 開始前：建立本節練習資料夾
 
-先完成[課堂練習準備](../practice/README.md)的工具確認與教材下載，再在**一般終端機**逐行執行：
+先完成[課堂練習準備](../practice/)的工具確認與教材下載，再在**一般終端機**逐行執行：
 
 ```bash
 python3 ~/terminal-ai-course/practice/prepare.py ~/terminal-ai-labs/agy/06
@@ -228,7 +228,7 @@ globs: ["docs/**/*.md"]
 
 - **第 2 節規則題**：在本章資料夾建立 `AGENTS.md` 後，離開再啟動 agy，送出折扣任務。接著輸入 `請用 Python 內建 unittest 撰寫 test_discount.py，確認原價 100、打八折的結果是 80，並執行 python3 -m unittest test_discount -v。`。**驗收**：檔案有型別標註與中文 docstring、測試顯示 `OK`、回覆有指定結尾。回覆格式若不符，檢查規則是否正確存檔與載入，再重開對話測試。
 - **第 3 節自動產生題**：先把第 2 節的 `AGENTS.md` 改名為 `AGENTS.manual.md`，再送出掃描提示詞。**驗收**：新產生的規則應記錄 README 內的 unittest 指令。沒有安裝 uv 時，不應臆造專案一定依賴 uv。
-- **第 4 節 uv 範本題**：先依[練習準備](../practice/README.md)安裝 uv，在本章終端機執行 `uv sync`，再套用範本。送出 `請依專案規則執行測試與 Ruff 檢查；若有格式問題，修好後再重跑。`。**驗收**：`uv run pytest tests/` 與 `uv run ruff check .` 通過。`broken/` 是另一道故意出錯的題，請在本次 pytest 指令排除它。
+- **第 4 節 uv 範本題**：先依[練習準備](../practice/)安裝 uv，在本章終端機執行 `uv sync`，再套用範本。送出 `請依專案規則執行測試與 Ruff 檢查；若有格式問題，修好後再重跑。`。**驗收**：`uv run pytest tests/` 與 `uv run ruff check .` 通過。`broken/` 是另一道故意出錯的題，請在本次 pytest 指令排除它。
 - **glob 規則題**：先執行 `mkdir -p .agents/rules docs`，依第 5 節內容存成 `docs-style.md`，重新啟動後送出建立簡介的提示詞。**驗收**：`cat docs/intro.md` 可看到「## 學習目標」與至少一個 GitHub Alert。
 - **Hook 題**：執行 `mkdir -p .agents`，將完整 JSON 存成 `.agents/hooks.json`，重新啟動 agy，在 `/hooks` 確認已載入，再送出 `請實際執行 python3 main.py，回報輸出。`。**驗收**：程式輸出與 Hook 提醒都出現。將範例換成停用版本、重新啟動並再做一次，應不再出現 Hook 提醒；刪除 `my-check-hook` 後再次啟動，`/hooks` 不再列出它。
 
@@ -254,4 +254,4 @@ AI 回答「使用 `uv add` 安裝、用 `uv run pytest tests/` 跑測試」，�
 
 ---
 
-[← 05 Skill 配置](05-skills.md)　｜　[章節首頁](README.md)　｜　下一站：[07 Subagent 子代理 →](07-subagents.md)
+[← 05 Skill 配置](05-skills.md)　｜　[章節首頁](./)　｜　下一站：[07 Subagent 子代理 →](07-subagents.md)

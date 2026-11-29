@@ -1,6 +1,6 @@
 # 準備篇：開始練習前要先會的事
 
-> 🎯 開始練習前　｜　[關卡地圖](README.md)　｜　[第 0 關 →](00-panes/README.md)　｜　⏱ 約 20 分鐘（只需做一次）
+> 🎯 開始練習前　｜　[關卡地圖](./)　｜　[第 0 關 →](00-panes/)　｜　⏱ 約 20 分鐘（只需做一次）
 
 這組練習裡，你只需要用中文說出需求，其他事都由 AI 處理。但要讓 AI 順利工作，你得先做好兩件事：
 
@@ -27,7 +27,7 @@
 安裝方式：
 
 - Herdr：見 [01 安裝與啟動](../01-install.md)。
-- OpenCode：見 [OpenCode 操作指南](../../opencode/README.md)。
+- OpenCode：見 [OpenCode 操作指南](../../opencode/)。
 - uv：`curl -LsSf https://astral.sh/uv/install.sh | sh`
 - Git、Python：macOS 可用 `brew install git python`。
 
@@ -212,4 +212,4 @@ Run this command?
 - [ ] 知道執行 `herdr` 指令的確認畫面要選 2
 - [ ] 知道任務卡出現時，要先讀過再回覆「好，開始」
 
-全部打勾 → 前往 [第 0 關：認識窗格](00-panes/README.md)
+全部打勾 → 前往 [第 0 關：認識窗格](00-panes/)

@@ -1,6 +1,6 @@
 # 04　環境配置
 
-> ★★ 進階　｜　[← 03 斜線指令](03-slash-commands.md)　｜　[章節首頁](README.md)　｜　下一站：[05 Skill 配置 →](05-skills.md)
+> ★★ 進階　｜　[← 03 斜線指令](03-slash-commands.md)　｜　[章節首頁](./)　｜　下一站：[05 Skill 配置 →](05-skills.md)
 
 **這一站你會學到**：`agy` 的設定檔放在哪裡、三種修改設定並立刻驗證的方法、如何用 `AGENTS.md` 或 `GEMINI.md` 設定跨專案生效的全域個人規則，以及如何連接、驗證與移除 MCP 外部工具。
 
@@ -10,7 +10,7 @@
 
 ## 開始前：建立本節練習資料夾
 
-先完成[課堂練習準備](../practice/README.md)的工具確認與教材下載，再在**一般終端機**逐行執行：
+先完成[課堂練習準備](../practice/)的工具確認與教材下載，再在**一般終端機**逐行執行：
 
 ```bash
 python3 ~/terminal-ai-course/practice/prepare.py ~/terminal-ai-labs/agy/04
@@ -356,4 +356,4 @@ agy mcp list
 
 ---
 
-[← 03 斜線指令](03-slash-commands.md)　｜　[章節首頁](README.md)　｜　下一站：[05 Skill 配置 →](05-skills.md)
+[← 03 斜線指令](03-slash-commands.md)　｜　[章節首頁](./)　｜　下一站：[05 Skill 配置 →](05-skills.md)

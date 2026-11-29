@@ -1,6 +1,6 @@
 # 01　安裝與登入
 
-> ★ 入門　｜　[章節首頁](README.md)　｜　下一站：[02 基本操作 →](02-basics.md)
+> ★ 入門　｜　[章節首頁](./)　｜　下一站：[02 基本操作 →](02-basics.md)
 
 **這一站你會學到**：安裝 Antigravity CLI (`agy`)、完成第一次啟動與登入，以及查看和切換模型。
 
@@ -41,7 +41,7 @@ agy --version
 
 ## 開始前：建立本節練習資料夾
 
-先完成[課堂練習準備](../practice/README.md)的工具確認與教材下載，再在**一般終端機**逐行執行：
+先完成[課堂練習準備](../practice/)的工具確認與教材下載，再在**一般終端機**逐行執行：
 
 ```bash
 python3 ~/terminal-ai-course/practice/prepare.py ~/terminal-ai-labs/agy/01
@@ -171,4 +171,4 @@ agy update
 
 ---
 
-[← 章節首頁](README.md)　｜　下一站：[02 基本操作 →](02-basics.md)
+[← 章節首頁](./)　｜　下一站：[02 基本操作 →](02-basics.md)

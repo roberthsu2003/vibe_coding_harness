@@ -8,7 +8,7 @@
 
 ## 開始前：建立本節練習資料夾
 
-先完成[課堂練習準備](../../practice/README.md)的工具確認與教材下載，再在**一般終端機**逐行執行：
+先完成[課堂練習準備](../../practice/)的工具確認與教材下載，再在**一般終端機**逐行執行：
 
 ```bash
 python3 ~/terminal-ai-course/practice/prepare.py ~/terminal-ai-labs/opencode/03-d
@@ -90,7 +90,7 @@ opencode
 /worktrees
 ```
 
-- **結果**：列出這個專案的 Git Worktree（按 `Ctrl+A` 新增、`Ctrl+D` 刪除）。Worktree 的概念與用法請見 [Branch 與 Worktree](../../worktree/README.md)。
+- **結果**：列出這個專案的 Git Worktree（按 `Ctrl+A` 新增、`Ctrl+D` 刪除）。Worktree 的概念與用法請見 [Branch 與 Worktree](../../worktree/)。
 
 ---
 

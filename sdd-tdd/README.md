@@ -17,6 +17,8 @@
 
 ## 學習路線
 
+![三站學習路線：先用 SDD 寫規格，再用 TDD 寫測試與程式，最後用 Spec Kit 重做並驗收](assets/learning-path.svg)
+
 | 站 | 主題 | 難度 | 你會學到 |
 | :---: | :--- | :---: | :--- |
 | 01 | [SDD：先寫出可驗收的規格](01-sdd.md) | ★ | 釐清「密碼夠強」的意思，從 `spec.md` 寫出實作計畫和任務 |
@@ -34,6 +36,6 @@
 | :--- | :--- |
 | [GitHub Spec Kit](https://github.com/github/spec-kit) | 規格驅動開發工具組與官方範本 |
 | [Canon TDD](https://newsletter.kentbeck.com/p/canon-tdd) | Kent Beck 說明如何挑選測試案例、逐一實作與重構 |
-| [Herdr 第 3 關：測試當裁判](../herdr/practice/03-test-loop/README.md) | 練習讓 AI 根據失敗的測試修正程式 |
+| [Herdr 第 3 關：測試當裁判](../herdr/practice/03-test-loop/) | 練習讓 AI 根據失敗的測試修正程式 |
 
-← [回到專案首頁](../README.md#教材總覽)
+← [回到專案首頁](../#教材總覽)

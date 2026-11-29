@@ -59,4 +59,4 @@ cd ~/terminal-ai-labs/agy/02-retry
 
 練完先停止背景服務、排程或代理，離開 AI 工具。作業可交「輸入內容、成果檔案、驗收畫面」；不要附帳號憑證。想刪掉練習成果時，在檔案總管移除對應的單一章節資料夾即可。
 
-← [agy 教材](../agy/README.md)　｜　[OpenCode 教材](../opencode/README.md)
+← [agy 教材](../agy/)　｜　[OpenCode 教材](../opencode/)

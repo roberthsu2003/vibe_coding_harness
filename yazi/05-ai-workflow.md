@@ -1,6 +1,6 @@
 # 05　搭配 AI 與 Herdr
 
-> ★★★ 深入　｜　[← 04 搜尋與跳轉](04-search.md)　｜　[章節首頁](README.md)　｜　下一站：[06 離開時切換目錄 →](06-cwd-on-exit.md)
+> ★★★ 深入　｜　[← 04 搜尋與跳轉](04-search.md)　｜　[章節首頁](./)　｜　下一站：[06 離開時切換目錄 →](06-cwd-on-exit.md)
 
 **這一站你會學到**：讓 AI 寫程式時，用 Yazi 在旁邊即時查看成果、把檔案路徑交給 AI。
 
@@ -26,7 +26,7 @@
 4. 在右邊的窗格執行 `yazi`。
 5. 左邊交代 AI 工作，右邊隨時看檔案；用 `prefix+h` / `prefix+l` 在左右窗格之間切換。
 
-> Herdr 的操作見 [Herdr 章節](../herdr/README.md)。
+> Herdr 的操作見 [Herdr 章節](../herdr/)。
 
 ---
 
@@ -46,7 +46,7 @@ AI 說它改了 5 個檔案。切到 Yazi 窗格，用 `j` / `k` 掃過那些檔
 
 ### 情境 C：找不到 `.env` 或 `.worktrees/`
 
-按 `.` 顯示隱藏檔。在 Git worktree 開發時，用這招進入 `.worktrees/` 查看各分支的成果（見 [Branch 與 Worktree 章節](../worktree/README.md)）。
+按 `.` 顯示隱藏檔。在 Git worktree 開發時，用這招進入 `.worktrees/` 查看各分支的成果（見 [Branch 與 Worktree 章節](../worktree/)）。
 
 ---
 

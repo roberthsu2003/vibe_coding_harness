@@ -1,6 +1,6 @@
 # 02　TDD：用測試推動實作
 
-> ★★ 進階　｜　[← 01 先寫出可驗收的規格](01-sdd.md)　｜　[章節首頁](README.md)　｜　[03 GitHub Spec Kit →](03-spec-kit.md)
+> ★★ 進階　｜　[← 01 先寫出可驗收的規格](01-sdd.md)　｜　[章節首頁](./)　｜　[03 GitHub Spec Kit →](03-spec-kit.md)
 
 **這一站你會學到**如何把 `spec.md` 裡的驗收案例改寫成自動化測試，透過 **Red → Green → Refactor** 完成密碼檢查函式。[Kent Beck 的 TDD 說明](https://newsletter.kentbeck.com/p/canon-tdd)
 
@@ -72,6 +72,8 @@ def is_valid_password(password: str) -> bool:
 
 ## 2. 第二輪：要求至少一個半形數字
 
+![第二輪的 TDD 循環：少了數字的測試先失敗，補規則後 3 個測試都通過，重構後再跑一次，接著挑下一項行為](assets/tdd-cycle.svg)
+
 **Red**。在同一個測試類別加入 AC-05 的方法。它有 8 個字元，也有大小寫英文字母，唯獨缺少數字。再跑測試，預期 3 個測試中有 1 個失敗。
 
 ```python
@@ -126,4 +128,4 @@ def is_valid_password(password: str) -> bool:
 2. 對照[完成版函式](examples/password_check.py)和[完成版測試](examples/test_password_check.py)，找出每個驗收案例對應的測試。也可以從教材根目錄執行 `python3 -m unittest discover -s sdd-tdd/examples -v`，直接跑完成版。
 3. 想練習需求變更時，先在 `spec.md` 把長度調成至少 10 個字元，更新受影響的邊界案例，再觀察新測試如何指出要改的地方。
 
-[← 上一站：SDD](01-sdd.md)　｜　[章節首頁](README.md)　｜　[下一站：GitHub Spec Kit →](03-spec-kit.md)
+[← 上一站：SDD](01-sdd.md)　｜　[章節首頁](./)　｜　[下一站：GitHub Spec Kit →](03-spec-kit.md)

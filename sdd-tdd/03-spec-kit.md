@@ -1,6 +1,6 @@
 # 03　GitHub Spec Kit：從規格做到驗收
 
-> ★★ 進階　｜　[← 02 用測試推動實作](02-tdd.md)　｜　[章節首頁](README.md)
+> ★★ 進階　｜　[← 02 用測試推動實作](02-tdd.md)　｜　[章節首頁](./)
 
 **這一站你會學到**如何用 Antigravity CLI（agy）或 OpenCode，讓 GitHub Spec Kit 依序產出規格、實作計畫和任務清單，再把第 02 站的 TDD 循環放進實作步驟。[GitHub Spec Kit](https://github.com/github/spec-kit)
 
@@ -8,7 +8,7 @@
 
 ## 開始前：安裝 Spec Kit 並建立練習專案
 
-本節另開 `spec-kit-password` 專案，用相同題目練習 Spec Kit 的工作流程。先確認 `uv` 已安裝，並選擇一套能正常連線的 agent。Antigravity CLI 的 Spec Kit Skills 需要 `agy` v1.0.0 以上。[課堂練習準備](../practice/README.md) · [Antigravity 整合說明](https://github.github.com/spec-kit/integrations/agy.html)
+本節另開 `spec-kit-password` 專案，用相同題目練習 Spec Kit 的工作流程。先確認 `uv` 已安裝，並選擇一套能正常連線的 agent。Antigravity CLI 的 Spec Kit Skills 需要 `agy` v1.0.0 以上。[課堂練習準備](../practice/) · [Antigravity 整合說明](https://github.github.com/spec-kit/integrations/agy.html)
 
 先在**一般終端機**執行：
 
@@ -40,6 +40,8 @@ opencode
 ## 1. 看懂兩套工具的指令
 
 下表的斜線指令都輸入在 **agent 的對話框**。每一步完成後，先看產出的檔案或回報，再進到下一步。[Antigravity 整合](https://github.github.com/spec-kit/integrations/agy.html) · [OpenCode 整合](https://github.github.com/spec-kit/integrations/opencode.html)
+
+![操作位置：用一般終端機初始化專案並啟動 agent，再到對話框輸入斜線指令。Antigravity CLI 用 /speckit-specify，OpenCode 用 /speckit.specify](assets/spec-kit-inputs.svg)
 
 | 步驟 | Antigravity CLI | OpenCode | 要檢查什麼 |
 | :--- | :--- | :--- | :--- |
@@ -103,4 +105,4 @@ python3 -m unittest -v
 | 測試顯示 `OK`，但案例數偏少 | 對照七個驗收案例與測試名稱，找出未覆蓋的條件。`Ran 0 tests` 時，先檢查目前目錄與 `test_password_check.py` 檔名 |
 | AI 回報「完成」，想自己確認 | 打開 `spec.md`、`plan.md`、`tasks.md`，再從一般終端機看實際的測試輸出 |
 
-[← 上一站：TDD](02-tdd.md)　｜　[章節首頁](README.md)　｜　[回到教材總覽](../README.md#教材總覽)
+[← 上一站：TDD](02-tdd.md)　｜　[章節首頁](./)　｜　[回到教材總覽](../#教材總覽)

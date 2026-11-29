@@ -1,14 +1,14 @@
 # 10　實戰情境
 
-> ★★ 進階　｜　[← 09 指令模式與 Herdr](09-cli-run.md)　｜　[章節首頁](README.md)　｜　📚 [維護指令與疑難排解](reference.md)
+> ★★ 進階　｜　[← 09 指令模式與 Herdr](09-cli-run.md)　｜　[章節首頁](./)　｜　📚 [維護指令與疑難排解](reference.md)
 
-**這一站你會學到**：AI 做到一半想補充、改壞了想退回、對話太長變慢時怎麼辦，以及怎麼用「目標、範圍、驗收」把需求說清楚。
+**這一站你會學到**如何在執行中補充訊息、復原改動、壓縮對話，以及用 `/goal` 修復失敗的測試。
 
 ---
 
 ## 開始前：建立本節練習資料夾
 
-先完成[課堂練習準備](../practice/README.md)的工具確認與教材下載，再在**一般終端機**逐行執行：
+先完成[課堂練習準備](../practice/)的工具確認與教材下載，再在**一般終端機**逐行執行：
 
 ```bash
 python3 ~/terminal-ai-course/practice/prepare.py ~/terminal-ai-labs/agy/10
@@ -74,7 +74,7 @@ agy
 3. 如果覺得還是原本自駕版比較好，輸入 **`/resume`** 就能切換回原本的對話繼續。
 
 > [!WARNING]
-> `/fork` 只會複製**對話紀錄**，不會複製你的程式碼檔案。如果要連檔案一起隔開，請搭配 [Git 分支或 Worktree](../worktree/README.md)。
+> `/fork` 只會複製**對話紀錄**，不會複製你的程式碼檔案。如果要連檔案一起隔開，請搭配 [Git 分支或 Worktree](../worktree/)。
 
 ---
 
@@ -141,42 +141,17 @@ cd ..
 
 完成後在一般終端機重跑同樣測試，應 3 題 `OK`；執行 `git diff -- broken/test_calc.py` 應無輸出。
 
-### 自己寫一段可驗收的任務
+### 用 `/diff` 檢查新增的測試
 
 使用已附的登入素材，送出：
 
 ```text
-目標：補齊課堂登入函式的測試。
-範圍：只修改 tests/test_auth.py，不改 src/。
-驗收：新增帳號為空、密碼為空兩個案例，兩者都應回傳 False；執行 python3 -m unittest discover -s tests -v，全部通過後回報測試數。
+請在 tests/test_auth.py 加入空帳號與空密碼兩個測試，預期都回傳 False。只改這個測試檔，並執行 python3 -m unittest discover -s tests -v。
 ```
 
-**驗收**：測試至少 6 題全部通過，`git diff -- src/` 無改動。
+輸入 `/diff`，確認改動只出現在 `tests/test_auth.py`，並檢查兩個測試的預期結果。
 
-## 把需求說清楚：目標、範圍、驗收
-
-跟 AI 交代任務時，不用寫得像論文一樣長，只要在心裡確認這三件事：
-
-| 要素 | 問自己一句話 | 範例 |
-| :--- | :--- | :--- |
-| **目標（Goal）** | 要做什麼？ | 補齊登入函式的測試 |
-| **範圍（Scope）** | 改哪裡？哪裡不能動？ | 只改 `tests/test_auth.py`，不要動 `src/` |
-| **驗收（Verification）** | 怎樣算做完？ | 執行 `python3 -m unittest discover -s tests -v` 全部通過 |
-
-**合起來就是一段清楚好懂的指示：**
-
-```text
-請幫課堂登入函式補上空輸入的測試。
-範圍：
-- 只修改 tests/test_auth.py
-- 不修改 src/ 的程式碼
-驗收：
-- 新增空帳號、空密碼兩種測試，都應回傳 False
-- 執行 python3 -m unittest discover -s tests -v，確認全部通過
-```
-
-> [!TIP]
-> 一開始想不清楚細節也沒關係！可以用 **`/grill-me 我想做...`**，讓 AI 主動一個一個問題訪問你，幫你把需求釐清。
+**驗收**。在一般終端機執行 `python3 -m unittest discover -s tests -v`，至少 6 個測試應全部通過，`git diff -- src/` 應無輸出。
 
 ---
 
@@ -184,10 +159,10 @@ cd ..
 
 - [ ] 知道 `Ctrl+C`、`/btw`、`/rewind`、`/compact`、`/clear` 各在什麼時候用
 - [ ] 用 `/plan` 看過一次 AI 的計畫，確認後再讓它執行
-- [ ] 能用「目標、範圍、驗收」三要素寫出一個清楚的任務指示
+- [ ] 用 `/diff` 核對新增的測試
 
 > 🎉 恭喜完成 `agy` 全部 10 站！平常使用遇到小問題時，隨時可以回來查閱 [維護指令與疑難排解](reference.md)。
 
 ---
 
-[← 09 指令模式與 Herdr](09-cli-run.md)　｜　[章節首頁](README.md)　｜　📚 [維護指令與疑難排解](reference.md)
+[← 09 指令模式與 Herdr](09-cli-run.md)　｜　[章節首頁](./)　｜　📚 [維護指令與疑難排解](reference.md)

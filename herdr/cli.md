@@ -1,6 +1,6 @@
 # 📚 參考：CLI 指令與疑難排解
 
-> [章節首頁](README.md)　｜　相關：[06 多 Agent 協同](06-supervisor-subagent.md)、[07 動手練習](practice/README.md)
+> [章節首頁](./)　｜　相關：[06 多 Agent 協同](06-supervisor-subagent.md)、[07 動手練習](practice/)
 
 本頁指令以 herdr 0.9.3 實測為準。版本不同時，以本機 `herdr --help` 與各指令群組的說明為準（例如執行 `herdr pane`、`herdr agent`）。
 

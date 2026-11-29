@@ -35,4 +35,4 @@
 | [快捷鍵總表與疑難排解](reference.md) | 所有常用按鍵、常見問題 |
 | [官方文件](https://yazi-rs.github.io/docs/quick-start) | Yazi 官方網站 |
 
-← [回到專案首頁](../README.md)
+← [回到專案首頁](../)

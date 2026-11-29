@@ -1,6 +1,6 @@
 # Herdr Desktop 與 Herdr CLI 差異比較
 
-> [章節首頁](README.md)　｜　相關：[01 安裝與第一次啟動](01-install.md)、[CLI 指令與疑難排解](cli.md)
+> [章節首頁](./)　｜　相關：[01 安裝與第一次啟動](01-install.md)、[CLI 指令與疑難排解](cli.md)
 
 Herdr 推出了全新的原生桌面應用程式 **Herdr Desktop（Herdr App）**。本教材第 01～07 站與實作練習以終端機版的 **Herdr CLI（TUI）** 為主，這頁幫你快速看懂兩者的差別，並選擇適合你的版本。
 
@@ -31,7 +31,7 @@ Herdr 推出了全新的原生桌面應用程式 **Herdr Desktop（Herdr App）*
 - **選 Herdr CLI（Herdr TUI）**，如果你：
   - 習慣在純終端機（例如 iTerm2、Ghostty、Alacritty、VS Code 內建終端機）裡工作。
   - 常在沒有桌面環境的遠端 Linux 伺服器上開發。
-  - 要跟著本教材的 **[01～07 站與實作練習](practice/README.md)** 一步步操作 `herdr` 指令。
+  - 要跟著本教材的 **[01～07 站與實作練習](practice/)** 一步步操作 `herdr` 指令。
 
 ---
 
@@ -60,5 +60,5 @@ Herdr 推出了全新的原生桌面應用程式 **Herdr Desktop（Herdr App）*
 
 ---
 
-← [章節首頁](README.md)　｜　[01 安裝與第一次啟動](01-install.md)　｜　[官方網站 herdr.dev](https://herdr.dev/)
+← [章節首頁](./)　｜　[01 安裝與第一次啟動](01-install.md)　｜　[官方網站 herdr.dev](https://herdr.dev/)
 

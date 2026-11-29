@@ -1,6 +1,6 @@
 # 01　SDD：先寫出可驗收的規格
 
-> ★ 入門　｜　[章節首頁](README.md)　｜　[02 用測試推動實作 →](02-tdd.md)
+> ★ 入門　｜　[章節首頁](./)　｜　[02 用測試推動實作 →](02-tdd.md)
 
 **這一站你會學到**如何把一句模糊的需求，整理成一份自己和 AI 都能用來規劃、實作與驗收的 `spec.md`。
 
@@ -80,6 +80,8 @@ cd ~/terminal-ai-labs/password-rules
 | `plan.md` | 在 `password_check.py` 提供函式，在 `test_password_check.py` 用 `unittest` 測試 |
 | `tasks.md` | 先做長度（AC-01、AC-02），再做數字與大小寫（AC-03 至 AC-05、AC-07），最後檢查符號與全部測試（AC-06） |
 
+![追蹤 AC-02：規格要求 Abcdef1 回傳 False，任務安排長度測試，驗收時確認 7 個字元的輸入被拒絕](assets/sdd-acceptance.svg)
+
 **請 AI 做**：
 
 ```text
@@ -96,4 +98,4 @@ cd ~/terminal-ai-labs/password-rules
 2. 檢查 `tasks.md`，確認每個驗收編號都有對應任務。
 3. 試著寫一組最少 10 個字元的邊界案例。保留這一站的 8 字元版本，下一站會用到。
 
-[章節首頁](README.md)　｜　[下一站：TDD →](02-tdd.md)
+[章節首頁](./)　｜　[下一站：TDD →](02-tdd.md)

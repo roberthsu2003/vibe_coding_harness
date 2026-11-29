@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 236" width="840" height="236" role="img" aria-labelledby="title desc">
+  <title id="title">追蹤 AC-02 驗收案例</title>
+  <desc id="desc">七個字元的 Abcdef1 應回傳 False。把 AC-02 排入長度測試任務，最後用測試結果確認這項規格。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    .title { font-size: 24px; font-weight: 750; fill: #0f172a; }
+    .label { font-size: 18px; font-weight: 700; fill: #4338ca; }
+    .action { font-size: 24px; font-weight: 700; fill: #0f172a; }
+    .detail { font-size: 18px; fill: #475569; }
+    .code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 21px; }
+  </style>
+
+  <rect x="1" y="1" width="838" height="234" rx="18" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="24" y="41" class="title">AC-02 · 只有 7 個字元</text>
+  <g fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M271 138h22"/>
+    <path d="M547 138h22"/>
+  </g>
+
+  <g transform="translate(24 64)">
+    <rect width="240" height="148" rx="14" fill="#fff" stroke="#c7d2fe"/>
+    <text x="16" y="32" class="label">規格</text>
+    <text x="16" y="80" class="action code">Abcdef1 → False</text>
+    <text x="16" y="114" class="detail">寫出輸入與預期結果</text>
+  </g>
+
+  <g transform="translate(300 64)">
+    <rect width="240" height="148" rx="14" fill="#fff" stroke="#c7d2fe"/>
+    <text x="16" y="32" class="label">任務</text>
+    <text x="16" y="80" class="action">新增長度測試</text>
+    <text x="16" y="114" class="detail">標註對應案例 AC-02</text>
+  </g>
+
+  <g transform="translate(576 64)">
+    <rect width="240" height="148" rx="14" fill="#fff" stroke="#c7d2fe"/>
+    <text x="16" y="32" class="label">驗收</text>
+    <text x="16" y="80" class="action">確認測試通過</text>
+    <text x="16" y="114" class="detail">7 個字元的輸入被拒絕</text>
+  </g>
+</svg>

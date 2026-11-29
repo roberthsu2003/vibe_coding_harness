@@ -237,4 +237,4 @@ git commit -m "docs: 新增過擬合和準確率講義"
 | [Git 學習筆記](https://github.com/roberthsu2003/git) | 從第一筆 commit 開始的 Git 基礎教材 |
 | [官方文件：git-branch](https://git-scm.com/docs/git-branch)、[git-switch](https://git-scm.com/docs/git-switch)、[git-worktree](https://git-scm.com/docs/git-worktree) | Git 官方說明 |
 
-← [回到專案首頁](../README.md)
+← [回到專案首頁](../)

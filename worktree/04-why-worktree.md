@@ -1,6 +1,6 @@
 # 04　為什麼需要 Worktree
 
-> ★ 入門　｜　[← 03 合併與衝突](03-merge-conflict.md)　｜　[章節首頁](README.md)　｜　下一站：[05 目錄與原理 →](05-worktree-structure.md)
+> ★ 入門　｜　[← 03 合併與衝突](03-merge-conflict.md)　｜　[章節首頁](./)　｜　下一站：[05 目錄與原理 →](05-worktree-structure.md)
 
 **這一站你會學到**：只用分支時的限制、worktree 怎麼解決多個 AI 同時工作的問題，以及什麼時候該用哪一種。
 

@@ -1,6 +1,6 @@
 # 04　設定與主題
 
-> ★★★ 深入　｜　[← 03 搭配 AI 與 Herdr](03-ai-workflow.md)　｜　[章節首頁](README.md)　｜　📚 [參數速查與疑難排解](reference.md)
+> ★★★ 深入　｜　[← 03 搭配 AI 與 Herdr](03-ai-workflow.md)　｜　[章節首頁](./)　｜　📚 [參數速查與疑難排解](reference.md)
 
 **這一站你會學到**：讓 Glow 每次都自動用分頁模式、固定行寬、換配色。
 
