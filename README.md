@@ -8,7 +8,8 @@
   <a href="#學習路線">學習路線</a> ·
   <a href="#教材總覽">教材總覽</a> ·
   <a href="#核心概念">核心概念</a> ·
-  <a href="sdd-tdd/">SDD 與 TDD 開發方式</a>
+  <a href="sdd-tdd/">SDD 與 TDD 開發方式</a> ·
+  <a href="harness-extend/">打造自己的 Harness</a>
 </p>
 
 這是一份寫給終端機初學者的操作手冊。內容以實際操作為主，帶你安裝工具、學會指揮 AI coding agent，再用 Git 隔開每個 AI 的工作，逐步建立一套可以重複使用的開發流程。
@@ -33,6 +34,7 @@
 | **全程輔助** | [Yazi](yazi/) | 用鍵盤瀏覽與管理檔案，驗收 AI 改的內容 | 6 站 |
 | | [Glow](glow/) | 在終端機裡閱讀排版好的 Markdown 文件 | 4 站 |
 | **開發方法** | [SDD 與 TDD 開發方式](sdd-tdd/) | 先定義規格，再用測試逐步實作與驗收，並操作 GitHub Spec Kit | 3 站 |
+| **擴充 Harness** | [Rules、Skill、MCP、Hook](harness-extend/) | 分清四種擴充方式的時機與分工，搭配權限組成可分享的作業助手 | 4 站 |
 
 > [!NOTE]
 > 每一章都從入門排到進階，並標示難度（★～★★★）。遇到問題時，可以查閱各章附的速查表與疑難排解。
@@ -52,6 +54,10 @@
 | :--- | :--- |
 | **AI coding agent** | 能直接操作專案的 AI，由模型和 Harness 組成 |
 | **Harness** | 把模型接上真實開發環境的那一層，讓 AI 能讀寫檔案、執行指令，並根據結果繼續修正（[深入了解](harness.md)） |
+| **Rules（規則）** | 寫在 `AGENTS.md` 的專案規矩，每次對話都載入（[擴充 Harness](harness-extend/)） |
+| **Skill** | 某件工作的固定做法，AI 判斷需要時才讀取 |
+| **MCP** | Model Context Protocol，讓 AI 接上檔案、資料庫、GitHub 等外部工具的共通規格 |
+| **Hook** | 由 Harness 在固定時機自動執行的指令，例如每次執行指令後自動跑測試 |
 | **Branch（分支）** | 一條獨立的開發路線，確定沒問題再合併回 main |
 | **Worktree** | 讓同一個專案同時有多個工作資料夾，每個資料夾停在各自的分支上 |
 | **ADE** | Agentic Development Environment，以 agent 工作流程為中心的開發環境。這類工具還在發展中，介面和標準都尚未定型，本教材以 Herdr 為例 |

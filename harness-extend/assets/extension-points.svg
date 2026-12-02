@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 956 360" width="956" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">四種擴充方式在 AI 工作流程中的作用時機</title>
+  <desc id="desc">開始對話時載入 Rules 並觸發 SessionStart Hook；模型思考時依 description 決定是否讀取 Skill；使用工具時可以呼叫內建工具或 MCP 工具，前後各有 PreToolUse 和 PostToolUse Hook，權限設定也在這裡檢查；工具結果會回到模型繼續思考；回合結束時觸發 Stop Hook。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    .stage { font-size: 21px; font-weight: 750; fill: #0f172a; }
+    .chip { font-size: 16px; font-weight: 650; fill: #fff; }
+    .note { font-size: 15px; fill: #475569; }
+    .loop { font-size: 15px; fill: #64748b; }
+  </style>
+
+  <rect x="1" y="1" width="954" height="358" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+
+  <g fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M231 92h22"/>
+    <path d="M467 92h22"/>
+    <path d="M703 92h22"/>
+    <path d="M596 298c0 36-236 36-236 2"/>
+  </g>
+  <text x="478" y="350" class="loop" text-anchor="middle">工具結果交回模型，繼續下一步</text>
+
+  <g transform="translate(24 24)">
+    <rect width="200" height="270" rx="14" fill="#fff" stroke="#cbd5e1"/>
+    <text x="16" y="40" class="stage">1. 開始對話</text>
+    <rect x="16" y="64" width="110" height="30" rx="15" fill="#4338ca"/>
+    <text x="71" y="85" class="chip" text-anchor="middle">Rules</text>
+    <text x="16" y="118" class="note">每次對話都載入</text>
+    <rect x="16" y="148" width="168" height="30" rx="15" fill="#b45309"/>
+    <text x="100" y="169" class="chip" text-anchor="middle">SessionStart Hook</text>
+    <text x="16" y="202" class="note">開場自動執行一次</text>
+  </g>
+
+  <g transform="translate(260 24)">
+    <rect width="200" height="270" rx="14" fill="#fff" stroke="#cbd5e1"/>
+    <text x="16" y="40" class="stage">2. 模型思考</text>
+    <rect x="16" y="64" width="110" height="30" rx="15" fill="#0f766e"/>
+    <text x="71" y="85" class="chip" text-anchor="middle">Skill</text>
+    <text x="16" y="118" class="note">平時只看名稱與</text>
+    <text x="16" y="140" class="note">description，用到</text>
+    <text x="16" y="162" class="note">才讀完整手冊</text>
+  </g>
+
+  <g transform="translate(496 24)">
+    <rect width="200" height="270" rx="14" fill="#fff" stroke="#cbd5e1"/>
+    <text x="16" y="40" class="stage">3. 使用工具</text>
+    <rect x="16" y="64" width="168" height="30" rx="15" fill="#b45309"/>
+    <text x="100" y="85" class="chip" text-anchor="middle">PreToolUse Hook</text>
+    <rect x="16" y="104" width="110" height="30" rx="15" fill="#475569"/>
+    <text x="71" y="125" class="chip" text-anchor="middle">權限檢查</text>
+    <rect x="16" y="144" width="168" height="30" rx="15" fill="#7e22ce"/>
+    <text x="100" y="165" class="chip" text-anchor="middle">內建工具／MCP</text>
+    <rect x="16" y="184" width="168" height="30" rx="15" fill="#b45309"/>
+    <text x="100" y="205" class="chip" text-anchor="middle">PostToolUse Hook</text>
+    <text x="16" y="240" class="note">每次用工具都經過</text>
+  </g>
+
+  <g transform="translate(732 24)">
+    <rect width="200" height="270" rx="14" fill="#fff" stroke="#cbd5e1"/>
+    <text x="16" y="40" class="stage">4. 結束回合</text>
+    <rect x="16" y="64" width="110" height="30" rx="15" fill="#b45309"/>
+    <text x="71" y="85" class="chip" text-anchor="middle">Stop Hook</text>
+    <text x="16" y="118" class="note">回覆後自動執行，</text>
+    <text x="16" y="140" class="note">例如發通知、跑</text>
+    <text x="16" y="162" class="note">最後一次檢查</text>
+  </g>
+</svg>
