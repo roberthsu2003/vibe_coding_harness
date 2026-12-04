@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 224" width="840" height="224" role="img" aria-labelledby="title desc">
   <title id="title">SDD 與 TDD 學習路線</title>
-  <desc id="desc">第一站把需求寫成規格與驗收案例，第二站用測試逐步實作，第三站選用 Antigravity CLI 或 OpenCode 重做並驗收。</desc>
+  <desc id="desc">第一站用 Markdown 短文練習把需求寫成規格與驗收案例，第二站用密碼檢查練習測試驅動實作，第三站用成績等第搭配 Antigravity CLI 或 OpenCode 跑完 Spec Kit 流程。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M1 1l7 4-7 4" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -25,8 +25,8 @@
     <rect x="16" y="16" width="46" height="28" rx="14" fill="#4338ca"/>
     <text x="39" y="36" class="step" text-anchor="middle">01</text>
     <text x="16" y="84" class="name">SDD</text>
-    <text x="16" y="119" class="detail">從需求寫出規格</text>
-    <text x="16" y="147" class="outcome">列出驗收案例</text>
+    <text x="16" y="119" class="detail">先寫規格再動手</text>
+    <text x="16" y="147" class="outcome">範例：Markdown 短文</text>
   </g>
 
   <g transform="translate(300 24)">
@@ -35,7 +35,7 @@
     <text x="39" y="36" class="step" text-anchor="middle">02</text>
     <text x="16" y="84" class="name">TDD</text>
     <text x="16" y="119" class="detail">把案例寫成測試</text>
-    <text x="16" y="147" class="outcome">逐步實作與重構</text>
+    <text x="16" y="147" class="outcome">範例：密碼檢查</text>
   </g>
 
   <g transform="translate(576 24)">
@@ -43,7 +43,7 @@
     <rect x="16" y="16" width="46" height="28" rx="14" fill="#7e22ce"/>
     <text x="39" y="36" class="step" text-anchor="middle">03</text>
     <text x="16" y="84" class="name">GitHub Spec Kit</text>
-    <text x="16" y="119" class="detail">用工具重做一遍</text>
-    <text x="16" y="147" class="outcome">依規格核對成果</text>
+    <text x="16" y="119" class="detail">用工具串起流程</text>
+    <text x="16" y="147" class="outcome">範例：成績等第</text>
   </g>
 </svg>

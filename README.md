@@ -33,7 +33,7 @@
 | | [Herdr](herdr/) | 在同一個終端機管理多個 AI，用燈號掌握狀態 | 6 站＋6 關練習 |
 | **全程輔助** | [Yazi](yazi/) | 用鍵盤瀏覽與管理檔案，驗收 AI 改的內容 | 6 站 |
 | | [Glow](glow/) | 在終端機裡閱讀排版好的 Markdown 文件 | 4 站 |
-| **開發方法** | [SDD 與 TDD 開發方式](sdd-tdd/) | 先定義規格，再用測試逐步實作與驗收，並操作 GitHub Spec Kit | 3 站 |
+| **開發方法** | [SDD 與 TDD 開發方式](sdd-tdd/) | 用一篇 Markdown 短文和兩個 Python 小程式，練習先定規格、再用測試逐步實作與驗收，並操作 GitHub Spec Kit | 3 站＋3 範例 |
 | **擴充 Harness** | [Rules、Skill、MCP、Hook](harness-extend/) | 分清四種擴充方式的時機與分工，搭配權限組成可分享的作業助手 | 4 站 |
 
 > [!NOTE]
