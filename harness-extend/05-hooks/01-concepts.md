@@ -57,7 +57,7 @@ Hook 跑完後，對 AI 工作流程可以產生三種力道的影響：
 
 各工具的設定檔位置：
 - **agy**：使用 JSON 設定，專案層在 `.agents/hooks.json`，全域層在 `~/.gemini/config/hooks.json`，對話框輸入 `/hooks` 可查看。
-- **OpenCode**：寫成 JavaScript／TypeScript 外掛（Plugin），放在 `.opencode/` 或設定檔，對話框輸入 `/plugins` 可查看。
+- **OpenCode**：寫成 JavaScript／TypeScript 外掛（Plugin），專案層放在 `.opencode/plugins/`，全域層在 `~/.config/opencode/plugins/`；可在一般終端機執行 `opencode plugin list` 查看。
 
 > [!WARNING]
 > **無論全域層還是專案層**，Hook 都會**以你的身分在電腦上直接執行指令**。使用外部講義專案前請先打開 `.agents/hooks.json` 或 `.opencode/` 檢查有沒有可疑指令；且 Hook 腳本要簡短快速，跑太慢會讓每一回合都卡住。

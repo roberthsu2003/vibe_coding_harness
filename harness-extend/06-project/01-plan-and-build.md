@@ -90,7 +90,7 @@
 - `.agents/skills/handout-check/SKILL.md`：有 `name: handout-check` 和包含「課前檢查」字樣的 `description`。
 - Hook 檔案：agy 看得到 `.agents/hooks.json`；OpenCode 看得到 `.opencode/` 底下的外掛檔案。
 
-確認檔案都在之後，輸入 `/exit` 離開 AI 工具再重新啟動（讓規則、Skill、Hook 與權限全部重新載入），用 `/skills` 與 `/hooks`（OpenCode 用 `/plugins`）確認都有列出，就能前往下一頁進行踩線驗收！
+確認檔案都在之後，輸入 `/exit` 離開 AI 工具再重新啟動（讓規則、Skill、Hook 與權限全部重新載入），用 `/skills` 與 `/hooks`（OpenCode 改看 `.opencode/plugins/` 裡的外掛檔，或在終端機執行 `opencode plugin list`）確認都有列出，就能前往下一頁進行踩線驗收！
 
 ---
 

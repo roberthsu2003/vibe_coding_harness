@@ -55,7 +55,7 @@ cd ~/terminal-ai-labs/handout/01
 | :--- | :--- | :--- |
 | Skill | `/skills` | `/skills` |
 | MCP | `/mcp` | `/mcps` |
-| Hook | `/hooks` | `/plugins`（OpenCode 的 Hook 寫在外掛裡） |
+| Hook | `/hooks` | 終端機執行 `opencode plugin list`（OpenCode 的 Hook 寫在外掛裡） |
 | 整體狀態 | `/context`（看白板用量） | `/status`（看連線狀態） |
 
 **驗收**：AI 列出的清單與內建指令看到的相同。這個練習資料夾剛建立還是空的，專案層通常都是「無」；若有出現全域項目，代表你先前設定過個人設定，這是正常的。

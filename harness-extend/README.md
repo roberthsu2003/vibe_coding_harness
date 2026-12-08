@@ -19,7 +19,7 @@
 
 ## 課程目錄（共 6 章、13 頁，建議依序點開閱讀）
 
-每一章都固定分成**「觀念篇」**與**「實作篇」**，每頁約 3～5 分鐘讀完，不用來回跳頁就能順著學會。
+每一章都固定分成**「觀念篇」**與**「實作篇」**。觀念篇約 3～5 分鐘讀完；第 02～05 章的實作篇各有 **2 個範例**，附預估時間、預期結果、驗收清單、卡關排解與自我挑戰，可以照著自學。
 
 ### [第 01 章：先看全貌](01-overview/README.md)（入門 ★）
 - [1-1　Session、回合與記憶白板](01-overview/01-session-and-memory.md) — 分清一場對話、一回合與 Context Window
@@ -28,19 +28,19 @@
 
 ### [第 02 章：Rules 規則](02-rules/README.md)（進階 ★★）
 - [2-1　Rules 規則：三種寫法與好規則原則](02-rules/01-concepts.md) — **觀念篇**：`AGENTS.md`、`GEMINI.md`、`rules/*.md` 比較與長度控制
-- [2-2　動手做：建立專案規則與條件規則](02-rules/02-hands-on.md) — **實作篇**：建立通用規則與條件式規則並驗證
+- [2-2　動手做：建立專案規則並比較規則寫法](02-rules/02-hands-on.md) — **實作篇**：① 建立 `AGENTS.md` 並驗證 ② 模糊 vs 具體規則對照實驗
 
 ### [第 03 章：Skill 技能](03-skills/README.md)（進階 ★★）
 - [3-1　Skill 技能：按需載入的工作手冊](03-skills/01-concepts.md) — **觀念篇**：三層漸進載入與 `description` 寫法
-- [3-2　動手做：把過長規則拆成 quiz-maker Skill](03-skills/02-hands-on.md) — **實作篇**：將過長 `AGENTS.md` 瘦身並用自然語言實測觸發
+- [3-2　動手做：拆出 quiz-maker 並從零打造 glossary-maker](03-skills/02-hands-on.md) — **實作篇**：① 過長規則拆成 Skill ② 附範本的 Skill 與觸發測試
 
 ### [第 04 章：MCP 外部工具](04-mcp/README.md)（進階 ★★）
 - [4-1　MCP 外部工具：接上資料與安全守則](04-mcp/01-concepts.md) — **觀念篇**：連線方式、記憶空間與四條安全守則
-- [4-2　動手做：接上參考資料夾並驗證最小範圍](04-mcp/02-hands-on.md) — **實作篇**：接上 `ref-docs` 並實測擋下越界讀取
+- [4-2　動手做：接上參考資料夾與跨 Session 記憶](04-mcp/02-hands-on.md) — **實作篇**：① `ref-docs` 越界讀取測試 ② `lesson-memory` 跨 Session 記憶
 
 ### [第 05 章：Hook 事件掛鉤](05-hooks/README.md)（進階 ★★）
 - [5-1　Hook 事件掛鉤：由系統保證執行的關卡](05-hooks/01-concepts.md) — **觀念篇**：建議 vs 保證、四大觸發時機與三種作用
-- [5-2　動手做：自動掃描「待補充」標記](05-hooks/02-hands-on.md) — **實作篇**：建立 `check-todo` Hook 並測試停用與清理
+- [5-2　動手做：自動掃描「待補充」與擋下修改課綱](05-hooks/02-hands-on.md) — **實作篇**：① `check-todo` 自動回饋 ② `protect-syllabus` 擋下修改
 
 ### [第 06 章：組合實戰（講義寫作助手）](06-project/README.md)（深入 ★★★）
 - [6-1　組合實戰：規劃分工並打造講義寫作助手](06-project/01-plan-and-build.md) — **實作上半**：設計六項分工並一次建好所有設定

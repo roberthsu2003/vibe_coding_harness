@@ -113,10 +113,7 @@ agy
 name: code-reviewer
 description: 嚴格的程式碼審查專家，專門找出潛在 Bug、邊界條件錯誤與安全漏洞。當使用者要求進行 Code Review 或檢查程式碼品質時使用。
 tools:
-  - view_file
-  - grep_search
-  - find_by_name
-  - list_dir
+  - read_file
 subagent: true
 mainAgent: true
 ---
@@ -177,10 +174,7 @@ mainAgent: true
 name: note-editor
 description: 繁體中文筆記潤稿與錯別字校對專家。當使用者需要檢查文章錯字、排版或潤飾 Markdown 筆記時委派給此代理。
 tools:
-  - view_file
-  - grep_search
-  - find_by_name
-  - list_dir
+  - read_file
 subagent: true
 mainAgent: true
 ---
@@ -241,13 +235,13 @@ mainAgent: true
 | **`description`** | ✅ | — | **最關鍵的欄位**：寫清楚「這個代理擅長做什麼、何時該派它上場」，主代理會根據這段話決定要不要自動派工作給它 |
 | **`subagent`** | | `true` | 設為 `true` 時，主代理可以在背景把它當成子代理呼叫（`invoke_subagent`） |
 | **`mainAgent`** | | `true` | 設為 `true` 時，會出現在 `/agents` 選單與 `agy --agent <名稱>`，讓你直接拿它當主代理對話 |
-| **`tools`** | | 唯讀基本工具 | 允許此代理使用的工具清單。常用工具名稱：<br>• 唯讀類：`view_file`、`grep_search`、`find_by_name`、`list_dir`<br>• 修改與執行類：`write_to_file`、`replace_file_content`、`run_command` |
+| **`tools`** | | `[]` | 允許此代理使用的工具清單。官方文件列出的工具名稱：<br>• 讀檔：`read_file`<br>• 修改與執行類：`write_file`、`edit_file`、`run_command`<br>• 協作：`send_message`<br>（舊名 `view_file`、`write_to_file`、`replace_file_content` 已停用，不要再寫） |
 | **`model`** | | `inherit` | 指定此代理使用的模型等級：`inherit`（跟隨主代理）、`flash`（速度快）、`pro`（深度推理） |
 | **`commandExecutionPolicy`** | | `sandbox` | 終端機指令執行策略：`sandbox`（沙盒安全執行）、`auto`、`eager`、`off` |
 | **`skills`** | | `[]` | 掛載給這個代理使用的 Skill 路徑清單（例如 `skills/security-checklist`） |
 
 > [!WARNING]
-> **注意 `tools` 名稱不要拼錯**：如果在 `tools` 填了不存在或拼錯的工具名稱，可能會導致子代理啟動時卡住（Hang）。若只需要唯讀檢查，照上面範例填 `view_file`、`grep_search`、`find_by_name`、`list_dir` 最安全；若不確定工具名稱，也可以先省略 `tools` 欄位。
+> **注意 `tools` 名稱不要拼錯**：如果在 `tools` 填了不存在或拼錯的工具名稱，可能會導致子代理啟動時卡住（Hang）。若只需要唯讀檢查，照上面範例只填 `read_file` 最安全；只使用 [官方文件](https://antigravity.google/docs/subagents) 列出的名稱，舊名 `view_file`、`grep_search`、`find_by_name`、`list_dir` 等請不要再用。
 
 ---
 
@@ -423,7 +417,7 @@ mainAgent: true
 | :--- | :--- |
 | **在終端機跑 `agy agent` 卻什麼都沒顯示** | `agy agent` 只會列出**自訂代理**與**已啟用外掛附帶的代理**；內建子代理（`research`、`browser`、`self`）本來就不會顯示在裡面，主代理隨時都能直接呼叫它們。 |
 | **建立了 `.agents/agents/<名稱>/agent.md`，但 `/agents` 裡沒看到** | 1. 確認資料夾名稱有加 **s**：`.agents/agents/<名稱>/agent.md`。<br>2. 確認 `agent.md` 最開頭有 `---` 包住的 `name` 與 `description`。<br>3. 確認該專案資料夾已被加入信任清單（Trusted Workspace）。 |
-| **自訂子代理啟動後一直卡住沒回應** | 檢查 `agent.md` 的 `tools:` 清單是否有拼錯字（例如把 `view_file` 寫成 `read`）。在 `/agents` 面板選中它按 **`K`** 強制停止，修正 `agent.md` 後再試一次。 |
+| **自訂子代理啟動後一直卡住沒回應** | 檢查 `agent.md` 的 `tools:` 清單是否有拼錯字（例如把 `read_file` 寫成 `read`，或還在用舊名 `view_file`）。在 `/agents` 面板選中它按 **`K`** 強制停止，修正 `agent.md` 後再試一次。 |
 | **在 `/agents` 面板對某個子代理按 `K` 沒反應** | **`K`** 只能用來停止正在執行中（`running`）的子代理；如果狀態已經是 `done`、`error` 或 `killed`，它已經結束並釋放資源了（不消耗任何額度），按 `Enter` 可看歷史紀錄。 |
 
 ---
