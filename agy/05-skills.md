@@ -7,7 +7,7 @@
 ![Skill 的運作方式](assets/skill-flow.svg)
 
 > [!TIP]
-> **還沒學過 Rules、Skill、MCP、Hook 的分工？** 這四項幾乎是現代所有 AI Harness 的共同語言。建議先看 [Rules、Skill、MCP、Hook 共通觀念](../harness-extend/) 與 [第 02 站：Rules 與 Skill 怎麼分](../harness-extend/02-rules-skills.md)，先用寫 Markdown 講義的範例搞懂什麼該放進 Skill，再回來照這站學 `agy` 的檔案結構與指令操作。
+> **還沒學過 Rules、Skill、MCP、Hook 的分工？** 這四項幾乎是現代所有 AI Harness 的共同語言。建議先看 [Rules、Skill、MCP、Hook 共通觀念](../harness-extend/) 與 [第 03 站：Skill 技能完整講解](../harness-extend/03-skills.md)，先用寫 Markdown 講義的範例搞懂什麼該放進 Skill，再回來照這站學 `agy` 的檔案結構與指令操作。
 
 ---
 
@@ -117,13 +117,14 @@ agy plugin uninstall modern-web-guidance-plugin
 [anthropics/skills](https://github.com/anthropics/skills) 是官方開源的 Skill 寶庫，裡面有很多**非寫程式**的實用 Skill（如製作簡報 `pptx`、Word 文件 `docx`、PDF 處理 `pdf`）。
 
 1. **下載並放到專案（區域）目錄**：
+   先在一般終端機將範例庫下載到暫存資料夾：
    ```bash
    task_skill_source=$(mktemp -d)
    git clone --depth 1 https://github.com/anthropics/skills.git "$task_skill_source"
-   mkdir -p .agents/skills
-   cp -R "$task_skill_source/skills/pptx" .agents/skills/pptx
+   echo "$task_skill_source"
    ```
-   > 想改成**全域**（所有專案都能用），把 `.agents/skills/pptx` 換成 `~/.gemini/config/skills/pptx` 即可。
+   接著打開檔案總管前往印出的路徑（Mac Finder 按 `Cmd + Shift + G` 貼上路徑），將裡面的 `skills/pptx` 資料夾複製到專案的 `.agents/skills/pptx`（若看不到 `.agents/`，Mac 按 `Cmd + Shift + .`、Windows 勾選「顯示隱藏的項目」；或用編輯器建立 `.agents/skills` 資料夾）。
+   > 想改成**全域**（所有專案都能用），放到 `~/.gemini/config/skills/pptx` 即可。
 
 2. **檢查並載入**：打開 `.agents/skills/pptx/SKILL.md` 確認內容安全後，在 `agy` 輸入 `/skills reload`（再用 `/skills` 確認看到 `pptx`）。
 
@@ -148,10 +149,7 @@ agy plugin uninstall modern-web-guidance-plugin
    上面的暫存來源可保留作比對；練完用檔案總管移除本次 mktemp 產生的來源資料夾即可。重做時先確認專案沒有同名 pptx Skill，避免複製成巢狀資料夾。
 
 4. **不想用了怎麼刪**：
-   ```bash
-   rm -rf .agents/skills/pptx
-   ```
-   回到 `agy` 輸入 `/skills reload` 就移除了。
+   打開檔案總管（顯示隱藏資料夾）將 `.agents/skills/pptx` 資料夾移到垃圾桶，回到 `agy` 輸入 `/skills reload` 就移除了。
 
 > [!CAUTION]
 > Skill 可以包含腳本或操作指示。使用來路不明的外部 Skill 前，**請先打開 `SKILL.md` 看過內容**，確認沒有危險指令再載入。
@@ -209,11 +207,7 @@ AI 會自動建立 `.agents/skills/explain-code/SKILL.md`。接著重新載入�
 
 **建立前先確認**：若 `~/.gemini/config/skills/study-quiz/SKILL.md` 已存在，改用 `study-quiz-lab` 作為資料夾、name 與呼叫名稱，全程不覆蓋原檔。
 
-```bash
-mkdir -p ~/.gemini/config/skills/study-quiz
-```
-
-用編輯器打開 `~/.gemini/config/skills/study-quiz/SKILL.md`，貼入以下內容：
+在檔案總管（Mac Finder 按 `Cmd + Shift + .` 顯示隱藏資料夾、Windows 勾選「顯示隱藏的項目」）建立 `~/.gemini/config/skills/study-quiz` 資料夾，再用文字編輯器在裡面新增 **`SKILL.md`**，貼入以下內容並儲存：
 
 ````markdown
 ---
@@ -266,14 +260,20 @@ D. ...
 4. study-quiz 建好後送出 `/study-quiz 根據 guess.py 出題考我`。**驗收**：恰有三題、各四個選項，先不公布答案。接著送出自己的答案（例如 `1A 2C 3B`，依實際題目作答），確認逐題批改與解釋。
 5. 測試全域範圍：另建空資料夾並建立一份含「串列用中括號、字典用大括號」的 `notes.md`，在該資料夾啟動 agy，使用 study-quiz 對 notes.md 出題；應能使用全域 Skill。局部的 explain-code 不應從原專案自動帶過去。
 
-### 全域測試的建立指令
+### 全域測試的建立步驟
 
-另開一般終端機執行：
+用檔案總管建立 `~/terminal-ai-labs/agy/05-global-check` 資料夾，再用文字編輯器在裡面建立 **`notes.md`**：
+
+```markdown
+# 複習筆記
+
+串列用中括號，字典用大括號。
+```
+
+接著在一般終端機切換進去並啟動 `agy`：
 
 ```bash
-mkdir -p ~/terminal-ai-labs/agy/05-global-check
 cd ~/terminal-ai-labs/agy/05-global-check
-printf '# 複習筆記\n\n串列用中括號，字典用大括號。\n' > notes.md
 agy
 ```
 
@@ -283,17 +283,9 @@ agy
 
 ### 停用、恢復、刪除的完整操作
 
-在本章資料夾的一般終端機依序執行：
-
-```bash
-mv .agents/skills/explain-code/SKILL.md .agents/skills/explain-code/SKILL.md.bak
-```
-
-回到 agy 輸入 `/skills reload`，再 `/skills`，確認 explain-code 不在可用清單；接著把檔名改回並重新載入：
-
-```bash
-mv .agents/skills/explain-code/SKILL.md.bak .agents/skills/explain-code/SKILL.md
-```
+1. **暫時停用**：用檔案總管打開專案的 `.agents/skills/explain-code/`（顯示隱藏資料夾），將 **`SKILL.md` 改名為 `SKILL.md.bak`**。
+2. **確認已停用**：回到 `agy` 輸入 `/skills reload`，再 `/skills`，確認 `explain-code` 不在可用清單。
+3. **恢復啟用**：在檔案總管把檔名改回 **`SKILL.md`**，回到 `agy` 再執行 `/skills reload`。
 
 **驗收**：explain-code 重新出現且可呼叫。練完在對話框送出 `請只刪除本次練習建立的 .agents/skills/explain-code 與全域的 ~/.gemini/config/skills/study-quiz，保留其他 Skill。`，依提示處理權限，再 `/skills reload`、`/skills` 確認這兩個名稱消失。建立全域 Skill 前就先確認同名路徑不存在；若原本已有，不要覆蓋或刪除它，請改用 study-quiz-lab 並同步更改 name 與呼叫名稱。
 
@@ -338,10 +330,10 @@ AI 平常只看得到每個 Skill 的 `name` 和 `description`，寫太短就不
 | 操作 | 區域（專案 Skill） | 全域（個人 Skill） | 外部外掛（Plugin） |
 | :--- | :--- | :--- | :--- |
 | **查看已載入** | 在對話框輸入 `/skills` | 在對話框輸入 `/skills` | `agy plugin list` 或 `/plugin` |
-| **建立** | `mkdir -p .agents/skills/<名稱>`<br>建立 `SKILL.md` | `mkdir -p ~/.gemini/config/skills/<名稱>`<br>建立 `SKILL.md` | `/plugin` 或<br>`agy plugin install <名稱>` |
+| **建立** | 用檔案總管建立 `.agents/skills/<名稱>` 資料夾，<br>再用編輯器新增 `SKILL.md` | 用檔案總管建立 `~/.gemini/config/skills/<名稱>` 資料夾，<br>再用編輯器新增 `SKILL.md` | `/plugin` 或<br>`agy plugin install <名稱>` |
 | **套用變更** | `/skills reload` | `/skills reload` | 安裝後自動生效 |
-| **暫時停用** | 把 `SKILL.md` 改名為 `SKILL.md.bak`<br>再輸入 `/skills reload` | 把 `SKILL.md` 改名為 `SKILL.md.bak`<br>再輸入 `/skills reload` | `agy plugin disable <名稱>` |
-| **徹底刪除（終端機）** | `rm -rf .agents/skills/<名稱>`<br>再輸入 `/skills reload` | `rm -rf ~/.gemini/config/skills/<名稱>`<br>再輸入 `/skills reload` | `agy plugin uninstall <名稱>`<br>或透過 `/plugin` 解除安裝 |
+| **暫時停用** | 用檔案總管把 `SKILL.md` 改名為 `SKILL.md.bak`<br>再輸入 `/skills reload` | 用檔案總管把 `SKILL.md` 改名為 `SKILL.md.bak`<br>再輸入 `/skills reload` | `agy plugin disable <名稱>` |
+| **徹底刪除（檔案總管）** | 用檔案總管刪除 `.agents/skills/<名稱>` 資料夾<br>再輸入 `/skills reload` | 用檔案總管刪除 `~/.gemini/config/skills/<名稱>` 資料夾<br>再輸入 `/skills reload` | `agy plugin uninstall <名稱>`<br>或透過 `/plugin` 解除安裝 |
 | **徹底刪除（免打指令・叫 AI 刪）** | 對 AI 說：`請幫我刪除這個專案的 <名稱> skill`<br>再輸入 `/skills reload` | 對 AI 說：`請幫我刪除全域的 <名稱> skill`<br>再輸入 `/skills reload` | 輸入 `/plugin` 從管理面板移除 |
 | **分享給同學** | Commit `.agents/skills/` 進 Git | 把該資料夾壓縮或複製給對方 | 請對方執行相同的 `install` 指令 |
 

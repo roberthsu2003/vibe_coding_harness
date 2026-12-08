@@ -78,10 +78,10 @@
 
 ## 🔧 進階：自己下指令（選修）
 
-在 Herdr 另開一個 shell 窗格，親手當一次主管：
+先用檔案總管建立 `~/herdr-lab/manual` 資料夾，再在 Herdr 另開一個 shell 窗格，切換進去親手當一次主管：
 
 ```bash
-mkdir -p ~/herdr-lab/manual && cd ~/herdr-lab/manual
+cd ~/herdr-lab/manual
 
 # 1. 開工作窗格（--cwd 讓新窗格和你在同一個資料夾）
 WORKER=$(herdr pane split --current --direction right --cwd "$PWD" --no-focus | jq -r '.result.pane.pane_id')

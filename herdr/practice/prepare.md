@@ -59,8 +59,9 @@ opencode run -m opencode/muse-spark-1.3-contributor-free "只回覆 OK 兩個字
 
 ### 4. 準備練習資料夾與主管規則檔
 
+先用檔案總管建立 `herdr-lab` 資料夾，再在一般終端機切換進去並下載規則檔：
+
 ```bash
-mkdir -p herdr-lab
 cd herdr-lab
 curl -fsSLO https://raw.githubusercontent.com/roberthsu2003/vibe_coding_harness/main/herdr/practice/GEMINI.md
 ```

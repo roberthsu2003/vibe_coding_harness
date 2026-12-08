@@ -49,12 +49,11 @@ ml-notes/
 
 ### 步驟 1：建立資料夾
 
-**自己打指令**
+先用**檔案總管（Mac Finder / Windows 檔案總管）**在你想放練習檔案的位置建立一個名叫 `ml-notes` 的資料夾，再在一般終端機切換進去：
 
 ```bash
-pwd                   # 先確認目前的位置，資料夾會建在這裡
-mkdir ./ml-notes      # 建立資料夾
-cd ./ml-notes         # 進入資料夾
+cd /把檔案總管的-ml-notes-拖進來或輸入路徑
+pwd                   # 確認目前位置在 ml-notes 裡
 ```
 
 **請 AI 做**
@@ -113,12 +112,13 @@ git config --global user.email "you@example.com"
 
 `.gitignore` 列出 Git 不用記錄的檔案。電腦會自動產生一些和講義無關的檔案，例如 macOS 的 `.DS_Store`、Windows 的 `Thumbs.db`，先把它們排除。
 
-**自己打指令**
+**用文字編輯器建立**
 
-```bash
-echo '.DS_Store' > .gitignore    # > 會建立或覆蓋檔案
-echo 'Thumbs.db' >> .gitignore   # >> 會加在檔案最後
-cat .gitignore                   # 確認內容
+在 `ml-notes/` 資料夾裡用文字編輯器新增一個名叫 **`.gitignore`** 的檔案，貼入以下兩行並儲存（Mac Finder 按 `Cmd + Shift + .`、Windows 檔案總管勾選「顯示隱藏的項目」可看到以 `.` 開頭的檔案）：
+
+```text
+.DS_Store
+Thumbs.db
 ```
 
 **請 AI 做**

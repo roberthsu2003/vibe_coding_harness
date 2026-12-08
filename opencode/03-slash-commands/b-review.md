@@ -74,7 +74,7 @@ opencode
 3. `/diff` 中選 reading-notes.md，應看見摘要新增的綠色行；若看到原句被刪，按 Esc 返回，要求 AI 恢復原句再檢查。
 4. 輸入 `/review`，請它核對原句保留、摘要數量、Markdown 格式。沒有問題時，回覆「未發現問題」也可以，不要求一定挑錯。
 
-**驗收（一般終端機）**：`git diff -- reading-notes.md` 顯示新增摘要，`cat reading-notes.md` 仍包含「先列出三項重要任務」「一次專心做一件事」「睡前回顧完成進度」。本題尚未 commit，因此 `/review` 有明確可審查的改動。
+**驗收**：一般終端機執行 `git diff -- reading-notes.md` 顯示新增摘要，並用檔案總管或編輯器打開 `reading-notes.md` 確認仍包含「先列出三項重要任務」「一次專心做一件事」「睡前回顧完成進度」。本題尚未 commit，因此 `/review` 有明確可審查的改動。
 
 **分支比較選做**：一般終端機執行 `git switch -c review-practice`，執行 `git add AGENTS.md reading-notes.md`，再執行 `git -c user.name=Classroom -c user.email=classroom@example.invalid -c commit.gpgsign=false commit -m "docs: practice note review"`，回 OpenCode 執行 `/review main`。**驗收**：比較內容含本次摘要與規則。完成後留在此練習分支即可。
 

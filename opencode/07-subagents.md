@@ -105,7 +105,7 @@ mode: subagent
 
 ### 完整實作：探索、審查、測試與移除
 
-**準備**：本章素材已含 `src/auth.py`、`calc.py`、`tests/` 與初始 commit；一般終端機先建立 `mkdir -p .opencode/agents`。
+**準備**：本章素材已含 `src/auth.py`、`calc.py`、`tests/` 與初始 commit；先用檔案總管（顯示隱藏資料夾）或編輯器建立 `.opencode/agents` 資料夾。
 
 1. 依第 2 節分別用中文點名與 `@explore` 查詢登入程式。**驗收**：都找到 `src/auth.py` 的 `login`，不是只回覆「我來找找」。
 2. 將範例一完整存成 `.opencode/agents/reviewer.md`，輸入 `/reload`，打 `@rev`，確認選單右邊標示 agent。範例模型若無法使用，刪除 `model` 欄位以沿用目前可用模型。
@@ -119,7 +119,7 @@ mode: subagent
 
 **驗收**：終端機執行 `uv run pytest tests/` 應至少 5 題通過，`git diff -- src/` 無輸出；若不想安裝 uv，把 tester.md 的指令改為 `python3 -m unittest discover -s tests -v` 後重載，使用同一題亦可驗證。
 
-**停用與恢復**：在終端機執行 `mv .opencode/agents/reviewer.md .opencode/agents/reviewer.md.bak`，`/reload` 後確認 `@reviewer` 不再出現；改回原檔名、重載後應恢復。
+**停用與恢復**：用檔案總管把 `.opencode/agents/reviewer.md` 改名為 `reviewer.md.bak`，`/reload` 後確認 `@reviewer` 不再出現；改回原檔名、重載後應恢復。
 
 **收尾**：移除本次新建的 reviewer.md、tester.md，重載後確認兩個代理都不在選單（其他原有代理保留）。若任務仍在跑，先按 `Esc` 中斷目前任務並檢查子代理狀態，再移除設定檔。
 

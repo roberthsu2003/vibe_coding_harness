@@ -5,7 +5,7 @@
 **這一站你會學到**：用 `AGENTS.md` 與專案規則（Rules）告訴 AI 這個專案的規矩，並透過實際小範例親眼驗證 AI 真的有照做。
 
 > [!TIP]
-> **先看共通觀念更好上手！** Rules（`AGENTS.md`）與 Hook 幾乎是現在所有 AI Harness 都有的核心機制。建議先讀完 [Rules、Skill、MCP、Hook 共通觀念](../harness-extend/) 與 [第 02 站：好規則怎麼寫](../harness-extend/02-rules-skills.md)，了解哪些內容該寫進規則、哪些該拆成 Skill，再回來套用 `agy` 的詳細設定。
+> **先看共通觀念更好上手！** Rules（`AGENTS.md`）與 Hook 幾乎是現在所有 AI Harness 都有的核心機制。建議先讀完 [Rules、Skill、MCP、Hook 共通觀念](../harness-extend/) 與 [第 02 站：Rules 規則完整講解](../harness-extend/02-rules.md)，了解哪些內容該寫進規則、哪些該拆成 Skill，再回來套用 `agy` 的詳細設定。
 
 ---
 
@@ -158,7 +158,7 @@ globs: ["docs/**/*.md"]
 `AGENTS.md` 和 `rules/*.md` 是寫給 AI 看的「文字規範」，AI 偶爾還是可能忘記；如果你想確保**某些動作在特定時機點一定會自動執行**，就要用 **Hook（事件掛鉤）**。
 
 > [!TIP]
-> 想先用零程式碼的 Markdown 講義範例看懂 Hook 四種觸發時機？可先參考 [第 03 站：Hook 觸發時機與實戰](../harness-extend/03-mcp-hooks.md#2-hook在固定時機一定會執行)。
+> 想先用零程式碼的 Markdown 講義範例看懂 Hook 四種觸發時機？可先參考 [第 05 站：Hook 觸發時機與實戰](../harness-extend/05-hooks.md)。
 
 | 機制 | 本質 | 誰來執行 | 適合做什麼 |
 | :--- | :--- | :--- | :--- |
@@ -235,8 +235,8 @@ globs: ["docs/**/*.md"]
 - **第 2 節規則題**：在本章資料夾建立 `AGENTS.md` 後，離開再啟動 agy，送出折扣任務。接著輸入 `請用 Python 內建 unittest 撰寫 test_discount.py，確認原價 100、打八折的結果是 80，並執行 python3 -m unittest test_discount -v。`。**驗收**：檔案有型別標註與中文 docstring、測試顯示 `OK`、回覆有指定結尾。回覆格式若不符，檢查規則是否正確存檔與載入，再重開對話測試。
 - **第 3 節自動產生題**：先把第 2 節的 `AGENTS.md` 改名為 `AGENTS.manual.md`，再送出掃描提示詞。**驗收**：新產生的規則應記錄 README 內的 unittest 指令。沒有安裝 uv 時，不應臆造專案一定依賴 uv。
 - **第 4 節 uv 範本題**：先依[練習準備](../practice/)安裝 uv，在本章終端機執行 `uv sync`，再套用範本。送出 `請依專案規則執行測試與 Ruff 檢查；若有格式問題，修好後再重跑。`。**驗收**：`uv run pytest tests/` 與 `uv run ruff check .` 通過。`broken/` 是另一道故意出錯的題，請在本次 pytest 指令排除它。
-- **glob 規則題**：先執行 `mkdir -p .agents/rules docs`，依第 5 節內容存成 `docs-style.md`，重新啟動後送出建立簡介的提示詞。**驗收**：`cat docs/intro.md` 可看到「## 學習目標」與至少一個 GitHub Alert。
-- **Hook 題**：執行 `mkdir -p .agents`，將完整 JSON 存成 `.agents/hooks.json`，重新啟動 agy，在 `/hooks` 確認已載入，再送出 `請實際執行 python3 main.py，回報輸出。`。**驗收**：程式輸出與 Hook 提醒都出現。將範例換成停用版本、重新啟動並再做一次，應不再出現 Hook 提醒；刪除 `my-check-hook` 後再次啟動，`/hooks` 不再列出它。
+- **glob 規則題**：用檔案總管（顯示隱藏資料夾）或編輯器建立 `.agents/rules` 與 `docs` 資料夾，依第 5 節內容存成 `docs-style.md`，重新啟動後送出建立簡介的提示詞。**驗收**：打開 `docs/intro.md` 可看到「## 學習目標」與至少一個 GitHub Alert。
+- **Hook 題**：用檔案總管或編輯器建立 `.agents` 資料夾，將完整 JSON 存成 `.agents/hooks.json`，重新啟動 agy，在 `/hooks` 確認已載入，再送出 `請實際執行 python3 main.py，回報輸出。`。**驗收**：程式輸出與 Hook 提醒都出現。將範例換成停用版本、重新啟動並再做一次，應不再出現 Hook 提醒；刪除 `my-check-hook` 後再次啟動，`/hooks` 不再列出它。
 
 練完移除本節新增的 `.agents/rules/docs-style.md` 與 Hook，保留成果檔供檢查。若要重做，使用新的 `06-retry` 練習路徑。
 

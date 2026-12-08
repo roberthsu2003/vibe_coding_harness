@@ -112,7 +112,7 @@ opencode
 | 情境 | 準備與實際操作 | 驗收 |
 | :--- | :--- | :--- |
 | A 補需求 | 先送出建立 python_notes 的原提示詞，再送出補充條件；來不及在工作中送出時，直接當下一輪要求追加。中斷題可先請它寫 20 個方法、工作中按 Esc 再改格式 | 檔案有中文說明、執行結果註解與 2 題練習 |
-| B 復原 | 先記下 `todo.md` 的兩條備註，再送出 `請刪掉 todo.md 的所有備註，只留下項目。`，確定內容已刪才 `/undo` | `cat todo.md` 重新看到「帶耳機」「截圖交作業」；`/redo` 可再次刪掉，再 `/undo` 還原 |
+| B 復原 | 先記下 `todo.md` 的兩條備註，再送出 `請刪掉 todo.md 的所有備註，只留下項目。`，確定內容已刪才 `/undo` | 打開 `todo.md` 重新看到「帶耳機」「截圖交作業」；`/redo` 可再次刪掉，再 `/undo` 還原 |
 | C 壓縮 | 先送出 `接下來的筆記都用三點摘要、小寫檔名，請記住。`，再 `/compact`，請它重述兩項格式；接著 `/new` 並用 `/sessions` 找回 | 能重述約定；新對話與舊對話可切換，短對話用量不一定減少 |
 | D 計畫 | 使用現成 notes.md，Plan 階段先用一般終端機 `git diff -- notes.md README.md` 檢查，切 Build 才同意修改 | 核准前無改動；核准後 intro.md、faq.md 存在且 README 連結正確 |
 | E 分岔 | 先 `/rename 自駕版`，再 `/fork`；在新對話要求另存 `travel-transit.md`，不要覆蓋 travel.md | 兩份檔案都存在，原檔仍是自駕；`/sessions` 切回原對話後檔案不會自動復原 |
@@ -121,11 +121,9 @@ opencode
 
 ### G 的完整 Git 練習
 
-本章初始素材已有 travel.md；為了重現「忘了加進 commit」，改用新檔 `travel-extra.md`。在一般終端機執行：
+本章初始素材已有 `travel.md`；為了重現「忘了加進 commit」，先用文字編輯器修改 `README.md`（在最後加上 `## 課堂進度` 與一行「完成 Git 補檔練習。」），並新增 **`travel-extra.md`**（內容寫 `# 加碼行程` 與「下午到公園散步。」）。接著在一般終端機只 commit `README.md`：
 
 ```bash
-printf '\n## 課堂進度\n完成 Git 補檔練習。\n' >> README.md
-printf '# 加碼行程\n\n下午到公園散步。\n' > travel-extra.md
 git add README.md
 git -c user.name=Classroom -c user.email=classroom@example.invalid -c commit.gpgsign=false commit -m "docs: 新增旅遊筆記"
 git status --short

@@ -206,11 +206,10 @@ Explain what README.md is in one short sentence.
 
 #### 步驟 3：換到電腦上另一個「全新空資料夾」驗證跨專案生效
 
-現在我們離開本專案，去 `/tmp` 建一個完全不相干的空資料夾測試：
+現在我們離開本專案，用**檔案總管**建立一個完全不相干的空資料夾（例如 `~/terminal-ai-labs/test-global-rule`），接著在一般終端機切換進去並直接用 `agy` 提問：
 
 ```bash
-# 在一般終端機執行：建立空資料夾並直接用 agy 提問
-mkdir -p /tmp/test-global-rule && cd /tmp/test-global-rule
+cd ~/terminal-ai-labs/test-global-rule
 agy -i "What is 1 + 1?"
 ```
 
@@ -233,7 +232,7 @@ agy -i "What is 1 + 1?"
 **MCP（Model Context Protocol）** 能讓 AI 連接外部工具（例如讀寫特定資料夾、查資料庫、操作 GitHub 或 Figma）。
 
 > [!TIP]
-> 第一次接觸 MCP？建議先看 [MCP 觀念與安全守則](../harness-extend/03-mcp-hooks.md#1-mcp讓-ai-接上外部教材與服務)，了解為什麼要限制最小存取範圍與留意提示詞風險，再回來做底下的連線實測。
+> 第一次接觸 MCP？建議先看 [第 04 站：MCP 觀念與安全守則](../harness-extend/04-mcp.md)，了解為什麼要限制最小存取範圍與留意提示詞風險，再回來做底下的連線實測。
 
 MCP 設定檔同樣分兩個層級：
 - **專案層級**：`<專案根目錄>/.agents/mcp_config.json`（只給這個專案用）

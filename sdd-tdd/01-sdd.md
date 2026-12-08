@@ -40,14 +40,13 @@ SDD 的做法是：**動手前先把這些決定寫成一份規格**。AI 照著
 
 ### 開始前：建立練習資料夾
 
-在**一般終端機**執行：
+先用**檔案總管**建立資料夾 `~/terminal-ai-labs/sdd-article`，再在**一般終端機**切換進去並啟動 `agy` 或 `opencode`：
 
 ```bash
-mkdir -p ~/terminal-ai-labs/sdd-article
 cd ~/terminal-ai-labs/sdd-article
 ```
 
-在這個資料夾啟動 `agy` 或 `opencode`。另外開一個終端機，同樣 `cd` 到這個資料夾，用來查看檔案。
+也可直接用檔案總管或文字編輯器打開這個資料夾來查看產出的檔案。
 
 > **為什麼要獨立一個資料夾？** AI 會讀取目前資料夾裡的檔案當作參考。每個範例一個資料夾，AI 就不會把別題的規格混進來，你也能清楚看到這一題產出了哪些檔案。
 
@@ -177,12 +176,11 @@ AI 會列出一串問題。逐一回答，例如：
 
 ### 開始前：建立練習資料夾
 
+用**檔案總管**建立 `~/terminal-ai-labs/password-rules` 資料夾，再到一般終端機切換進去並重新啟動 `agy` 或 `opencode`：
+
 ```bash
-mkdir -p ~/terminal-ai-labs/password-rules
 cd ~/terminal-ai-labs/password-rules
 ```
-
-在這個資料夾重新啟動 `agy` 或 `opencode`。
 
 > **為什麼要重新啟動？** AI 會把目前資料夾當成工作範圍。換了題目就換資料夾、重新開始對話，上一題的文章規格就不會干擾這一題。
 
@@ -260,12 +258,11 @@ cd ~/terminal-ai-labs/password-rules
 
 ### 開始前：建立練習資料夾
 
+用**檔案總管**建立 `~/terminal-ai-labs/grade-rules` 資料夾，再到一般終端機切換進去並重新啟動 `agy` 或 `opencode`：
+
 ```bash
-mkdir -p ~/terminal-ai-labs/grade-rules
 cd ~/terminal-ai-labs/grade-rules
 ```
-
-在這個資料夾重新啟動 `agy` 或 `opencode`。
 
 ### 步驟 1：釐清需求
 

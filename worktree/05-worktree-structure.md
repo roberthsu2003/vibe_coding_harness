@@ -37,8 +37,9 @@ ml-notes/                        ← 母目錄（主專案，停在 main）
 
 **自己打指令**
 
+先用文字編輯器在 `.gitignore` 最後加上一行 `.worktrees/` 並儲存，再到終端機 commit：
+
 ```bash
-echo '.worktrees/' >> .gitignore            # 加入 .gitignore，>> 是加在檔案最後
 git add .gitignore
 git commit -m "chore: 忽略 .worktrees"
 ```
@@ -78,8 +79,9 @@ Worktree 隔離的是**專案裡的檔案和目前的分支**，不是整台電�
 
 **自己打指令**
 
+先用文字編輯器在 `.gitignore` 最後加上一行 `references/` 並儲存，再到終端機 commit：
+
 ```bash
-echo 'references/' >> .gitignore
 git add .gitignore
 git commit -m "chore: 忽略 references"
 ```

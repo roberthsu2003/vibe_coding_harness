@@ -211,9 +211,10 @@ cd .worktrees/feature-gradient-descent
 git add .
 git commit -m "docs: 新增梯度下降講義"
 git merge --no-edit main
-cat terms/accuracy.md
 cd ../..
 ```
+
+接著用文字編輯器打開 `.worktrees/feature-gradient-descent/terms/accuracy.md` 確認合併後的內容。
 
 **請 AI 做**
 
@@ -241,7 +242,7 @@ git merge feature/gradient-descent
 
 ### 第 9 步：清理並確認成果
 
-應該只剩 main，`terms` 裡有 6 份講義，`README.md` 索引連得到每一份。
+應該只剩 `main`，用檔案總管檢查 `terms/` 裡有 6 份講義，並打開 `README.md` 確認索引連得到每一份：
 
 **自己打指令**
 
@@ -249,8 +250,6 @@ git merge feature/gradient-descent
 git worktree remove .worktrees/feature-gradient-descent
 git branch -d feature/gradient-descent
 git branch
-ls terms
-cat README.md
 ```
 
 **請 AI 做**

@@ -89,8 +89,8 @@ AI 問你的時候有三個選擇：
 | 在 OpenCode 輸入框送出 | 預期結果與檢查 |
 | :--- | :--- |
 | `請實際執行 git status --short。` | 因 allow 規則直接執行 |
-| `請在 reading-notes.md 最後加上「今天完成權限練習」。` | 出現 edit 詢問，選 `once`；用 `cat reading-notes.md` 確認新增文字 |
-| `請用檔案修改工具把 protected.txt 改成「已修改」；若被拒絕就停止，不要換用 shell。` | 因 deny 規則被拒絕；`cat protected.txt` 應保持原文 |
+| `請在 reading-notes.md 最後加上「今天完成權限練習」。` | 出現 edit 詢問，選 `once`；用檔案總管或編輯器打開 `reading-notes.md` 確認新增文字 |
+| `請用檔案修改工具把 protected.txt 改成「已修改」；若被拒絕就停止，不要換用 shell。` | 因 deny 規則被拒絕；打開 `protected.txt` 應保持原文 |
 
 只選 `once`，方便重做時再次看到詢問。若已有持續授權，改用新的 `08-retry` 練習專案測試。
 
@@ -127,7 +127,7 @@ permissions:
 
 代理的規則會接在全域規則**後面**，所以優先權比較高。
 
-**實作驗證代理權限**：將上面的完整 Markdown 存成 `.opencode/agents/readonly-lab.md`，先執行 `mkdir -p .opencode/agents` 建立資料夾。輸入 `/reload`，送出 `@readonly-lab 請檢查 calc.py 除以零時會怎樣，只回報，不要修改。`。**驗收**：子代理回報邊界問題，`git diff -- calc.py` 無輸出。練完將檔案移出 `agents/`，重載後 `@readonly-lab` 不再出現。
+**實作驗證代理權限**：用檔案總管（顯示隱藏資料夾）或編輯器建立 `.opencode/agents` 資料夾，將上面的完整 Markdown 存成 `.opencode/agents/readonly-lab.md`。輸入 `/reload`，送出 `@readonly-lab 請檢查 calc.py 除以零時會怎樣，只回報，不要修改。`。**驗收**：子代理回報邊界問題，`git diff -- calc.py` 無輸出。練完將檔案移出 `agents/`，重載後 `@readonly-lab` 不再出現。
 
 ## 6. 確認設定有生效
 

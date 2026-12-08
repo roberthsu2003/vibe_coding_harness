@@ -5,7 +5,7 @@
 **這一站你會學到**：用 `AGENTS.md` 告訴 AI 這個專案的規矩，讓它照你的方式工作。
 
 > [!TIP]
-> **先看共通觀念更好上手！** Rules（`AGENTS.md`）幾乎是現在所有 AI Harness 都有的專案規則格式。建議先讀完 [Rules、Skill、MCP、Hook 共通觀念](../harness-extend/) 與 [第 02 站：好規則怎麼寫](../harness-extend/02-rules-skills.md)，了解哪些內容該寫進 `AGENTS.md`、哪些該拆成 Skill，再回來套用 OpenCode 的設定。
+> **先看共通觀念更好上手！** Rules（`AGENTS.md`）幾乎是現在所有 AI Harness 都有的專案規則格式。建議先讀完 [Rules、Skill、MCP、Hook 共通觀念](../harness-extend/) 與 [第 02 站：Rules 規則完整講解](../harness-extend/02-rules.md)，了解哪些內容該寫進 `AGENTS.md`、哪些該拆成 Skill，再回來套用 OpenCode 的設定。
 
 ---
 
@@ -124,13 +124,7 @@ AI 回答「使用 uv、用 `uv add` 安裝」就代表它讀到了。
 
 ### 再試拆分規則檔
 
-在一般終端機執行：
-
-```bash
-mkdir -p docs/規範
-```
-
-用編輯器新增 `docs/規範/筆記.md`，內容為：
+先用檔案總管建立 `docs/規範` 資料夾，再用編輯器新增 `docs/規範/筆記.md`，內容為：
 
 ```markdown
 - 新增 docs/ 底下的 Markdown 文件時，開頭必須有「## 學習目標」。

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 956 224" width="956" height="224" role="img" aria-labelledby="title desc">
-  <title id="title">Rules、Skill、MCP、Hook 學習路線</title>
-  <desc id="desc">第一站認識四種擴充方式與分工，第二站寫好規則和 Skill，第三站接上 MCP 並用 Hook 把關，第四站把全部組成一個講義寫作助手。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 404" width="980" height="404" role="img" aria-labelledby="title desc">
+  <title id="title">Rules、Skill、MCP、Hook 六站學習路線</title>
+  <desc id="desc">第 01 站看懂全貌與 Session、回合、Context Window；第 02 站專攻 Rules 規則；第 03 站專攻 Skill 技能；第 04 站專攻 MCP 外部工具與安全守則；第 05 站專攻 Hook 事件掛鉤；第 06 站把全部組合成一個講義寫作助手。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M1 1l7 4-7 4" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -8,52 +8,80 @@
   </defs>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
-    .step { font-size: 17px; font-weight: 750; fill: #fff; }
-    .name { font-size: 23px; font-weight: 750; fill: #0f172a; }
-    .detail { font-size: 19px; fill: #334155; }
-    .outcome { font-size: 17px; fill: #475569; }
+    .step { font-size: 16px; font-weight: 750; fill: #fff; }
+    .name { font-size: 21px; font-weight: 750; fill: #0f172a; }
+    .detail { font-size: 16px; fill: #334155; }
+    .outcome { font-size: 14px; fill: #475569; }
   </style>
 
-  <rect x="1" y="1" width="954" height="222" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
-  <g fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)">
-    <path d="M231 112h22"/>
-    <path d="M467 112h22"/>
-    <path d="M703 112h22"/>
+  <rect x="1" y="1" width="978" height="402" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+
+  <!-- Row 1 Arrows & Row 1->2 Connector -->
+  <g fill="none" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path d="M312 102h30"/>
+    <path d="M636 102h30"/>
+    <path d="M814 182v19H166v19"/>
+    <path d="M312 302h30"/>
+    <path d="M636 302h30"/>
   </g>
 
+  <!-- 01 -->
   <g transform="translate(24 24)">
-    <rect width="200" height="176" rx="14" fill="#fff" stroke="#a5b4fc"/>
-    <rect x="16" y="16" width="46" height="28" rx="14" fill="#4338ca"/>
-    <text x="39" y="36" class="step" text-anchor="middle">01</text>
-    <text x="16" y="84" class="name">全貌</text>
-    <text x="16" y="119" class="detail">四種擴充怎麼分工</text>
-    <text x="16" y="147" class="outcome">盤點目前的設定</text>
+    <rect width="284" height="156" rx="14" fill="#fff" stroke="#a5b4fc"/>
+    <rect x="18" y="16" width="46" height="28" rx="14" fill="#334155"/>
+    <text x="41" y="35" class="step" text-anchor="middle">01</text>
+    <text x="18" y="76" class="name">全貌與分工</text>
+    <text x="18" y="106" class="detail">分清 Session、回合與白板</text>
+    <text x="18" y="132" class="outcome">搞懂四種擴充什麼時候出場</text>
   </g>
 
-  <g transform="translate(260 24)">
-    <rect width="200" height="176" rx="14" fill="#fff" stroke="#99d9cf"/>
-    <rect x="16" y="16" width="46" height="28" rx="14" fill="#0f766e"/>
-    <text x="39" y="36" class="step" text-anchor="middle">02</text>
-    <text x="16" y="84" class="name">Rules 與 Skill</text>
-    <text x="16" y="119" class="detail">寫給 AI 看的文字</text>
-    <text x="16" y="147" class="outcome">規則短、手冊按需讀</text>
+  <!-- 02 -->
+  <g transform="translate(348 24)">
+    <rect width="284" height="156" rx="14" fill="#fff" stroke="#818cf8"/>
+    <rect x="18" y="16" width="46" height="28" rx="14" fill="#4338ca"/>
+    <text x="41" y="35" class="step" text-anchor="middle">02</text>
+    <text x="18" y="76" class="name">Rules 規則</text>
+    <text x="18" y="106" class="detail">AGENTS.md 與條件規則</text>
+    <text x="18" y="132" class="outcome">寫短、寫準、附原因不被忽略</text>
   </g>
 
-  <g transform="translate(496 24)">
-    <rect width="200" height="176" rx="14" fill="#fff" stroke="#d8b4fe"/>
-    <rect x="16" y="16" width="46" height="28" rx="14" fill="#7e22ce"/>
-    <text x="39" y="36" class="step" text-anchor="middle">03</text>
-    <text x="16" y="84" class="name">MCP 與 Hook</text>
-    <text x="16" y="119" class="detail">接工具、設關卡</text>
-    <text x="16" y="147" class="outcome">Hook 一定會執行</text>
+  <!-- 03 -->
+  <g transform="translate(672 24)">
+    <rect width="284" height="156" rx="14" fill="#fff" stroke="#5eead4"/>
+    <rect x="18" y="16" width="46" height="28" rx="14" fill="#0f766e"/>
+    <text x="41" y="35" class="step" text-anchor="middle">03</text>
+    <text x="18" y="76" class="name">Skill 技能</text>
+    <text x="18" y="106" class="detail">按需載入的工作手冊</text>
+    <text x="18" y="132" class="outcome">三層載入省白板、寫好觸發簡介</text>
   </g>
 
-  <g transform="translate(732 24)">
-    <rect width="200" height="176" rx="14" fill="#fff" stroke="#fcd34d"/>
-    <rect x="16" y="16" width="46" height="28" rx="14" fill="#b45309"/>
-    <text x="39" y="36" class="step" text-anchor="middle">04</text>
-    <text x="16" y="84" class="name">組合實戰</text>
-    <text x="16" y="119" class="detail">打造講義寫作助手</text>
-    <text x="16" y="147" class="outcome">逐項驗收再分享</text>
+  <!-- 04 -->
+  <g transform="translate(24 224)">
+    <rect width="284" height="156" rx="14" fill="#fff" stroke="#c084fc"/>
+    <rect x="18" y="16" width="46" height="28" rx="14" fill="#7e22ce"/>
+    <text x="41" y="35" class="step" text-anchor="middle">04</text>
+    <text x="18" y="76" class="name">MCP 外部工具</text>
+    <text x="18" y="106" class="detail">接上外部教材與服務</text>
+    <text x="18" y="132" class="outcome">最小範圍權限與四條安全守則</text>
+  </g>
+
+  <!-- 05 -->
+  <g transform="translate(348 224)">
+    <rect width="284" height="156" rx="14" fill="#fff" stroke="#fdba74"/>
+    <rect x="18" y="16" width="46" height="28" rx="14" fill="#b45309"/>
+    <text x="41" y="35" class="step" text-anchor="middle">05</text>
+    <text x="18" y="76" class="name">Hook 事件掛鉤</text>
+    <text x="18" y="106" class="detail">系統保證執行的關卡</text>
+    <text x="18" y="132" class="outcome">四大時機自動檢查不靠 AI 記性</text>
+  </g>
+
+  <!-- 06 -->
+  <g transform="translate(672 224)">
+    <rect width="284" height="156" rx="14" fill="#fff" stroke="#fcd34d"/>
+    <rect x="18" y="16" width="46" height="28" rx="14" fill="#0369a1"/>
+    <text x="41" y="35" class="step" text-anchor="middle">06</text>
+    <text x="18" y="76" class="name">組合實戰</text>
+    <text x="18" y="106" class="detail">打造講義寫作助手</text>
+    <text x="18" y="132" class="outcome">踩線驗收並用 Git 分享給夥伴</text>
   </g>
 </svg>

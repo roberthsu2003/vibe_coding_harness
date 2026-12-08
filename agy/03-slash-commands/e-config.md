@@ -113,7 +113,7 @@ agy
 | `/effort` | 先用 `/model` 選單一、支援思考強度的模型，記下原強度，再 `/effort high` | 狀態列或提示顯示 high；送出 `請比較 draft.md 的兩種標題寫法` 看回答，再改回原強度 |
 | `/config` | 記下配色或通知原值，切換一次、關閉再重開 | 新值保留；練完還原原值 |
 | `/permissions`、`/skills`、`/agents`、`/mcp`、`/plugin` | 各開一次面板，記下一項已載入內容或「目前沒有」；看完按 Esc | 要新增實際內容，分別依第 04～08 站完整流程操作 |
-| `/add-dir` | 在一般終端機 `mkdir -p ~/terminal-ai-labs/extra-notes`，`printf '外部筆記：週六複習。\n' > ~/terminal-ai-labs/extra-notes/extra.md`；再在 agy 輸入 `/add-dir ~/terminal-ai-labs/extra-notes`，閱讀信任提示後加入 | 送出 `請讀剛加入資料夾的 extra.md，回報內容`，應包含「週六複習」；結束本次對話後檢查工作區清單，移除不再需要的附加目錄 |
+| `/add-dir` | 用檔案總管建立 `~/terminal-ai-labs/extra-notes`，用文字編輯器在裡面存一份寫上「`外部筆記：週六複習。`」的 `extra.md`；再在 agy 輸入 `/add-dir ~/terminal-ai-labs/extra-notes`，閱讀信任提示後加入 | 送出 `請讀剛加入資料夾的 extra.md，回報內容`，應包含「週六複習」；結束本次對話後檢查工作區清單，移除不再需要的附加目錄 |
 
 ### 少用指令也能實測
 

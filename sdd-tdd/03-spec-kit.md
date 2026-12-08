@@ -32,12 +32,11 @@ Spec Kit 把這些步驟做成固定的斜線指令，每一步都有範本：
 
 先確認 `uv` 已安裝，並選一套能正常連線的 agent。Antigravity CLI 的 Spec Kit Skills 需要 `agy` v1.0.0 以上。[課堂練習準備](../practice/) · [Antigravity 整合說明](https://github.github.com/spec-kit/integrations/agy.html)
 
-在**一般終端機**執行：
+先用檔案總管建立 `~/terminal-ai-labs` 資料夾，再在**一般終端機**安裝並切換進去：
 
 ```bash
 uv tool install specify-cli
 specify version
-mkdir -p ~/terminal-ai-labs
 cd ~/terminal-ai-labs
 ```
 

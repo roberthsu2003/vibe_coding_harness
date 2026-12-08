@@ -169,8 +169,9 @@ git merge fix/overfit-symptom
 
 ```bash
 git status                  # both modified（雙方修改）的就是衝突的檔案
-cat terms/overfitting.md    # 看衝突的內容
 ```
+
+接著用文字編輯器打開 `terms/overfitting.md`，直接看裡面的衝突標記與兩邊內容。
 
 **請 AI 做**
 
@@ -206,12 +207,11 @@ git merge --abort   # 回到合併前的狀態
 
 > 如果兩邊改的內容互不相關，例如兩條分支都在索引最後加了一行不同的名詞，就請 AI「保留兩邊的內容，並刪掉衝突標記」。
 
-確認內容正確、標記也刪乾淨了，再完成合併：
+用文字編輯器打開 `terms/overfitting.md` 確認內容正確、衝突標記也刪乾淨了，再在終端機完成合併：
 
 **自己打指令**
 
 ```bash
-cat terms/overfitting.md
 git add terms/overfitting.md                      # 標記為已解決
 git commit -m "merge: 合併 fix/overfit-symptom"   # 完成合併
 ```
@@ -239,8 +239,9 @@ git commit -m "merge: 合併 fix/overfit-symptom"   # 完成合併
 
 ```bash
 git reset --merge ORIG_HEAD   # 要在合併後馬上執行，中間不要做其他合併或 reset
-cat terms/overfitting.md      # 定義回到只有「原因」的版本
 ```
+
+接著用文字編輯器打開 `terms/overfitting.md`，確認定義回到只有「原因」的版本。
 
 **請 AI 做**
 

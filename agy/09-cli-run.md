@@ -40,7 +40,7 @@ agy -p "請把剛才發現的問題與重現方法存成 review.md，不改 Pyth
 agy -p "只讀 src/auth.py，回報函式名稱與用途" --output-format json
 ```
 
-**驗收**：第 1 步應提到兩個 Python 指令，第 2 步指出 `ZeroDivisionError`，第 3 步用 `cat review.md` 確認有相同問題，第 4 步輸出可解析的 JSON 且內容提到 `login`。模型不可用時換成 `agy models` 實際列出的模型；Orchestrator 不加 `--effort`。
+**驗收**：第 1 步應提到兩個 Python 指令，第 2 步指出 `ZeroDivisionError`，第 3 步打開 `review.md` 確認有相同問題，第 4 步輸出可解析的 JSON 且內容提到 `login`。模型不可用時換成 `agy models` 實際列出的模型；Orchestrator 不加 `--effort`。
 
 ### Orchestrator 完整修改題（帳號有此選項才做）
 

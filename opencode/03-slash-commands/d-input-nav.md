@@ -119,14 +119,14 @@ EDITOR=nano opencode --standalone
 
 送出「你好」後輸入 `/editor`，在 nano 輸入 `請在 notes/faq.md 追加一題「如何查看改動？」，答案是使用 /diff。`，按 `Ctrl+O`、`Enter` 儲存，`Ctrl+X` 關閉。回到輸入框後再按 `Enter`。
 
-**驗收**：`cat notes/faq.md` 可見新增問答；編輯器返回文字與 AI 修改流程都有實際發生。
+**驗收**：打開 `notes/faq.md` 可見新增問答；編輯器返回文字與 AI 修改流程都有實際發生。
 
 ### B. 內建終端機與切換工作目錄
 
 1. 對話開始後輸入 `/terminal`，在終端機窗格執行 `pwd`、`ls notes`，應看到本節路徑與 ch1、ch2、ch3、faq。
 2. 在該 shell 輸入 `exit` 結束，將焦點切回 OpenCode 對話輸入框，再輸入 `/cd notes`。
 3. 送出 `請讀 faq.md，回報第一個標題，不修改`，應找到「常見問題」；再 `/cd ..` 回原目錄。
-4. 離開本節，在一般終端機 `mkdir -p ~/terminal-ai-labs/second-project`，執行 `opencode ~/terminal-ai-labs/second-project`，送出「這是第二專案」後離開，再回本節啟動。
+4. 離開本節，先用檔案總管建立 `~/terminal-ai-labs/second-project`，再到一般終端機執行 `opencode ~/terminal-ai-labs/second-project`，送出「這是第二專案」後離開，再回本節啟動。
 5. 輸入 `/open`，選剛才的 second-project，確認路徑改變；再 `/open` 選回本節。
 
 **驗收**：兩個資料夾都在最近專案清單中，切換後路徑與讀取結果一致；不用只看 AI 是否聲稱切換成功。
@@ -142,7 +142,7 @@ git worktree list
 
 回 OpenCode 輸入 `/worktrees`，應能看到新工作區。切到該工作區，在 Build 送出 `請建立 worktree-note.md，寫「此檔只屬於新工作區」。`。
 
-**驗收**：一般終端機 `cat ../03-d-worktree/worktree-note.md` 能讀到內容，原工作區沒有該檔。看完從 OpenCode 切回原工作區，在一般終端機執行 `mv ../03-d-worktree/worktree-note.md ./worktree-note-result.md` 保存成果，再執行 `git worktree remove ../03-d-worktree`；不要用 force 刪掉尚未保存的檔案。`git worktree list` 應只剩原工作區。要使用面板的新增／刪除按鈕，可再做一次，名稱改為 notes-panel，結果也要用 git worktree list 驗證。
+**驗收**：用檔案總管或編輯器打開 `../03-d-worktree/worktree-note.md` 能讀到內容，原工作區沒有該檔。看完從 OpenCode 切回原工作區，用檔案總管把 `../03-d-worktree/worktree-note.md` 移回目前資料夾並改名為 `worktree-note-result.md` 保存成果，再在一般終端機執行 `git worktree remove ../03-d-worktree`（不要用 force 刪掉尚未保存的檔案），`git worktree list` 應只剩原工作區。要使用面板的新增／刪除按鈕，可再做一次，名稱改為 notes-panel，結果也要用 git worktree list 驗證。
 
 ### D. 用自己的瀏覽器配對
 

@@ -180,13 +180,12 @@ git branch -D experiment/qa-format             # 確定不要了才用 -D（強�
 > [!WARNING]
 > 只有**確定整條都不要**時才能用 `-D`。不確定的話就先留著，留一條分支幾乎不佔空間。
 
-確認結果：應該只剩 main，過擬合的講義也回到原本的格式，定義還是「模型學得太細。」
+確認結果：用檔案總管或編輯器打開 `terms/overfitting.md`，應該回到原本的格式，定義還是「模型學得太細。」；並在終端機確認只剩 `main` 分支：
 
 **自己打指令**
 
 ```bash
 git branch
-cat terms/overfitting.md
 ```
 
 **請 AI 做**

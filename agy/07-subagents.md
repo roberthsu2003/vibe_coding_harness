@@ -106,11 +106,9 @@ agy
 
 #### 步驟 2：建立區域自訂代理 `.agents/agents/code-reviewer/agent.md`
 
-在終端機執行以下指令（或直接請 AI 幫你建立這個檔案）：
+用檔案總管（Mac Finder 按 `Cmd + Shift + .` 顯示隱藏資料夾、Windows 勾選「顯示隱藏的項目」）建立 `.agents/agents/code-reviewer/` 資料夾，再用文字編輯器建立 **`agent.md`**（或直接請 AI 幫你建立）：
 
-```bash
-mkdir -p .agents/agents/code-reviewer
-cat << 'EOF' > .agents/agents/code-reviewer/agent.md
+```markdown
 ---
 name: code-reviewer
 description: 嚴格的程式碼審查專家，專門找出潛在 Bug、邊界條件錯誤與安全漏洞。當使用者要求進行 Code Review 或檢查程式碼品質時使用。
@@ -132,7 +130,6 @@ mainAgent: true
 1. **🎯 總體評分**（1～5 顆星）
 2. **🐛 發現的潛在問題**（例如除以零、未處理例外、型別問題）
 3. **💡 具體修改建議**（附上建議修改後的程式碼片段）
-EOF
 ```
 
 #### 步驟 3：確認 `agy` 有抓到這個新代理
@@ -173,11 +170,9 @@ EOF
 
 #### 步驟 1：在全域目錄建立 `~/.gemini/config/agents/note-editor/agent.md`
 
-在終端機執行（或在 `agy` 對話框請 AI 幫你建）：
+用檔案總管（顯示隱藏資料夾）建立 `~/.gemini/config/agents/note-editor/` 資料夾，再用文字編輯器新增 **`agent.md`**（或在 `agy` 對話框請 AI 幫你建）：
 
-```bash
-mkdir -p ~/.gemini/config/agents/note-editor
-cat << 'EOF' > ~/.gemini/config/agents/note-editor/agent.md
+```markdown
 ---
 name: note-editor
 description: 繁體中文筆記潤稿與錯別字校對專家。當使用者需要檢查文章錯字、排版或潤飾 Markdown 筆記時委派給此代理。
@@ -197,7 +192,6 @@ mainAgent: true
 1. 找出檔案中的錯別字、不通順的語句、中英文夾雜未加空白或標點符號問題。
 2. 固定輸出一個「**修改前後對照表**」（欄位：原句、建議修改、原因說明）。
 3. 最後給出一份排版與閱讀體驗的小建議。
-EOF
 ```
 
 #### 步驟 2：建立一份有錯字的測試筆記並呼叫 `note-editor`
@@ -218,7 +212,7 @@ EOF
 
 ### 兩個自訂代理的驗收與重載
 
-- **code-reviewer**：用 `cat calc.py` 記下原內容，完成審查後再執行 `git diff -- calc.py`。**應看到**報告指出除以零風險、三個指定小節，且沒有修改差異。若回覆只說啟動成功，請再點名要求它完成檢查並回傳報告。
+- **code-reviewer**：先打開 `calc.py` 記下原內容，完成審查後再執行 `git diff -- calc.py`。**應看到**報告指出除以零風險、三個指定小節，且沒有修改差異。若回覆只說啟動成功，請再點名要求它完成檢查並回傳報告。
 - **note-editor**：讀取 `draft-note.md`，報告應至少指出「成式／真得／方變」三處錯字。另建一個空資料夾、在其中啟動 agy，輸入 `/agents` 應仍找到 `note-editor`，但找不到專案限定的 `code-reviewer`，這才驗證了全域與區域的差別。
 - **載入**：若建立後選單沒有更新，先離開並在本章資料夾重新啟動 agy，再輸入 `/agents`。全域練習前請確認同名檔案原本不存在，避免覆蓋自己的代理。
 
@@ -227,13 +221,13 @@ EOF
 | 角色 | 準備與輸入 | 驗收與收尾 |
 | :--- | :--- | :--- |
 | research | 本章已附 README 與 notes/；輸入 `請派 research 子代理列出 notes/ 的 Markdown 檔名、標題與行數，只讀不改。` | 清單至少含 ch1、ch2、ch3、faq；對照一般終端機 `wc -l notes/*.md` |
-| self | 輸入 `請派 self 子代理建立 self-summary.md，讀取 README.md 後寫出三點摘要。` | `cat self-summary.md` 有三點摘要，且在 `/agents` 有對應紀錄 |
+| self | 輸入 `請派 self 子代理建立 self-summary.md，讀取 README.md 後寫出三點摘要。` | 打開 `self-summary.md` 確認有三點摘要，且在 `/agents` 有對應紀錄 |
 | browser | 先完成 [03-C 瀏覽器練習](03-slash-commands/c-tasks.md#browser讓-ai-操作瀏覽器查資料) | 看到瀏覽器工具紀錄與本機頁面結果，結束後停止伺服器 |
 | image-generator | 輸入 `請使用 image-generator 產生一張沒有文字的藍色機器人插圖，存成 robot.png，最後回報實際路徑。` | 用檔案總管打開回報的圖片；需帳號支援圖片功能與額度。無權限時記錄限制，不能以文字描述當成圖片成果 |
 
 ### 停用、恢復與停止的實測
 
-在一般終端機把 `.agents/agents/code-reviewer/agent.md` 改名成 `agent.md.bak`，重新啟動，確認 `code-reviewer` 不在清單；再改回並重啟，確認重新出現。
+用檔案總管將 `.agents/agents/code-reviewer/agent.md` 改名成 `agent.md.bak`，重新啟動，確認 `code-reviewer` 不在清單；再改回原檔名並重啟，確認重新出現。
 
 要觀察停止操作，送出 `請派 research 子代理逐一閱讀目前全部 Python 和 Markdown 檔，整理每個檔案的用途與行數。`，立刻進入 `/agents`。若仍為 `running`，選中後按 `K`，確認狀態變為已停止；若已做完，直接查看完成紀錄即可，不必為了練習強行重啟更多工作。最後依第 6 節只清除本次建立的代理；重啟後確認這兩個名稱消失，其他既有代理仍在。
 
@@ -300,25 +294,21 @@ EOF
 | **檔案位置** | `.agents/agents/<名稱>/agent.md`<br>（或 `.agents/agents/<名稱>.md`） | `~/.gemini/config/agents/<名稱>/agent.md`<br>（或 `~/.gemini/config/agents/<名稱>.md`） | `~/.gemini/config/plugins/<外掛名>/agents/` |
 | **查看目前已載入** | 終端機跑 `agy agent`<br>或對話框打 `/agents` | 終端機跑 `agy agent`<br>或對話框打 `/agents` | 終端機跑 `agy agent`<br>或對話框打 `/plugin` |
 | **暫時停用（不刪除）** | 把 `agent.md` 改名為 `agent.md.bak` | 把 `agent.md` 改名為 `agent.md.bak` | `agy plugin disable <外掛名>` |
-| **徹底刪除（終端機指令）** | `rm -rf .agents/agents/<名稱>` | `rm -rf ~/.gemini/config/agents/<名稱>` | `agy plugin uninstall <外掛名>` |
+| **徹底刪除（檔案總管）** | 用檔案總管刪除 `.agents/agents/<名稱>` 資料夾 | 用檔案總管刪除 `~/.gemini/config/agents/<名稱>` 資料夾 | `agy plugin uninstall <外掛名>` |
 | **徹底刪除（免打指令・叫 AI 刪）** | 對 AI 說：<br>`請幫我刪除這個專案的 <名稱> 自訂代理` | 對 AI 說：<br>`請幫我刪除全域的 <名稱> 自訂代理` | 輸入 `/plugin` 從管理面板移除外掛 |
 
 #### 動手清理：把剛剛練習建立的兩個自訂代理刪掉
 
-你可以選擇**在終端機執行指令**，或**直接請 AI 幫你刪除**：
+你可以選擇**用檔案總管手動刪除**，或**直接請 AI 幫你刪除**：
 
-**方法一：在一般終端機執行刪除指令並驗證**
+**方法一：用檔案總管刪除並驗證**
 
-```bash
-# 1. 刪除區域（專案）的 code-reviewer 代理與測試檔
-rm -rf .agents/agents/code-reviewer calc.py
-
-# 2. 刪除全域（個人）的 note-editor 代理與測試筆記
-rm -rf ~/.gemini/config/agents/note-editor draft-note.md
-
-# 3. 檢查是否已徹底清除（若無其他自訂代理，輸出應為空白）
-agy agent
-```
+1. 在檔案總管（Mac Finder 按 `Cmd + Shift + .` 顯示隱藏資料夾、Windows 勾選「顯示隱藏的項目」）刪除專案裡的 **`.agents/agents/code-reviewer`** 資料夾與測試檔 **`calc.py`**。
+2. 在檔案總管刪除個人目錄裡的 **`~/.gemini/config/agents/note-editor`** 資料夾與測試筆記 **`draft-note.md`**。
+3. 在一般終端機檢查是否已徹底清除（若無其他自訂代理，輸出應為空白）：
+   ```bash
+   agy agent
+   ```
 
 **方法二：直接在 `agy` 對話框用中文請 AI 刪除**
 
