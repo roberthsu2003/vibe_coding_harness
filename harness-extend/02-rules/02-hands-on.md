@@ -8,7 +8,11 @@
 
 ## 1. 準備練習資料夾
 
-全程只寫 Markdown 講義，不需要任何程式專案。先用**檔案總管（Mac Finder / Windows 檔案總管）**建立 `~/terminal-ai-labs/handout/02`，在裡面建立 `chapters` 與 `drafts` 兩個子資料夾，並用**文字編輯器**新增以下兩份測試檔：
+全程只寫 Markdown 講義，不需要任何程式專案。請依序完成以下準備：
+
+1. 用**檔案總管（Mac Finder / Windows 檔案總管）**建立練習資料夾 `~/terminal-ai-labs/handout/02`。
+2. 在 `02/` 裡面建立 `chapters` 與 `drafts` 兩個子資料夾。
+3. 用**文字編輯器**新增以下兩份測試檔：
 
 **`syllabus.md`**（放在 `02/` 根目錄）：
 
