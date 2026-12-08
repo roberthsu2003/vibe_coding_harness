@@ -18,9 +18,9 @@
 
 ---
 
-## 課程目錄（共 7 章、15 頁，建議依序點開閱讀）
+## 課程目錄（共 7 章、16 頁，建議依序點開閱讀）
 
-每一章都固定分成「**觀念篇**」與「**實作篇**」。第 02～06 章的實作篇各有 **2～3 個範例**，附預期結果、驗收清單、卡關排解與自我挑戰，可以照著自學。
+第 02、04～06 章固定分成「**觀念篇**」與「**實作篇**」，第 03 章則先安排「**外部 Skill 體驗篇**」，再進「**觀念篇**」與「**自訂實作篇**」。各章實作篇附有預期結果、驗收清單、卡關排解與自我挑戰，可以照著自學。
 
 ### [第 01 章：先看全貌](01-overview/README.md)（入門 ★）
 - [1-1　Session、回合與記憶白板](01-overview/01-session-and-memory.md) — 分清一場對話、一回合與 Context Window
@@ -32,8 +32,9 @@
 - [2-2　動手做：建立專案規則並比較規則寫法](02-rules/02-hands-on.md) — **實作篇**：① 建立 `AGENTS.md` 並驗證 ② 模糊 vs 具體規則對照實驗
 
 ### [第 03 章：Skill 技能](03-skills/README.md)（進階 ★★）
-- [3-1　Skill 技能：按需載入的工作手冊](03-skills/01-concepts.md) — **觀念篇**：三層漸進載入與 `description` 寫法
-- [3-2　動手做：自訂 Skill、安裝 GitHub 外部 Skill 與管理移除](03-skills/02-hands-on.md) — **實作篇**：① 過長規則拆成 Skill ② 附範本的 Skill ③ 安裝 GitHub 外部 Skill 與檢查／移除
+- [3-1　先體驗外部 Skill：安裝、檢查、實測與移除](03-skills/01-external-skills.md) — **外部體驗篇**：從 GitHub 安裝 `doc-coauthoring` 與 `internal-comms`、檢查、實測與移除
+- [3-2　Skill 技能：按需載入的工作手冊](03-skills/02-concepts.md) — **觀念篇**：與 Rules 分工、三層漸進載入、`description` 寫法與安全守則
+- [3-3　動手做：打造自己的 Skill（quiz-maker 與 glossary-maker）](03-skills/03-hands-on.md) — **自訂實作篇**：① 過長規則拆成 Skill ② 附範本的 Skill 與「該／不該觸發」測試
 
 ### [第 04 章：MCP 外部工具](04-mcp/README.md)（進階 ★★）
 - [4-1　MCP 外部工具：接上資料與安全守則](04-mcp/01-concepts.md) — **觀念篇**：連線方式、記憶空間與四條安全守則

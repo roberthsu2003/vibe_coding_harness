@@ -64,4 +64,4 @@ AI 本來只能讀寫你目前打開的工作資料夾，碰不到你的 Notion 
 
 ---
 
-[← 上一頁：3-2 動手拆出 quiz-maker 技能](../03-skills/02-hands-on.md)　｜　[📖 課程總目錄](../README.md)　｜　[下一頁：4-2 動手接上參考資料夾 →](02-hands-on.md)
+[← 上一頁：3-3 動手打造自己的 Skill](../03-skills/03-hands-on.md)　｜　[📖 課程總目錄](../README.md)　｜　[下一頁：4-2 動手接上參考資料夾 →](02-hands-on.md)

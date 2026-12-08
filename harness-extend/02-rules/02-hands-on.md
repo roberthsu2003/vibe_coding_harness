@@ -270,4 +270,4 @@ cd ~/terminal-ai-labs/handout/02
 
 ---
 
-[← 上一頁：2-1 Rules 規則觀念](01-concepts.md)　｜　[📖 課程總目錄](../README.md)　｜　[下一頁：3-1 Skill 技能觀念 →](../03-skills/01-concepts.md)
+[← 上一頁：2-1 Rules 規則觀念](01-concepts.md)　｜　[📖 課程總目錄](../README.md)　｜　[下一頁：3-1 體驗外部 Skill →](../03-skills/01-external-skills.md)
