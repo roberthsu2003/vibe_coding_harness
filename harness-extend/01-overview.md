@@ -174,10 +174,10 @@ AI 處理一個需求時，會一直重複「思考 → 使用工具 → 看結�
 
 ## ✅ 自我檢查
 
-- [ ] 能分清楚一場對話（Session）、一回合（Turn）與 Context Window 的差別，知道 `SessionStart Hook` 只在開新對話時執行一次。
+- [ ] 能分清楚一場對話（Session）、一回合（Turn）與 Context Window 的差別，知道 `SessionStart Hook` 只在開新session時執行一次。
 - [ ] 能說明 `AGENTS.md`、`GEMINI.md` 和 `rules/*.md` 的不同與使用時機。
 - [ ] 能說出四種擴充方式各在工作流程的哪個時機起作用。
-- [ ] 知道為什麼 Rules 要寫短、Skill 的 `description` 要寫清楚。
+- [ ] 知道四種擴充方式各佔多少 Context Window，以及為什麼不常用的流程應該放進 Skill 而不是全部寫進 Rules。
 - [ ] 能說明「建議」和「保證」的差別，以及保護重要檔案該交給誰。
 - [ ] 能分辨斜線指令、Subagent、權限、Plugin 和四大項的差別。
 
