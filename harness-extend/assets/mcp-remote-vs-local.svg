@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">Remote 雲端端點與 Local 本機 stdio MCP 運作差異對照圖</title>
+  <desc id="desc">上半部說明 Remote MCP 是透過 HTTPS 連到服務商雲端端點，如 context7 與 GitHub 官方端點，並強調 GitHub 原始碼倉庫網頁不是連線端點。下半部說明 Local MCP 是在自己電腦透過 stdio 啟動本機程式，如 playwright 開真實瀏覽器與 ref-docs 限制只能讀取指定資料夾。</desc>
+  <defs>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#7e22ce" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    .pill { font-size: 12px; font-weight: 700; fill: #fff; }
+    .heading { font-size: 16px; font-weight: 750; fill: #0f172a; }
+    .card-title { font-size: 14.5px; font-weight: 750; fill: #0f172a; }
+    .note { font-size: 12.5px; fill: #334155; }
+    .code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 11.5px; fill: #4338ca; }
+    .warn { font-size: 12.5px; font-weight: 700; fill: #dc2626; }
+  </style>
+
+  <rect x="1" y="1" width="978" height="418" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+
+  <!-- Left Column: AI Tool -->
+  <rect x="24" y="24" width="210" height="372" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="42" y="42" width="96" height="24" rx="12" fill="#334155"/>
+  <text x="90" y="59" class="pill" text-anchor="middle">MCP 用戶端</text>
+  <text x="42" y="92" class="heading">你的 AI 工具</text>
+  <text x="42" y="114" class="note">agy ／ OpenCode</text>
+
+  <rect x="42" y="140" width="174" height="106" rx="10" fill="#faf5ff" stroke="#d8b4fe"/>
+  <text x="54" y="164" class="card-title">連上 Remote MCP</text>
+  <text x="54" y="186" class="note">只需設定 HTTPS 網址</text>
+  <text x="54" y="206" class="note">本機免裝 Node 套件</text>
+  <text x="54" y="226" class="note">需要金鑰或 OAuth</text>
+
+  <rect x="42" y="264" width="174" height="112" rx="10" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="54" y="288" class="card-title">啟動 Local MCP</text>
+  <text x="54" y="310" class="note">在你電腦啟動本機程式</text>
+  <text x="54" y="330" class="note">透過 stdio 交換訊息</text>
+  <text x="54" y="352" class="note">能操作本機檔案與瀏覽器</text>
+
+  <!-- Arrows -->
+  <path d="M240 120h52" fill="none" stroke="#7e22ce" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+  <text x="266" y="108" class="note" text-anchor="middle" style="fill:#7e22ce;font-weight:700;">HTTPS</text>
+
+  <path d="M240 310h52" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+  <text x="266" y="298" class="note" text-anchor="middle" style="fill:#0f766e;font-weight:700;">stdio</text>
+
+  <!-- Top Right: Remote MCP -->
+  <rect x="298" y="24" width="658" height="184" rx="16" fill="#faf5ff" stroke="#c084fc" stroke-width="1.5"/>
+  <rect x="316" y="40" width="136" height="24" rx="12" fill="#7e22ce"/>
+  <text x="384" y="57" class="pill" text-anchor="middle">Remote（遠端 HTTP）</text>
+  <text x="464" y="57" class="heading">服務商雲端伺服器端點</text>
+
+  <!-- Remote 1: context7 -->
+  <rect x="316" y="76" width="204" height="114" rx="10" fill="#fff" stroke="#d8b4fe"/>
+  <text x="330" y="98" class="card-title">1. context7（免帳密）</text>
+  <text x="330" y="118" class="code">mcp.context7.com/mcp</text>
+  <text x="330" y="142" class="note">• Upstash 架設於雲端</text>
+  <text x="330" y="162" class="note">• 查最新官方技術文件</text>
+  <text x="330" y="180" class="note">• 不再憑過時記憶作答</text>
+
+  <!-- Remote 2: github -->
+  <rect x="530" y="76" width="212" height="114" rx="10" fill="#fff" stroke="#d8b4fe"/>
+  <text x="544" y="98" class="card-title">2. github（官方端點）</text>
+  <text x="544" y="118" class="code">api.githubcopilot.com/mcp/</text>
+  <text x="544" y="142" class="note">• GitHub 官方雲端服務</text>
+  <text x="544" y="162" class="note">• 查倉庫、Issue 與 PR</text>
+  <text x="544" y="180" class="note">• 用 $GITHUB_PAT 或 OAuth</text>
+
+  <!-- Warning Card -->
+  <rect x="752" y="76" width="188" height="114" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="5 4"/>
+  <text x="764" y="100" class="warn">✕ 不要填 GitHub 倉庫頁</text>
+  <text x="764" y="122" class="note">github.com/... 只放原始碼</text>
+  <text x="764" y="142" class="note">不會幫你跑 MCP 伺服器，</text>
+  <text x="764" y="162" class="note">必須填服務商另外架好的</text>
+  <text x="764" y="180" class="note">HTTPS 端點網址</text>
+
+  <!-- Bottom Right: Local MCP -->
+  <rect x="298" y="222" width="658" height="174" rx="16" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+  <rect x="316" y="238" width="136" height="24" rx="12" fill="#0f766e"/>
+  <text x="384" y="255" class="pill" text-anchor="middle">Local（本機 stdio）</text>
+  <text x="464" y="255" class="heading">在你自己電腦上啟動的程式</text>
+
+  <!-- Local 1: playwright -->
+  <rect x="316" y="274" width="302" height="104" rx="10" fill="#fff" stroke="#99f6e4"/>
+  <text x="330" y="296" class="card-title">3. playwright（操控真實瀏覽器）</text>
+  <text x="330" y="316" class="code">npx -y @playwright/mcp@latest</text>
+  <text x="330" y="340" class="note">• 啟動本機瀏覽器開網頁、讀內容</text>
+  <text x="330" y="360" class="note">• 可直接截圖存成 preview.png 驗收</text>
+
+  <!-- Local 2: ref-docs -->
+  <rect x="632" y="274" width="308" height="104" rx="10" fill="#fff" stroke="#99f6e4"/>
+  <text x="646" y="296" class="card-title">4. ref-docs（最小範圍讀檔驗證）</text>
+  <text x="646" y="316" class="code">@modelcontextprotocol/server-filesystem</text>
+  <text x="646" y="340" class="note">• ✓ 允許讀 ref-materials/week1.md</text>
+  <text x="646" y="360" class="warn">• ✕ 越界讀 secret-note.md 直接回報拒絕</text>
+</svg>

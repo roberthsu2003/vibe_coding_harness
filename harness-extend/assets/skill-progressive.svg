@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 380" width="980" height="380" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 380" width="100%" role="img" aria-labelledby="title desc">
   <title id="title">Skill 三層漸進載入示意圖</title>
   <desc id="desc">說明 Skill 如何透過三層漸進載入節省 Context Window：第 1 層在開新 Session 只載入 name 與 description，像書背書名與簡介；第 2 層在 AI 判斷任務需要時才載入 SKILL.md 正文；第 3 層在正文指示時才讀取 references 與 examples 附錄檔案。</desc>
   <defs>

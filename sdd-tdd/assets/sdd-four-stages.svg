@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 310" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">SDD 規格驅動開發四階段流水線與需求變動回流圖</title>
+  <desc id="desc">橫向四個階段依序傳遞產出：階段 1 釐清需求產出問題與決定清單，階段 2 寫規格產出 spec.md 與編號驗收案例，階段 3 做計畫產出 outline.md 或 plan.md 與 tasks.md，階段 4 實作並逐條對照驗收案例。下方回流箭頭提醒：需求有變動時，要先修改 spec.md 再更新計畫與成品。</desc>
+  <defs>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#4338ca" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    .pill { font-size: 12px; font-weight: 700; fill: #fff; }
+    .title { font-size: 19px; font-weight: 750; fill: #0f172a; }
+    .card-title { font-size: 15.5px; font-weight: 750; fill: #0f172a; }
+    .note { font-size: 12.5px; fill: #334155; }
+    .out { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; fill: #4338ca; }
+    .loop { font-size: 13px; font-weight: 750; fill: #92400e; }
+  </style>
+
+  <rect x="1" y="1" width="918" height="308" rx="18" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="24" y="38" class="title">SDD 四階段：先把決定寫下來，再讓 AI 動手做</text>
+
+  <!-- Forward Arrows -->
+  <g fill="none" stroke="#4338ca" stroke-width="2.2" marker-end="url(#arrow-indigo)">
+    <path d="M226 142h20"/>
+    <path d="M450 142h20"/>
+    <path d="M674 142h20"/>
+  </g>
+
+  <!-- Stage 1 -->
+  <rect x="24" y="58" width="200" height="168" rx="14" fill="#fff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <rect x="38" y="74" width="66" height="22" rx="11" fill="#4338ca"/>
+  <text x="71" y="89" class="pill" text-anchor="middle">階段 1</text>
+  <text x="114" y="90" class="card-title">釐清需求</text>
+  <text x="38" y="120" class="note">請 AI 反問你要決定的事</text>
+  <text x="38" y="140" class="note">特別劃清「不做什麼」</text>
+  <text x="38" y="164" class="note">（屋主確認要幾房幾廳）</text>
+  <rect x="38" y="182" width="172" height="30" rx="8" fill="#eef2ff"/>
+  <text x="48" y="201" class="out">產出：問題與決定清單</text>
+
+  <!-- Stage 2 -->
+  <rect x="248" y="58" width="200" height="168" rx="14" fill="#fff" stroke="#818cf8" stroke-width="2"/>
+  <rect x="262" y="74" width="66" height="22" rx="11" fill="#4338ca"/>
+  <text x="295" y="89" class="pill" text-anchor="middle">階段 2</text>
+  <text x="338" y="90" class="card-title">寫成規格</text>
+  <text x="262" y="120" class="note">唯一事實來源（設計圖）</text>
+  <text x="262" y="140" class="note">含編號驗收案例 AC-01…</text>
+  <text x="262" y="164" class="note">寫出邊界與不合理輸入</text>
+  <rect x="262" y="182" width="172" height="30" rx="8" fill="#eef2ff"/>
+  <text x="272" y="201" class="out">產出：spec.md</text>
+
+  <!-- Stage 3 -->
+  <rect x="472" y="58" width="200" height="168" rx="14" fill="#fff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <rect x="486" y="74" width="66" height="22" rx="11" fill="#4338ca"/>
+  <text x="519" y="89" class="pill" text-anchor="middle">階段 3</text>
+  <text x="562" y="90" class="card-title">擬定計畫</text>
+  <text x="486" y="120" class="note">確認做法與順序再施工</text>
+  <text x="486" y="140" class="note">每項任務標註 AC 編號</text>
+  <text x="486" y="164" class="note">（改計畫比改成品便宜）</text>
+  <rect x="486" y="182" width="172" height="30" rx="8" fill="#eef2ff"/>
+  <text x="496" y="201" class="out">產出：plan / tasks.md</text>
+
+  <!-- Stage 4 -->
+  <rect x="696" y="58" width="200" height="168" rx="14" fill="#fff" stroke="#6ee7b7" stroke-width="1.5"/>
+  <rect x="710" y="74" width="66" height="22" rx="11" fill="#047857"/>
+  <text x="743" y="89" class="pill" text-anchor="middle">階段 4</text>
+  <text x="786" y="90" class="card-title">實作與驗收</text>
+  <text x="710" y="120" class="note">只說「依照 spec.md 實作」</text>
+  <text x="710" y="140" class="note">拿同一份 AC 逐條驗屋</text>
+  <text x="710" y="164" class="note">程式題可直接轉成 TDD</text>
+  <rect x="710" y="182" width="172" height="30" rx="8" fill="#ecfdf5"/>
+  <text x="720" y="201" class="out" style="fill:#047857;">產出：成品與驗收紀錄</text>
+
+  <!-- Feedback Loop: Change spec.md first -->
+  <path d="M796 226v24H348v-16" fill="none" stroke="#b45309" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrow-amber)"/>
+  <rect x="408" y="236" width="336" height="32" rx="10" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="576" y="257" class="loop" text-anchor="middle">需求變動時：先回來改 spec.md，再改計畫與成品</text>
+</svg>

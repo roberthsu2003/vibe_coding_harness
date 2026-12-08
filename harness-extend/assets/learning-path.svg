@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 404" width="1120" height="404" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 404" width="100%" role="img" aria-labelledby="title desc">
   <title id="title">Rules、Skill、MCP、Hook、Permissions 七站學習路線</title>
   <desc id="desc">第 01 站看懂全貌與 Session、回合、Context Window；第 02 站專攻 Rules 規則；第 03 站專攻 Skill 技能；第 04 站專攻 MCP 外部工具與安全守則；第 05 站專攻 Hook 事件掛鉤；第 06 站專攻 Permissions 權限控制與限定大專案指定資料夾；第 07 站把全部組合成一個講義寫作助手。</desc>
   <defs>

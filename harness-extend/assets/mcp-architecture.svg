@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 390" width="980" height="390" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 390" width="100%" role="img" aria-labelledby="title desc">
   <title id="title">MCP 連線架構與最小範圍安全邊界</title>
   <desc id="desc">左側是你的 AI 工具作為 MCP 用戶端，透過共通的 MCP 規格連接中間的 MCP 伺服器（提供 Tools、Resources、Prompts 三種能力）。右側呈現最小權限原則：伺服器在系統層強制把關，允許範圍內的檔案如 ref-materials/week1.md 可正常讀取，超出範圍的 secret-note.md 則直接回傳拒絕存取。</desc>
   <defs>

@@ -18,6 +18,8 @@
 > [!TIP]
 > **自學小撇步**：測試自己做的 MCP 時，請求裡一樣要寫明「請只用某某 MCP 的工具」，這樣才能確定是你的伺服器在運作，而不是 AI 自己順手讀檔或心算。
 
+![自製 Local MCP Server 的 stdio 運作架構、禁用 console.log 警示與三個範例對照圖](../assets/local-mcp-build.svg)
+
 ---
 
 ## 1. 建立自訂 MCP 工作區與測試素材

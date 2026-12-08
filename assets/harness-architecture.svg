@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">AI coding agent 由模型大腦與 Harness 五大職責組成</title>
+  <desc id="desc">左側顯示 AI coding agent 等於模型大腦加上外層 Harness 環境控制；右側列出 Harness 的五大核心職責：工具連接與 MCP、上下文治理與持久化、權限約束與安全圍欄、自動化驗證與修正迴圈、多 Agent 協同與分工，並連接到底部的真實開發環境。</desc>
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#4338ca" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    .pill { font-size: 12px; font-weight: 700; fill: #fff; }
+    .heading { font-size: 18px; font-weight: 750; fill: #0f172a; }
+    .card-title { font-size: 15px; font-weight: 750; fill: #0f172a; }
+    .sub { font-size: 12.5px; fill: #475569; }
+    .note { font-size: 12.5px; fill: #334155; }
+    .eq { font-size: 16px; font-weight: 750; fill: #4338ca; }
+  </style>
+
+  <rect x="1" y="1" width="978" height="418" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+
+  <!-- Left Outer Container: AI coding agent -->
+  <rect x="24" y="24" width="330" height="372" rx="16" fill="#eef2ff" stroke="#818cf8" stroke-width="1.5"/>
+  <rect x="42" y="42" width="144" height="24" rx="12" fill="#4338ca"/>
+  <text x="114" y="59" class="pill" text-anchor="middle">AI coding agent</text>
+  <text x="42" y="92" class="heading">模型 ＋ Harness ＝ 開發代理</text>
+  <text x="42" y="114" class="sub">OpenCode ／ Antigravity CLI (agy)</text>
+
+  <!-- Brain Box -->
+  <rect x="42" y="134" width="294" height="86" rx="12" fill="#fff" stroke="#a5b4fc" stroke-width="1.5"/>
+  <rect x="56" y="148" width="84" height="22" rx="11" fill="#334155"/>
+  <text x="98" y="163" class="pill" text-anchor="middle">模型（大腦）</text>
+  <text x="150" y="164" class="card-title">負責思考與生成</text>
+  <text x="56" y="190" class="note">能推理、規劃、寫程式，但碰不到本機</text>
+  <text x="56" y="208" class="note">檔案與終端機，需要外層接上開發環境</text>
+
+  <text x="189" y="242" class="eq" text-anchor="middle">＋ 外層包覆（Harness）</text>
+
+  <!-- Harness Core Box -->
+  <rect x="42" y="254" width="294" height="122" rx="12" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="56" y="268" width="110" height="22" rx="11" fill="#0f766e"/>
+  <text x="111" y="283" class="pill" text-anchor="middle">Harness 控制層</text>
+  <text x="56" y="312" class="note">• 接通檔案讀寫、終端機與外部 MCP</text>
+  <text x="56" y="334" class="note">• 載入 Rules、管控權限與執行驗證</text>
+  <text x="56" y="356" class="note">• 讓 AI 依真實執行結果繼續修正</text>
+
+  <!-- Arrow Left -> Right -->
+  <path d="M362 210h34" fill="none" stroke="#4338ca" stroke-width="2.5" marker-end="url(#arrow-indigo)"/>
+
+  <!-- Right Panel: 5 Responsibilities -->
+  <rect x="404" y="24" width="552" height="278" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="424" y="54" class="heading">Harness 核心的五大職責</text>
+
+  <!-- 1 -->
+  <rect x="424" y="70" width="250" height="64" rx="10" fill="#faf5ff" stroke="#c084fc"/>
+  <text x="438" y="94" class="card-title">1. 工具連接與環境控制</text>
+  <text x="438" y="116" class="sub">檔案讀寫、終端機、Git 與 MCP</text>
+
+  <!-- 2 -->
+  <rect x="688" y="70" width="248" height="64" rx="10" fill="#eef2ff" stroke="#818cf8"/>
+  <text x="702" y="94" class="card-title">2. 上下文治理與持久化</text>
+  <text x="702" y="116" class="sub">AGENTS.md、省 Token 與 Session</text>
+
+  <!-- 3 -->
+  <rect x="424" y="146" width="250" height="64" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="438" y="170" class="card-title">3. 權限約束與安全圍欄</text>
+  <text x="438" y="192" class="sub">allow / ask / deny 防止危險操作</text>
+
+  <!-- 4 -->
+  <rect x="688" y="146" width="248" height="64" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="702" y="170" class="card-title">4. 自動化驗證與修正迴圈</text>
+  <text x="702" y="192" class="sub">自動跑測試／Linter 並餵回錯誤</text>
+
+  <!-- 5 -->
+  <rect x="424" y="222" width="512" height="64" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="438" y="246" class="card-title">5. 多 Agent 協同與分工（Agent Orchestration）</text>
+  <text x="438" y="268" class="sub">主代理（Supervisor）搭配子代理（Subagent）拆分規劃、實作與評審</text>
+
+  <!-- Arrow Right -> Real Environment -->
+  <path d="M680 306v22" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow-slate)"/>
+
+  <!-- Bottom Right: Real Environment -->
+  <rect x="404" y="334" width="552" height="62" rx="14" fill="#0f172a"/>
+  <text x="426" y="370" class="pill" style="font-size:14px;">真實開發環境</text>
+  <rect x="546" y="348" width="90" height="34" rx="8" fill="#1e293b" stroke="#475569"/>
+  <text x="591" y="370" class="pill" text-anchor="middle">專案檔案</text>
+  <rect x="646" y="348" width="90" height="34" rx="8" fill="#1e293b" stroke="#475569"/>
+  <text x="691" y="370" class="pill" text-anchor="middle">終端機</text>
+  <rect x="746" y="348" width="90" height="34" rx="8" fill="#1e293b" stroke="#475569"/>
+  <text x="791" y="370" class="pill" text-anchor="middle">Git 版本</text>
+  <rect x="846" y="348" width="92" height="34" rx="8" fill="#1e293b" stroke="#475569"/>
+  <text x="892" y="370" class="pill" text-anchor="middle">測試／外部</text>
+</svg>

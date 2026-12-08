@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" width="980" height="400" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" width="100%" role="img" aria-labelledby="title desc">
   <title id="title">Hook 四大觸發時機與三種作用示意圖</title>
   <desc id="desc">上半部呈現四種 Hook 事件的觸發時機：左側 SessionStart 在開新 Session 時只執行 1 次；右側虛線框代表同一個 Session 內每一回合重複執行的迴圈，依序為 PreToolUse（呼叫工具前）、實際執行工具、PostToolUse（工具完成後）與 Stop（每回合結束各觸發 1 次）。下半部列出 Hook 的三種作用：擋下（Block）、回饋（Feedback）與旁觀（Observe）。</desc>
   <defs>

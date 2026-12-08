@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">agy 與 OpenCode 權限優先順序差異及鎖定資料夾防終端機繞過圖</title>
+  <desc id="desc">上半部對比兩款工具的權限規則判定順序：左側 agy 為全域設定，優先順序是 deny 大於 ask 大於 allow，適合黑名單寫法；右側 OpenCode 支援專案設定，採最後一條符合的規則生效，適合先全部 deny 再在後面放行 allow 的白名單寫法。下半部提醒鎖定指定資料夾時必須同時把 shell 設為 ask 或開啟沙盒，防止 AI 改用終端機指令繞過檔案編輯限制。</desc>
+  <defs>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#047857" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    .pill { font-size: 12px; font-weight: 700; fill: #fff; }
+    .heading { font-size: 17px; font-weight: 750; fill: #0f172a; }
+    .card-title { font-size: 14.5px; font-weight: 750; fill: #0f172a; }
+    .note { font-size: 12.5px; fill: #334155; }
+    .code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12px; fill: #0f172a; }
+    .warn { font-size: 13px; font-weight: 750; fill: #b91c1c; }
+    .ok { font-size: 13px; font-weight: 750; fill: #047857; }
+  </style>
+
+  <rect x="1" y="1" width="978" height="428" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+
+  <!-- Left Top: agy -->
+  <rect x="24" y="24" width="456" height="240" rx="16" fill="#fff" stroke="#fca5a5" stroke-width="1.5"/>
+  <rect x="42" y="42" width="128" height="24" rx="12" fill="#b91c1c"/>
+  <text x="106" y="59" class="pill" text-anchor="middle">agy（黑名單優先）</text>
+  <text x="182" y="59" class="heading">規則衝突時：deny ＞ ask ＞ allow</text>
+  <text x="42" y="88" class="note">設定檔：全域 ~/.gemini/.../settings.json（預設先詢問）</text>
+
+  <rect x="42" y="106" width="420" height="72" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="56" y="128" class="code">1. deny:  write_file(syllabus.md)   ← 一旦命中就鎖死</text>
+  <text x="56" y="148" class="code">2. allow: write_file(*)             ← 寫在後面也蓋不過去</text>
+  <text x="56" y="168" class="warn">結果：永遠被 deny 擋下（專案層嚴格白名單可搭 PreToolUse Hook）</text>
+
+  <rect x="42" y="190" width="420" height="58" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="56" y="213" class="card-title">實務順手寫法（大專案隔離）</text>
+  <text x="56" y="234" class="note">優先 cd 進目標子資料夾啟動 agy --sandbox，或用黑名單擋特定禁區</text>
+
+  <!-- Right Top: OpenCode -->
+  <rect x="500" y="24" width="456" height="240" rx="16" fill="#fff" stroke="#6ee7b7" stroke-width="1.5"/>
+  <rect x="518" y="42" width="144" height="24" rx="12" fill="#0f766e"/>
+  <text x="590" y="59" class="pill" text-anchor="middle">OpenCode（最後覆蓋）</text>
+  <text x="674" y="59" class="heading">規則衝突時：最後一條生效</text>
+  <text x="518" y="88" class="note">設定檔：專案 opencode.json（可進 Git 分享；預設幾乎直接執行）</text>
+
+  <rect x="518" y="106" width="420" height="72" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="532" y="128" class="code">1. edit: { "*": "deny",             ← 通則放最前面</text>
+  <text x="532" y="148" class="code">           "chapters/**": "allow" } ← 例外放後面覆蓋成功！</text>
+  <text x="532" y="168" class="ok">結果：除了 chapters/ 以外全部拒絕（天然白名單寫法）</text>
+
+  <rect x="518" y="190" width="420" height="58" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="532" y="213" class="card-title">實務順手寫法（寫進專案分享）</text>
+  <text x="532" y="234" class="note">先對 "*" 設 deny（或 ask），再把允許讀寫的資料夾列在後面</text>
+
+  <!-- Bottom Banner: Shell Bypass Warning -->
+  <rect x="24" y="280" width="932" height="126" rx="16" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+  <rect x="42" y="296" width="160" height="24" rx="12" fill="#c2410c"/>
+  <text x="122" y="313" class="pill" text-anchor="middle">鎖定資料夾必防漏洞</text>
+  <text x="214" y="313" class="heading">只擋 edit / write_file 不夠！一定要同時管住終端機（shell / command）</text>
+
+  <!-- Left Half of Warning: Bypass Risk -->
+  <rect x="42" y="330" width="434" height="60" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="5 3"/>
+  <text x="56" y="353" class="warn">✕ 沒管住終端機：edit 被擋後可能改走旁門</text>
+  <text x="56" y="375" class="note">AI 改執行 sed -i、python 或 echo &gt; syllabus.md 仍會改到檔案</text>
+
+  <!-- Arrow -->
+  <path d="M482 360h24" fill="none" stroke="#047857" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+
+  <!-- Right Half of Warning: Proper Defense -->
+  <rect x="512" y="330" width="426" height="60" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="526" y="353" class="ok">✓ 正確防護：同時把終端機設為 ask 或 --sandbox</text>
+  <text x="526" y="375" class="note">編輯工具擋禁區 ＋ 終端機指令先問你（或沙盒限制工作目錄）</text>
+</svg>

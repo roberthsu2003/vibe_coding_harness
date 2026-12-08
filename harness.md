@@ -13,6 +13,8 @@ AI coding agent = 模型 + Harness
 
 > 建議先用過其中一個工具，再回來看這一頁，比較容易對照。
 
+![AI coding agent 由模型大腦與 Harness 五大職責組成](assets/harness-architecture.svg)
+
 ## Harness 核心的五大職責
 
 | 核心職責 | 領域 / 英文 | 說明與主要功能 |

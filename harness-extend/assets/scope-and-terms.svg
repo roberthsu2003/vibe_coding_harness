@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 410" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">全域與專案擺放決策及四個易混名詞區分圖</title>
+  <desc id="desc">左側說明擴充設定應放在全域還是專案：問自己換一個資料夾還用得到嗎，用得到放全域，只有這份專案用且要分享給組員放專案。右側對照四個常與四大機制搞混的名詞：自訂斜線指令、Subagent、權限 Permissions 與 Plugin 打包盒。</desc>
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    .pill { font-size: 12px; font-weight: 700; fill: #fff; }
+    .heading { font-size: 17px; font-weight: 750; fill: #0f172a; }
+    .card-title { font-size: 14.5px; font-weight: 750; fill: #0f172a; }
+    .note { font-size: 12.5px; fill: #334155; }
+    .code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12px; fill: #0f172a; }
+    .q { font-size: 14px; font-weight: 750; fill: #1e293b; }
+  </style>
+
+  <rect x="1" y="1" width="978" height="408" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+
+  <!-- Left Panel: Global vs Project -->
+  <rect x="24" y="24" width="452" height="362" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="44" y="56" class="heading">1. 擺放位置：全域 vs. 專案</text>
+
+  <!-- Decision Box -->
+  <rect x="44" y="72" width="412" height="48" rx="12" fill="#eef2ff" stroke="#818cf8"/>
+  <text x="250" y="101" class="q" text-anchor="middle">換一個資料夾或課程還用得到嗎？</text>
+
+  <!-- Branch Arrows -->
+  <path d="M150 120v20" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+  <path d="M350 120v20" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Global Card -->
+  <rect x="44" y="146" width="198" height="220" rx="12" fill="#f8fafc" stroke="#94a3b8"/>
+  <rect x="58" y="160" width="98" height="22" rx="11" fill="#334155"/>
+  <text x="107" y="175" class="pill" text-anchor="middle">用得到 → 全域</text>
+  <text x="58" y="204" class="card-title">個人習慣（只存本機）</text>
+  <text x="58" y="226" class="note">• 常用語言與語氣規則</text>
+  <text x="58" y="246" class="note">• 個人常用出題 Skill</text>
+  <text x="58" y="276" class="note" style="font-weight:700;">agy 路徑：</text>
+  <text x="58" y="295" class="code">~/.gemini/config/</text>
+  <text x="58" y="324" class="note" style="font-weight:700;">OpenCode 路徑：</text>
+  <text x="58" y="343" class="code">~/.config/opencode/</text>
+
+  <!-- Project Card -->
+  <rect x="258" y="146" width="198" height="220" rx="12" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <rect x="272" y="160" width="112" height="22" rx="11" fill="#0f766e"/>
+  <text x="328" y="175" class="pill" text-anchor="middle">只給這份 → 專案</text>
+  <text x="272" y="204" class="card-title">團隊共用（可進 Git）</text>
+  <text x="272" y="226" class="note">• 專案規範、目錄分工</text>
+  <text x="272" y="246" class="note">• 專屬 Skill、MCP、Hook</text>
+  <text x="272" y="276" class="note" style="font-weight:700;">agy 路徑：</text>
+  <text x="272" y="295" class="code">AGENTS.md 與 .agents/</text>
+  <text x="272" y="324" class="note" style="font-weight:700;">OpenCode 路徑：</text>
+  <text x="272" y="343" class="code">opencode.json/.opencode/</text>
+
+  <!-- Right Panel: 4 Easily Confused Terms -->
+  <rect x="496" y="24" width="460" height="362" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="516" y="56" class="heading">2. 四個容易搞混的名詞</text>
+
+  <!-- Card 1 -->
+  <rect x="516" y="74" width="420" height="66" rx="10" fill="#f0fdfa" stroke="#5eead4"/>
+  <rect x="530" y="88" width="104" height="22" rx="11" fill="#0f766e"/>
+  <text x="582" y="103" class="pill" text-anchor="middle">自訂斜線指令</text>
+  <text x="646" y="104" class="card-title">≠ Skill（主動判斷 vs. 手動點名）</text>
+  <text x="530" y="127" class="note">斜線指令必須你親自輸入 /指令 才執行；Skill 可由 AI 自動觸發</text>
+
+  <!-- Card 2 -->
+  <rect x="516" y="152" width="420" height="66" rx="10" fill="#eef2ff" stroke="#a5b4fc"/>
+  <rect x="530" y="166" width="104" height="22" rx="11" fill="#4338ca"/>
+  <text x="582" y="181" class="pill" text-anchor="middle">Subagent</text>
+  <text x="646" y="182" class="card-title">≠ Skill（另開一個 AI vs. 同一個 AI）</text>
+  <text x="530" y="205" class="note">另開一塊乾淨白板派出去做子任務，做完只把結論回報主對話</text>
+
+  <!-- Card 3 -->
+  <rect x="516" y="230" width="420" height="66" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+  <rect x="530" y="244" width="104" height="22" rx="11" fill="#b91c1c"/>
+  <text x="582" y="259" class="pill" text-anchor="middle">Permissions</text>
+  <text x="646" y="260" class="card-title">≠ Hook（三選一規則 vs. 自訂腳本）</text>
+  <text x="530" y="283" class="note">權限管 allow / ask / deny 門禁；Hook 可跑任意終端機檢查腳本</text>
+
+  <!-- Card 4 -->
+  <rect x="516" y="308" width="420" height="66" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+  <rect x="530" y="322" width="104" height="22" rx="11" fill="#b45309"/>
+  <text x="582" y="337" class="pill" text-anchor="middle">Plugin 外掛</text>
+  <text x="646" y="338" class="card-title">＝ 打包方式（不是新機制）</text>
+  <text x="530" y="361" class="note">把 Rules、Skill、Subagent、MCP 與 Hook 一起打包分享的容器</text>
+</svg>

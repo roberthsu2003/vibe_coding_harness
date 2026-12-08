@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 340" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">外部 Skill 安全檢查、安裝、檢查、實測與移除五步驟流程圖</title>
+  <desc id="desc">第 03 章第一頁的五個操作步驟：步驟 1 先到 GitHub 看過 SKILL.md 確認安全；步驟 2 透過指令、手動複製或請 AI 安裝進 .agents/skills/；步驟 3 重新載入並檢查單檔 frontend-design 與含 themes/ 資料夾的 theme-factory；步驟 4 開新 Session 實測做網頁與換膚對照；步驟 5 練習移除並驗收清單。</desc>
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    .pill { font-size: 12px; font-weight: 700; fill: #fff; }
+    .title { font-size: 18px; font-weight: 750; fill: #0f172a; }
+    .card-title { font-size: 15px; font-weight: 750; fill: #0f172a; }
+    .note { font-size: 12.5px; fill: #334155; }
+    .code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12px; fill: #0f766e; }
+  </style>
+
+  <rect x="1" y="1" width="978" height="338" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="26" y="40" class="title">外部 Skill 完整體驗路線（3-1 五步驟）</text>
+
+  <!-- Arrows -->
+  <g fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow-teal)">
+    <path d="M196 172h18"/>
+    <path d="M388 172h18"/>
+    <path d="M580 172h18"/>
+    <path d="M772 172h18"/>
+  </g>
+
+  <!-- Step 1 -->
+  <rect x="24" y="64" width="170" height="216" rx="14" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <rect x="38" y="80" width="66" height="22" rx="11" fill="#dc2626"/>
+  <text x="71" y="95" class="pill" text-anchor="middle">步驟 1</text>
+  <text x="38" y="126" class="card-title">先查來源安全</text>
+  <text x="38" y="152" class="note">到 GitHub 官方倉庫</text>
+  <text x="38" y="172" class="note">打開 SKILL.md 看過</text>
+  <text x="38" y="196" class="note">確認純文字指引、</text>
+  <text x="38" y="216" class="note">沒有可疑外部腳本</text>
+  <text x="38" y="254" class="code">anthropics/skills</text>
+
+  <!-- Step 2 -->
+  <rect x="216" y="64" width="170" height="216" rx="14" fill="#fff" stroke="#5eead4" stroke-width="1.5"/>
+  <rect x="230" y="80" width="66" height="22" rx="11" fill="#0f766e"/>
+  <text x="263" y="95" class="pill" text-anchor="middle">步驟 2</text>
+  <text x="230" y="126" class="card-title">安裝 2 個 Skill</text>
+  <text x="230" y="152" class="note">三種裝法任選一種：</text>
+  <text x="230" y="176" class="note">• npx skills add</text>
+  <text x="230" y="198" class="note">• 手動複製資料夾</text>
+  <text x="230" y="220" class="note">• 用 Prompt 請 AI 裝</text>
+  <text x="230" y="254" class="code">.agents/skills/</text>
+
+  <!-- Step 3 -->
+  <rect x="408" y="64" width="170" height="216" rx="14" fill="#fff" stroke="#5eead4" stroke-width="1.5"/>
+  <rect x="422" y="80" width="66" height="22" rx="11" fill="#0f766e"/>
+  <text x="455" y="95" class="pill" text-anchor="middle">步驟 3</text>
+  <text x="422" y="126" class="card-title">重載並檢查結構</text>
+  <text x="422" y="152" class="note">輸入 /skills 查看清單</text>
+  <text x="422" y="176" class="note">對照兩種結構差別：</text>
+  <text x="422" y="198" class="note">• frontend-design</text>
+  <text x="422" y="220" class="note">• theme-factory</text>
+  <text x="422" y="254" class="code">themes/ 10 套主題</text>
+
+  <!-- Step 4 -->
+  <rect x="600" y="64" width="170" height="216" rx="14" fill="#f0fdfa" stroke="#2dd4bf" stroke-width="1.5"/>
+  <rect x="614" y="80" width="66" height="22" rx="11" fill="#0f766e"/>
+  <text x="647" y="95" class="pill" text-anchor="middle">步驟 4</text>
+  <text x="614" y="126" class="card-title">新 Session 實測</text>
+  <text x="614" y="152" class="note">每次先 /clear 再測：</text>
+  <text x="614" y="176" class="note">① 做網頁看排版質感</text>
+  <text x="614" y="198" class="note">② 套用 Ocean Depths</text>
+  <text x="614" y="220" class="note">只翻開 1 份主題檔</text>
+  <text x="614" y="254" class="code">瀏覽器並排對比 HTML</text>
+
+  <!-- Step 5 -->
+  <rect x="792" y="64" width="164" height="216" rx="14" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="806" y="80" width="66" height="22" rx="11" fill="#334155"/>
+  <text x="839" y="95" class="pill" text-anchor="middle">步驟 5</text>
+  <text x="806" y="126" class="card-title">移除並驗收</text>
+  <text x="806" y="152" class="note">指令／手動／Prompt</text>
+  <text x="806" y="174" class="note">移除兩個外部 Skill</text>
+  <text x="806" y="198" class="note">重載後確認清單乾淨</text>
+  <text x="806" y="220" class="note">準備 3-3 自己動手作</text>
+  <text x="806" y="254" class="code">npx skills remove</text>
+
+  <!-- Bottom Banner -->
+  <rect x="24" y="292" width="932" height="32" rx="10" fill="#0f766e"/>
+  <text x="490" y="313" class="pill" text-anchor="middle">為什麼 theme-factory 只打開你點名的 1 套主題檔？ → 下一頁 3-2 拆解「三層漸進載入」原理</text>
+</svg>

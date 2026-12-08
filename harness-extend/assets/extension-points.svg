@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 416" width="980" height="416" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 416" width="100%" role="img" aria-labelledby="title desc">
   <title id="title">Session 與回合中的擴充機制作用時機</title>
   <desc id="desc">左側為開新 Session 時只做一次的初始化：整份載入 AGENTS.md 或 GEMINI.md、視條件準備 rules/*.md，並執行一次 SessionStart Hook。右側虛線框代表同一個 Session 內每一回合重複執行的迴圈：模型思考（視 description 載入 Skill、累積於 Context 記憶白板）、使用工具（經過 PreToolUse Hook、權限檢查、內建工具或 MCP、PostToolUse Hook），以及結束回合時觸發 Stop Hook。</desc>
   <defs>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="100%" role="img" aria-labelledby="title desc">
   <title id="title">講義寫作助手五層分工架構圖</title>
   <desc id="desc">左側列出講義寫作助手的五層分工機制：Rules（AGENTS.md）管繁體中文與草稿隔離；Skill（handout-check）負責執行課前檢查並輸出 CHECKLIST.md；Hook（check-todo）在每次指令後自動掃描 chapters 裡的待補充；權限（deny）在系統層鎖定 syllabus.md；選修 MCP 可同步待辦到 GitHub 或 Notion。右側呈現練習資料夾 06 中對應的四份目標檔案。</desc>
   <defs>

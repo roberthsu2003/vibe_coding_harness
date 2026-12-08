@@ -55,6 +55,8 @@ npx --version
 
 ## 2. 如何安裝這 4 個外部 MCP（Remote 與 Local）
 
+![Remote 雲端端點與 Local 本機 stdio MCP 運作差異對照圖](../assets/mcp-remote-vs-local.svg)
+
 ### 2.1 安裝 Remote MCP（`context7` 與 `github`）
 
 Remote MCP 不需要在電腦上跑任何程式，只要告訴 Harness 遠端 HTTPS 網址即可。
