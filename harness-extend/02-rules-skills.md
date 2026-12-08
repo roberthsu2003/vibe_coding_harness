@@ -2,7 +2,7 @@
 
 > ★★ 進階　｜　[← 01 全貌](01-overview.md)　｜　[章節首頁](./)　｜　下一站：[03 MCP 與 Hook →](03-mcp-hooks.md)
 
-**這一站你會學到**：好的規則該寫什麼、不該寫什麼；哪些內容要從規則搬到 Skill；以及怎麼把一份過長的 `AGENTS.md` 瘦身，讓兩種工具都讀得到。
+**這一站你會學到**：好的講義規則該寫什麼、不該寫什麼；哪些內容要從規則搬到 Skill；以及怎麼把一份過長的 `AGENTS.md` 瘦身，讓兩種工具都讀得到。
 
 > 規則檔與 Skill 的建立、停用、刪除步驟，請看 [OpenCode 05、06](../opencode/05-skills.md) 或 [agy 05、06](../agy/05-skills.md)。這一站專注在**內容怎麼寫、怎麼分**。
 
@@ -10,29 +10,29 @@
 
 ## 開始前：建立本節練習資料夾
 
-在**一般終端機**逐行執行：
+全程以 Markdown 講義示範，不需要任何程式專案。在**一般終端機**逐行執行：
 
 ```bash
-python3 ~/terminal-ai-course/practice/prepare.py ~/terminal-ai-labs/extend/02
-cd ~/terminal-ai-labs/extend/02
+mkdir -p ~/terminal-ai-labs/handout/02/chapters
+cd ~/terminal-ai-labs/handout/02
 ```
 
-先不要啟動 AI，第 4 節會先放一份「太長的規則檔」進來。
+先不要啟動 AI，第 4 節會先放入一份範例講義與「太長的規則檔」。
 
 ---
 
 ## 1. 好規則長什麼樣？
 
-規則每次對話都會整份載入，所以每一行都要值得佔這個位置。判斷方式：**AI 看程式碼猜不到、而且猜錯會出事的，才寫進去。**
+規則每次對話都會整份載入，所以每一行都要值得佔這個位置。判斷方式：**AI 看資料夾猜不到、而且猜錯會出事的，才寫進去。**
 
 | 要寫 ✅ | 不要寫 ❌ |
 | :--- | :--- |
-| 跑測試、執行程式的**確切指令** | 「請寫出高品質的程式」這類 AI 本來就會試著做的空話 |
-| 專案特有的慣例，例如「套件一律用 `uv add`」 | 程式碼裡一看就知道的事，例如「這是 Python 專案」 |
-| 禁止事項，並附上**原因** | 一整套操作教學或長篇範例（搬去 Skill） |
-| 常踩的坑，例如「`broken/` 是故意出錯的練習，不要修」 | 只有某個任務才用得到的步驟（搬去 Skill） |
+| 講義的**存放位置與命名格式**，例如「正式講義放在 `chapters/`，檔名為 `ch01-主題.md`」 | 「請寫出高品質、淺顯易懂的講義」這類 AI 本來就會試著做的空話 |
+| 課程特有的寫作慣例，例如「專有名詞第一次出現時附英文原文」 | 看資料夾就知道的事，例如「這是 Markdown 講義資料夾」 |
+| 禁止事項，並附上**原因**，例如「不要修改 `syllabus.md`，因為它是已核定的正式課綱」 | 一整套章節版型或出題範本（搬去 Skill） |
+| 常踩的坑，例如「`drafts/` 是未審核草稿，整理目錄時不要列入」 | 只有特定工作才用得到的步驟（搬去 Skill） |
 
-附上原因很有用。「不要用 `pip install`」只是一句命令；「不要用 `pip install`，會裝進系統 Python，弄亂其他專案」能讓 AI 在類似情況（例如 `pip3`、`python -m pip`）也做出正確判斷。
+附上原因很有用。「不要修改 `syllabus.md`」只是一句命令；「不要修改 `syllabus.md`，因為它是已核定的正式課綱，要調整只能由老師手動更新」能讓 AI 在遇到類似要求（例如「順便幫我把課綱更新一下」）時也做出正確判斷。
 
 > [!TIP]
 > `AGENTS.md` 建議控制在一個畫面讀得完的長度。越長，每一條被認真看待的機會就越低。
@@ -43,9 +43,9 @@ cd ~/terminal-ai-labs/extend/02
 
 符合下面任一條，就適合從規則搬到 Skill：
 
-- **只有特定工作才用得到**：例如寫 commit 訊息、出測驗題、整理會議紀錄。
-- **有很多步驟或範例**：一段超過十行的流程說明，放在規則裡太佔空間。
-- **需要附帶檔案**：範本、參考資料、檢查腳本，Skill 資料夾可以一起放。
+- **只有特定工作才用得到**：例如產出課後複習測驗、照固定版型整理新章節講義、整理會議或課堂紀錄。
+- **有很多步驟或範例**：一段超過十行的格式說明，放在規則裡太佔空間。
+- **需要附帶檔案**：範本、參考資料、檢查表，Skill 資料夾可以一起放。
 
 ### Skill 的三層載入
 
@@ -55,20 +55,20 @@ Skill 省 context 的關鍵是**用到才讀**，而且分三層：
 | :---: | :--- | :--- |
 | 1 | `SKILL.md` 開頭的 `name` 與 `description` | 每次對話開始就載入，所以要短 |
 | 2 | `SKILL.md` 的正文（步驟、輸出格式） | AI 判斷這次任務需要這個 Skill 時 |
-| 3 | `references/`、`scripts/` 裡的檔案 | 正文叫 AI 去讀或執行時 |
+| 3 | `references/`、`resources/` 裡的檔案 | 正文叫 AI 去讀時 |
 
 所以 `description` 決定了 Skill 會不會被想起來。寫法要包含**做什麼**和**什麼時候用**：
 
 | `description` | 評語 |
 | :--- | :--- |
-| `commit 訊息` | ❌ 太短，AI 不知道何時該用 |
-| `依照本專案格式撰寫 Git commit 訊息。當使用者要 commit、寫提交說明或整理這次改動時使用。` | ✅ 有用途、有觸發時機 |
+| `出測驗` | ❌ 太短，AI 不知道要出什麼題、何時該用 |
+| `根據指定的 Markdown 講義內容，產出 3 題繁體中文單選題與詳解，用來做課後複習。當使用者要出測驗、寫練習題或做課後評量時使用。` | ✅ 有用途、有觸發時機 |
 
 ---
 
 ## 3. 讓兩種工具都讀得到
 
-同一個專案可能有人用 agy、有人用 OpenCode。把檔案放在共通位置，兩邊就不用各維護一份：
+同一個講義資料夾可能有人用 agy、有人用 OpenCode。把檔案放在共通位置，兩邊就不用各維護一份：
 
 | 內容 | 建議位置 | 說明 |
 | :--- | :--- | :--- |
@@ -80,35 +80,55 @@ Skill 省 context 的關鍵是**用到才讀**，而且分三層：
 
 ---
 
-## 4. 動手做：把太長的規則瘦身
+## 4. 動手做：把太長的講義規則瘦身
 
-### 步驟 1：放入一份太長的規則檔
+### 步驟 1：放入一份範例講義與太長的規則檔
 
-在**一般終端機**執行，建立一份把所有東西都塞在一起的 `AGENTS.md`：
+在**一般終端機**執行，建立第一章講義 `chapters/ch01-markdown.md`，以及一份把所有東西都塞在一起的 `AGENTS.md`：
 
 ```bash
+cat > chapters/ch01-markdown.md <<'EOF'
+# 第一章：認識 Markdown
+
+## 標題階層
+使用 `#` 符號表示標題，一個 `#` 是主標題，兩個 `##` 是次標題，建議一頁只有一個主標題。
+
+## 清單與重點提醒
+- 無序清單使用 `-` 或 `*` 開頭。
+- 有序清單使用 `1.`、`2.` 標記步驟。
+- 重要提醒可以用 `>` 引用區塊突顯出來。
+EOF
+
 cat > AGENTS.md <<'EOF'
-# 專案規則
+# 講義寫作規則
 
-請寫出高品質、易讀、好維護的程式碼。
-這是一個 Python 專案。
-一律使用繁體中文回覆。
-測試指令：python3 -m unittest discover -s tests -v
-broken/ 是故意出錯的練習，不要修改。
+請寫出高品質、流暢、對學生有幫助的講義。
+這個資料夾用來放 Markdown 講義。
+一律使用繁體中文回覆與撰寫講義。
+正式講義放在 chapters/，專有名詞第一次出現請附英文原文。
+syllabus.md 是已公告的正式課綱，不要修改。
 
-## Commit 訊息怎麼寫
-每次 commit 都要照下面的格式：
-1. 第一行是「類型: 摘要」，類型只能是 feat、fix、docs、test、refactor。
-2. 摘要用繁體中文，不超過 30 個字，不加句號。
-3. 空一行後，用條列寫出改了哪些檔案、為什麼改。
-4. 如果有修 bug，最後一行寫「修正：」加上錯誤現象。
+## 課後複習測驗怎麼出
+每次為講義出複習測驗時，都要照下面的格式：
+1. 根據指定講義內容，出 3 題繁體中文單選題，每題有 A、B、C、D 四個選項。
+2. 題目難度由淺入深（第 1 題考記憶、第 2 題考理解、第 3 題考情境應用）。
+3. 正確答案與詳解統一放在每題下方的 `<details>` 折疊區塊裡，不要直接露在題目旁邊。
+4. 每題詳解最後一行寫「出處：」加上對應的講義小節名稱。
 範例：
-fix: 除以零時回傳友善訊息
+### 第 1 題：...
+A. ...
+B. ...
+C. ...
+D. ...
 
-- calc.py：b 為 0 時拋出 ValueError 並附中文說明
-- tests/test_calc.py：新增除以零的測試
+<details>
+<summary>查看解答</summary>
 
-修正：輸入 0 當除數時程式直接當掉
+- **答案**：B
+- **解析**：...
+- **出處**：標題階層
+
+</details>
 EOF
 cat AGENTS.md
 ```
@@ -119,7 +139,7 @@ cat AGENTS.md
 
 ```text
 這份 AGENTS.md 太長了。請依照「規則只放每次都適用、AI 猜不到的事」的原則重新整理：
-留下必要的規則；刪掉空話與看程式就知道的內容；把 commit 訊息的寫法搬成一個名叫 commit-message 的專案 Skill，放在 .agents/skills/ 底下。
+留下必要的規則；刪掉空話與看資料夾就知道的內容；把「課後複習測驗怎麼出」搬成一個名叫 quiz-maker 的專案 Skill，放在 .agents/skills/ 底下。
 description 要寫清楚用途與觸發時機。完成後列出你刪了什麼、搬了什麼、為什麼。
 ```
 
@@ -129,36 +149,33 @@ description 要寫清楚用途與觸發時機。完成後列出你刪了什麼�
 
 ```bash
 cat AGENTS.md
-cat .agents/skills/commit-message/SKILL.md
+cat .agents/skills/quiz-maker/SKILL.md
 ```
 
 **驗收**：
 
-- `AGENTS.md` 只剩繁體中文回覆、測試指令、`broken/` 不要修這類短規則，「高品質程式碼」和「這是 Python 專案」已刪除。
-- `SKILL.md` 第一行是 `---`，有 `name: commit-message` 和包含觸發時機的 `description`，正文保留四條格式與範例。
+- `AGENTS.md` 只剩繁體中文、講義資料夾與專有名詞附英文、`syllabus.md` 不要修改這類短規則，「高品質講義」和「這是 Markdown 資料夾」已刪除。
+- `SKILL.md` 第一行是 `---`，有 `name: quiz-maker` 和包含觸發時機的 `description`，正文保留四條格式與 `<details>` 範例。
 
-如果 AI 把檔案放錯位置，請它移到 `.agents/skills/commit-message/SKILL.md`。
+如果 AI 把檔案放錯位置，請它移到 `.agents/skills/quiz-maker/SKILL.md`。
 
 ### 步驟 4：開新對話，確認兩者都生效
 
 先重新載入 Skill（agy 用 `/skills reload`，OpenCode 用 `/reload`），開一個新對話，送出：
 
 ```text
-請把 calc.py 改成除以零時拋出 ValueError，並附上中文說明，補一個對應的測試並執行。完成後幫我 commit。
+請讀 chapters/ch01-markdown.md，幫我出一份課後複習測驗，存成 chapters/quiz-ch01.md。
 ```
-
-> [!NOTE]
-> commit 需要先設定 Git 的姓名與信箱。AI 回報 `Please tell me who you are` 時，依 [Git 學習筆記](https://github.com/roberthsu2003/git)設定後，再請 AI 重新 commit。
 
 **驗收**：
 
 | 檢查項目 | 代表誰生效 |
 | :--- | :--- |
-| 回覆是繁體中文，執行的是 `python3 -m unittest discover -s tests -v` | Rules |
-| 畫面顯示載入了 `commit-message` Skill | Skill 的 `description` 有被看懂 |
-| `git log -1` 的訊息符合「類型: 摘要」、條列與「修正：」格式 | Skill 的正文有被照做 |
+| 回覆與測驗使用繁體中文，專有名詞附英文原文（例如 Markdown、標題階層等說明） | Rules |
+| 畫面顯示載入了 `quiz-maker` Skill | Skill 的 `description` 有被看懂 |
+| `chapters/quiz-ch01.md` 有 3 題 A～D 單選題，答案收在 `<details>` 折疊區並寫出「出處：」 | Skill 的正文有被照做 |
 
-若沒有自動載入 Skill，不要直接改用 `@commit-message` 或 `/commit-message` 了事，先回頭把 `description` 改得更具體，再開新對話測一次。
+若沒有自動載入 Skill，不要直接改用 `@quiz-maker` 或 `/quiz-maker` 了事，先回頭把 `description` 改得更具體，再開新對話測一次。
 
 ---
 
@@ -175,7 +192,7 @@ cat .agents/skills/commit-message/SKILL.md
 
 ## ✅ 自我檢查
 
-- [ ] 能判斷一條規則該留下、刪掉，還是搬成 Skill。
+- [ ] 能判斷一條講義規則該留下、刪掉，還是搬成 Skill。
 - [ ] 能說出 Skill 三層載入的內容與時機。
 - [ ] 寫出的 `description` 同時包含用途與觸發時機。
 - [ ] 知道把規則與 Skill 放在哪裡，agy 和 OpenCode 都讀得到。
