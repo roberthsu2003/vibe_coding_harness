@@ -38,6 +38,17 @@
 | **5. 實作** | `/speckit-implement` | `/speckit.implement` | 第 02 章：Red → Green → Refactor | 依任務逐項完成，每項都先看到測試失敗 |
 | **6. 對照驗收** | `/speckit-converge` | `/speckit.converge` | 第 01 章：逐條驗收 | 回頭比對規格、計畫與任務，找出缺項 |
 
+另外還有三個**選用指令**，前兩章沒有對應的步驟，熟悉流程後可以加進來：
+
+| 選用指令（agy／OpenCode） | 什麼時候用 | 做什麼 |
+| :--- | :--- | :--- |
+| `/speckit-clarify`／`/speckit.clarify` | 寫完規格、寫計畫之前 | 針對規格裡沒講清楚的地方反問你，再把答案寫回 `spec.md`，就像第 01 章「請 AI 先反問」 |
+| `/speckit-checklist`／`/speckit.checklist` | 想檢查規格本身寫得好不好 | 產生一份品質檢查清單，官方形容是「替需求寫的單元測試」 |
+| `/speckit-analyze`／`/speckit.analyze` | 拆完任務、實作之前 | 檢查規格、計畫、任務三份文件有沒有互相矛盾；只讀不改 |
+
+> [!NOTE]
+> **`converge` 可能要跑好幾次**：它會比對程式和三份文件，把還沒做完的部分**追加成新任務**寫進 `tasks.md`。這時再跑一次 implement，接著再跑 converge，直到它回報 **Converged**（已收斂）為止。
+
 > [!IMPORTANT]
 > **每一步都要停下來看產出**：每一步的產出都是下一步的輸入。規格錯了，計畫就會跟著錯，程式也會跟著錯。Spec Kit 讓流程變快，但「打開檔案檢查」這件事還是你的責任。
 
@@ -60,23 +71,35 @@
 
 ## 4. 產出的檔案放在哪裡？
 
-`specify init` 會在專案裡放好斜線指令和範本。之後每執行一次 `/speckit-specify`，就會在 `specs/` 底下建立一個新功能的資料夾：
+`specify init` 會在專案裡放好斜線指令、範本和腳本。之後每執行一次 `/speckit-specify`，就會在 `specs/` 底下建立一個新功能的資料夾：
 
 ```text
-spec-kit-grade/                 ← 練習專案根目錄（從這裡啟動 AI）
-├── .agents/skills/             ← agy 的 Spec Kit 指令（OpenCode 在 .opencode/commands/）
-├── .specify/                   ← 專案原則與範本
+spec-kit-grade/                        ← 練習專案根目錄（從這裡啟動 AI）
+├── .agents/skills/speckit-<指令>/      ← agy 的 Spec Kit 指令（OpenCode 在 .opencode/commands/）
+├── .specify/
+│   ├── memory/constitution.md         ← 步驟 1：專案原則
+│   ├── templates/                     ← 規格、計畫等範本
+│   ├── scripts/bash/                  ← --script sh 安裝的輔助腳本
+│   └── feature.json                   ← 記錄目前正在做哪一個功能
 ├── specs/
-│   └── 001-grade-conversion/   ← 一個功能一個資料夾（名稱由 AI 決定）
-│       ├── spec.md             ← 步驟 2 產出
-│       ├── plan.md             ← 步驟 3 產出
-│       └── tasks.md            ← 步驟 4 產出
-├── grade.py                    ← 步驟 5 產出
-└── test_grade.py               ← 步驟 5 產出
+│   └── 001-grade-conversion/          ← 一個功能一個資料夾：3 位數編號＋簡短英文名
+│       ├── spec.md                    ← 步驟 2：規格
+│       ├── checklists/requirements.md ← 步驟 2 附帶：規格品質檢查
+│       ├── plan.md                    ← 步驟 3：計畫
+│       ├── research.md 等             ← 步驟 3 附帶：研究筆記、資料模型、快速上手說明
+│       └── tasks.md                   ← 步驟 4：任務
+├── grade.py                           ← 步驟 5：程式
+└── test_grade.py                      ← 步驟 5：測試
 ```
 
+| 你可能會好奇 | 答案 |
+| :--- | :--- |
+| 資料夾名稱怎麼來的？ | 編號是 `specs/` 裡現有最大編號加 1（`001`、`002`……）；英文名由需求描述自動擷取幾個關鍵字，所以你看到的名稱可能不是 `grade-conversion` |
+| 會自動開 Git 分支嗎？ | **預設不會**。Spec Kit 用 `.specify/feature.json` 記錄目前的功能；想要每個功能自動開分支，要另外安裝官方的 git 擴充 |
+| `research.md` 這些要看嗎？ | 本課的題目很小，計畫附帶的檔案可能很短或沒有產生。只要重點檢查 `spec.md`、`plan.md`、`tasks.md` 三份 |
+
 > [!NOTE]
-> 資料夾名稱與內部細節會隨 Spec Kit 版本調整，不用背。記住兩件事就好：**一定要從專案根目錄啟動 AI**，斜線指令才找得到；**每個功能的三份文件會放在 `specs/` 底下同一個資料夾**。
+> 記住兩件事就好：**一定要從專案根目錄啟動 AI**，斜線指令才找得到；**每個功能的文件都放在 `specs/` 底下同一個資料夾**。
 
 ---
 

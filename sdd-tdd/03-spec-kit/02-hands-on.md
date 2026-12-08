@@ -7,7 +7,7 @@
 | 項目 | 說明 |
 | :--- | :--- |
 | ⏱️ 預估時間 | 安裝約 10 分鐘、範例 1 約 40 分鐘、範例 2 約 30 分鐘 |
-| 🧰 需要工具 | `uv`、Python 3、`agy`（v1.0.0 以上）或 `opencode`、網路連線 |
+| 🧰 需要工具 | `uv`、Python 3.11 以上、`agy`（v1.0.0 以上）或 `opencode`、網路連線 |
 | 📚 先讀過 | [3-1 Spec Kit 觀念](01-concepts.md)；做過 [2-2 範例 2](../02-tdd/02-hands-on.md#2-範例-2分數轉成績等第換你自己跑) 會更容易比對 |
 
 | 範例 | 題目 | 怎麼做 | 學到的重點 |
@@ -29,7 +29,7 @@ uv tool install specify-cli
 specify version
 ```
 
-**預期看到**：`specify version` 印出版本號。詳細說明見 [Spec Kit 安裝文件](https://github.com/github/spec-kit/blob/main/docs/installation.md)。
+**預期看到**：`specify version` 印出版本號。Spec Kit 需要 **Python 3.11 以上**，可以用 `python3 --version` 確認。之後想檢查有沒有新版，執行 `specify self check`（只檢查、不會改動安裝）。詳細說明見 [Spec Kit 安裝文件](https://github.com/github/spec-kit/blob/main/docs/installation.md)。
 
 ---
 
@@ -71,7 +71,7 @@ opencode
 使用 Python 標準函式庫與 unittest。每項新增行為都用測試驗證，先確認測試因缺少行為而失敗，再實作。既有測試通過後才算完成。
 ```
 
-**檢查重點**：打開 `.specify/` 底下的 constitution 檔，確認「先寫測試、看到失敗再實作」有被寫進去。
+**檢查重點**：打開 `.specify/memory/constitution.md`，確認「先寫測試、看到失敗再實作」有被寫進去。檔案最上方如果有一段 `<!-- Sync Impact Report ... -->` 註解，那是 AI 記錄這次改了什麼，可以忽略。
 
 ### 步驟 2：寫規格
 
@@ -84,7 +84,7 @@ opencode
 請為每個等第的下限、剛好低於下限的分數、0 分、100 分，以及 -1、101 都列出驗收案例。
 ```
 
-**檢查重點**：打開 `specs/` 底下新產生的 `spec.md`，確認驗收案例包含以下這些（編號和寫法可能不同）：
+**檢查重點**：打開 `specs/` 底下新產生的資料夾（例如 `specs/001-grade-conversion/`，英文名可能不同），找到 `spec.md`，確認驗收案例包含以下這些（編號和寫法可能不同）：
 
 | 輸入 | 預期 | 輸入 | 預期 |
 | :---: | :---: | :---: | :---: |
@@ -107,7 +107,7 @@ opencode
 把 score_to_grade 放在專案根目錄的 grade.py，測試放在同層的 test_grade.py。使用 Python 標準函式庫，測試指令使用 python3 -m unittest -v。
 ```
 
-**檢查重點**：打開 `plan.md`，確認檔名和測試指令跟你說的一樣。這些決定會影響你等一下怎麼自己驗收。
+**檢查重點**：打開同一個資料夾裡的 `plan.md`，確認檔名和測試指令跟你說的一樣。這些決定會影響你等一下怎麼自己驗收。旁邊可能多出 `research.md`、`quickstart.md` 等附帶檔案，這一題可以略過。
 
 ### 步驟 4：拆任務
 
@@ -134,7 +134,7 @@ opencode
 
 ### 步驟 6：對照驗收，最後自己跑測試
 
-輸入 `/speckit-converge`，讀它的回報。如果有缺項，請 AI 依回報補上，再跑一次。工作流程細節見 [Spec Kit 快速上手](https://github.github.com/spec-kit/quickstart)。
+輸入 `/speckit-converge`，讀它的回報。如果有缺項，它會把缺的部分**追加成新任務**寫進 `tasks.md`；這時再輸入 `/speckit-implement` 完成新任務，接著再跑一次 converge，直到它回報 **Converged**（已收斂）。工作流程細節見 [Spec Kit 快速上手](https://github.github.com/spec-kit/quickstart)。
 
 最後在**一般終端機**自己跑一次測試：
 
@@ -255,8 +255,10 @@ agy
 
 | 遇到的狀況 | 先檢查這幾件事 |
 | :--- | :--- |
-| **斜線指令沒出現在選單** | 從練習專案**根目錄**重新啟動 AI。agy 可檢查 `.agents/skills/`，OpenCode 可檢查 `.opencode/commands/`；agy 版本需 v1.0.0 以上 |
+| **斜線指令沒出現在選單** | 從練習專案**根目錄**重新啟動 AI。agy 可檢查 `.agents/skills/speckit-specify/SKILL.md` 等資料夾，OpenCode 可檢查 `.opencode/commands/`；agy 版本需 v1.0.0 以上 |
 | **`specify: command not found`** | 重新執行 `uv tool install specify-cli`，並確認 `uv` 的工具路徑已加入 PATH（重開終端機再試） |
+| **`specify init` 出現 `No matching release asset found`** | 你用的是舊版寫法 `--ai`，或安裝了舊版 CLI。請更新後改用 `--integration agy`（或 `opencode`） |
+| **converge 一直沒有回報 Converged** | 打開 `tasks.md` 看它追加了什麼任務，再跑一次 implement；同樣的缺項反覆出現時，先檢查 `spec.md` 是不是寫得互相矛盾 |
 | **規格有產出，計畫或程式寫不進去** | 確認 AI 目前可以修改檔案。OpenCode 可用 `Shift+Tab` 切到 Build，再執行需要寫檔的步驟 |
 | **測試顯示 `OK`，但案例數偏少** | 對照 `spec.md` 的驗收案例和測試名稱，找出沒被測到的條件 |
 | **`Ran 0 tests`** | 先檢查目前資料夾，以及 `test_grade.py` 的檔名 |
