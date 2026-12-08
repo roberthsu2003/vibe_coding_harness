@@ -146,7 +146,7 @@ AI 處理一個需求時，會一直重複「思考 → 使用工具 → 看結�
 | **OpenCode** | `~/.config/opencode/` 底下 | 專案根目錄的 `AGENTS.md`、`opencode.json` 與 `.opencode/` |
 
 > [!WARNING]
-> 專案層的 MCP 和 Hook 會在你的電腦上**執行程式**。從網路 clone 下來的講義或筆記專案，啟動 AI 之前先打開 `.agents/`、`.opencode/` 或設定檔看過，確認沒有可疑指令。
+> **無論全域層或專案層**，MCP 和 Hook 都會在你的電腦上**執行程式**。安裝全域工具前請確認來源可信；從網路 clone 下來的講義或筆記專案，啟動 AI 之前也要先打開 `.agents/`、`.opencode/` 或設定檔看過，確認沒有可疑指令。
 
 ---
 
