@@ -253,4 +253,4 @@ chapters/ch01-markdown.md 的第一段讀起來通順嗎？給我一句修改建
 
 ---
 
-[← 上一頁：3-2 Skill 技能觀念](02-concepts.md)　｜　[📖 課程總目錄](../README.md)　｜　[下一頁：4-1 MCP 外部工具觀念 →](../04-mcp/01-concepts.md)
+[← 上一頁：3-2 Skill 技能觀念](02-concepts.md)　｜　[📖 課程總目錄](../README.md)　｜　[下一頁：4-1 體驗外部 MCP →](../04-mcp/01-external-mcp.md)

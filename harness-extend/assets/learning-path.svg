@@ -62,7 +62,7 @@
     <rect x="16" y="16" width="44" height="26" rx="13" fill="#7e22ce"/>
     <text x="38" y="34" class="step" text-anchor="middle">04</text>
     <text x="16" y="74" class="name">MCP 外部工具</text>
-    <text x="16" y="104" class="detail">本機與 GitHub 遠端端點</text>
+    <text x="16" y="104" class="detail">本機與雲端遠端端點</text>
     <text x="16" y="130" class="outcome">最小範圍權限與四條安全守則</text>
   </g>
 

@@ -18,9 +18,9 @@
 
 ---
 
-## 課程目錄（共 7 章、16 頁，建議依序點開閱讀）
+## 課程目錄（共 7 章、17 頁，建議依序點開閱讀）
 
-第 02、04～06 章固定分成「**觀念篇**」與「**實作篇**」，第 03 章則先安排「**外部 Skill 體驗篇**」，再進「**觀念篇**」與「**自訂實作篇**」。各章實作篇附有預期結果、驗收清單、卡關排解與自我挑戰，可以照著自學。
+第 02、05、06 章固定分成「**觀念篇**」與「**實作篇**」，第 03、04 章則先安排「**外部體驗篇**」，再進「**觀念篇**」與「**自訂／本機實作篇**」。各章實作篇附有預期結果、驗收清單、卡關排解與自我挑戰，可以照著自學。
 
 ### [第 01 章：先看全貌](01-overview/README.md)（入門 ★）
 - [1-1　Session、回合與記憶白板](01-overview/01-session-and-memory.md) — 分清一場對話、一回合與 Context Window
@@ -37,8 +37,9 @@
 - [3-3　動手做：打造自己的 Skill（quiz-maker 與 glossary-maker）](03-skills/03-hands-on.md) — **自訂實作篇**：① 過長規則拆成 Skill ② 附範本的 Skill 與「該／不該觸發」測試
 
 ### [第 04 章：MCP 外部工具](04-mcp/README.md)（進階 ★★）
-- [4-1　MCP 外部工具：接上資料與安全守則](04-mcp/01-concepts.md) — **觀念篇**：連線方式、記憶空間與四條安全守則
-- [4-2　動手做：接上本機 MCP、GitHub 外部遠端 MCP 與管理移除](04-mcp/02-hands-on.md) — **實作篇**：① `ref-docs` 越界測試 ② `lesson-memory` 跨 Session 記憶 ③ GitHub 外部遠端 MCP（`context7`）與檢查／移除
+- [4-1　先體驗外部 MCP：Remote 與 Local 實戰、檢查、測試與刪除](04-mcp/01-external-mcp.md) — **外部體驗篇**：接上 Remote（`context7`、`github`）與 Local（`playwright`、`ref-docs`），練習檢查、實測與停用刪除
+- [4-2　MCP 外部工具：接上資料與安全守則](04-mcp/02-concepts.md) — **觀念篇**：Remote vs Local（與 GitHub 倉庫區分）、白板佔用、四條安全守則與自製骨架
+- [4-3　動手做：自己打造 Local MCP Server（三個有感範例）](04-mcp/03-hands-on.md) — **自訂 Local 實作篇**：打造 `handout-stats`、`lesson-notes`、`quiz-bank`，並學習檢查、Inspector 除錯與刪除
 
 ### [第 05 章：Hook 事件掛鉤](05-hooks/README.md)（進階 ★★）
 - [5-1　Hook 事件掛鉤：由系統保證執行的關卡](05-hooks/01-concepts.md) — **觀念篇**：建議 vs 保證、四大觸發時機與三種作用
