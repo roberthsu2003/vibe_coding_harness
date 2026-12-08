@@ -248,4 +248,4 @@
 
 ---
 
-[← 上一頁：5-1 Hook 事件掛鉤觀念](01-concepts.md)　｜　[📖 課程總目錄](../README.md)　｜　[下一頁：6-1 規劃並打造講義寫作助手 →](../06-project/01-plan-and-build.md)
+[← 上一頁：5-1 Hook 事件掛鉤觀念](01-concepts.md)　｜　[📖 課程總目錄](../README.md)　｜　[下一頁：6-1 Permissions 權限控制觀念 →](../06-permissions/01-concepts.md)

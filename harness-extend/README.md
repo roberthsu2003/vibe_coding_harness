@@ -1,25 +1,26 @@
-# Rules、Skill、MCP、Hook：打造自己的 Harness
+# Rules、Skill、MCP、Hook、Permissions：打造自己的 Harness
 
-你已經會請 AI 幫你寫 Markdown 講義，卻發現每次開新對話都要重講一次「請用繁體中文」「每章都要有學習目標」；想讓 AI 查詢另一個資料夾的參考教材或外部筆記，它說沒有這個能力；交代過不要動正式課綱檔，它偶爾還是會改到。只要用好 **Rules、Skill、MCP、Hook** 這四種擴充方式，就能徹底解決這些問題，最後組合成一個能分享給組員的「講義寫作助手」。
+你已經會請 AI 幫你寫 Markdown 講義，卻發現每次開新對話都要重講一次「請用繁體中文」「每章都要有學習目標」；想讓 AI 查詢另一個資料夾的參考教材或外部筆記，它說沒有這個能力；交代過不要動正式課綱檔，或只想讓 AI 改大專案裡的某個指定資料夾，它偶爾還是會越界。只要用好 **Rules、Skill、MCP、Hook、Permissions** 這五種機制，就能徹底解決這些問題，最後組合成一個能分享給組員的「講義寫作助手」。
 
-| 擴充方式 | 生活比喻 | 解決什麼問題 | 誰來執行 |
+| 擴充／控制方式 | 生活比喻 | 解決什麼問題 | 誰來執行 |
 | :--- | :--- | :--- | :--- |
 | **Rules（規則）** | 員工守則 | 每次都要遵守的簡短規矩，不必每次重講 | AI 讀了以後遵守 |
 | **Skill（技能）** | 工作手冊 | 特定工作的固定步驟，用到時才翻開 | AI 判斷需要時讀取 |
 | **MCP（外部工具）** | 擴充插座 | AI 本來碰不到的外部資料或服務 | AI 呼叫，外部程式執行 |
 | **Hook（事件掛鉤）** | 自動閘門 | 一定要發生、不能靠 AI 記得的檢查 | Harness 在固定時機自動執行 |
+| **Permissions（權限）** | 門禁卡 | 固定放行安全操作、禁止動重要檔案或鎖定指定工作資料夾 | Harness 依 `allow`／`ask`／`deny` 強制把關 |
 
 ---
 
 ## 學習路線
 
-![六章學習路線：先看懂全貌與 Session 概念，再依序深入 Rules、Skill、MCP、Hook 各自獨立的觀念與實作分頁，最後組合成講義寫作助手](assets/learning-path.svg)
+![七章學習路線：先看懂全貌與 Session 概念，再依序深入 Rules、Skill、MCP、Hook、Permissions 各自獨立的觀念與實作分頁，最後組合成講義寫作助手](assets/learning-path.svg)
 
 ---
 
-## 課程目錄（共 6 章、13 頁，建議依序點開閱讀）
+## 課程目錄（共 7 章、15 頁，建議依序點開閱讀）
 
-每一章都固定分成**「觀念篇」**與**「實作篇」**。第 02～05 章的實作篇各有 **2 個範例**，附預期結果、驗收清單、卡關排解與自我挑戰，可以照著自學。
+每一章都固定分成「**觀念篇**」與「**實作篇**」。第 02～06 章的實作篇各有 **2～3 個範例**，附預期結果、驗收清單、卡關排解與自我挑戰，可以照著自學。
 
 ### [第 01 章：先看全貌](01-overview/README.md)（入門 ★）
 - [1-1　Session、回合與記憶白板](01-overview/01-session-and-memory.md) — 分清一場對話、一回合與 Context Window
@@ -32,19 +33,23 @@
 
 ### [第 03 章：Skill 技能](03-skills/README.md)（進階 ★★）
 - [3-1　Skill 技能：按需載入的工作手冊](03-skills/01-concepts.md) — **觀念篇**：三層漸進載入與 `description` 寫法
-- [3-2　動手做：拆出 quiz-maker 並從零打造 glossary-maker](03-skills/02-hands-on.md) — **實作篇**：① 過長規則拆成 Skill ② 附範本的 Skill 與觸發測試
+- [3-2　動手做：自訂 Skill、安裝 GitHub 外部 Skill 與管理移除](03-skills/02-hands-on.md) — **實作篇**：① 過長規則拆成 Skill ② 附範本的 Skill ③ 安裝 GitHub 外部 Skill 與檢查／移除
 
 ### [第 04 章：MCP 外部工具](04-mcp/README.md)（進階 ★★）
 - [4-1　MCP 外部工具：接上資料與安全守則](04-mcp/01-concepts.md) — **觀念篇**：連線方式、記憶空間與四條安全守則
-- [4-2　動手做：接上參考資料夾與跨 Session 記憶](04-mcp/02-hands-on.md) — **實作篇**：① `ref-docs` 越界讀取測試 ② `lesson-memory` 跨 Session 記憶
+- [4-2　動手做：接上本機 MCP、GitHub 外部遠端 MCP 與管理移除](04-mcp/02-hands-on.md) — **實作篇**：① `ref-docs` 越界測試 ② `lesson-memory` 跨 Session 記憶 ③ GitHub 外部遠端 MCP（`context7`）與檢查／移除
 
 ### [第 05 章：Hook 事件掛鉤](05-hooks/README.md)（進階 ★★）
 - [5-1　Hook 事件掛鉤：由系統保證執行的關卡](05-hooks/01-concepts.md) — **觀念篇**：建議 vs 保證、四大觸發時機與三種作用
 - [5-2　動手做：自動掃描「待補充」與擋下修改課綱](05-hooks/02-hands-on.md) — **實作篇**：① `check-todo` 自動回饋 ② `protect-syllabus` 擋下修改
 
-### [第 06 章：組合實戰（講義寫作助手）](06-project/README.md)（深入 ★★★）
-- [6-1　組合實戰：規劃分工並打造講義寫作助手](06-project/01-plan-and-build.md) — **實作上半**：設計六項分工並一次建好所有設定
-- [6-2　組合實戰：故意踩線驗收與分享給組員](06-project/02-verify-and-share.md) — **實作下半**：A～F 逐項踩線測試與 Git 分享
+### [第 06 章：Permissions 權限控制](06-permissions/README.md)（進階 ★★）
+- [6-1　Permissions 權限控制與限定工作資料夾](06-permissions/01-concepts.md) — **觀念篇**：與 Rules／Hook 分工、優先順序差異與大專案鎖定策略
+- [6-2　動手做：設定三層權限與限定大專案指定資料夾](06-permissions/02-hands-on.md) — **實作篇**：① 三層權限驗證 ② 鎖定大專案只動 `chapters/` 與檢查移除
+
+### [第 07 章：組合實戰（講義寫作助手）](07-project/README.md)（深入 ★★★）
+- [7-1　組合實戰：規劃分工並打造講義寫作助手](07-project/01-plan-and-build.md) — **實作上半**：設計六項分工並一次建好所有設定
+- [7-2　組合實戰：故意踩線驗收與分享給組員](07-project/02-verify-and-share.md) — **實作下半**：A～F 逐項踩線測試與 Git 分享
 
 ---
 

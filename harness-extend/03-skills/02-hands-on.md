@@ -1,18 +1,19 @@
-# 3-2　動手做：拆出 quiz-maker 並從零打造 glossary-maker
+# 3-2　動手做：自訂 Skill、安裝 GitHub 外部 Skill 與管理移除
 
 > 📍 第 03 章：Skill 技能（第 2 / 2 頁：實作篇）
 
-**這一頁你會學到**：先把塞滿出題步驟的過長 `AGENTS.md` 瘦身，拆出 `quiz-maker` Skill；再從零打造附有範本附錄的 `glossary-maker` Skill，親眼看到三層漸進載入與「該觸發／不該觸發」的差別。
+**這一頁你會學到**：先把塞滿出題步驟的過長 `AGENTS.md` 瘦身，拆出 `quiz-maker` Skill；再從零打造附範本的 `glossary-maker` Skill；接著從 GitHub（`anthropics/skills`）安裝外部 `doc-coauthoring` Skill；最後學會用指令、手動操作或 Prompt 檢查目前清單並移除不需要的 Skill。
 
 | 項目 | 說明 |
 | :--- | :--- |
-| 🧰 需要工具 | `agy` 或 `opencode`（擇一）、檔案總管、文字編輯器 |
-| 📚 先讀過 | [3-1 Skill 技能觀念](01-concepts.md)（知道三層漸進載入與 `description` 寫法） |
+| 🧰 需要工具 | `agy` 或 `opencode`（擇一）、檔案總管、文字編輯器；Node.js（含 `npx`，僅範例 3 選擇指令安裝時需要） |
+| 📚 先讀過 | [3-1 Skill 技能觀念](01-concepts.md)（知道三層漸進載入、`description` 寫法與外部 Skill 安全檢查） |
 
 | 範例 | 你會親手做什麼 | 學到的重點 |
 | :---: | :--- | :--- |
 | **範例 1** | 請 AI 把過長的 `AGENTS.md` 拆成 `quiz-maker` Skill | 長流程放 Skill、短規矩留在 Rules |
 | **範例 2** | 用一句話請 AI 從零建立 `glossary-maker`，附 `references/` 範本 | 第 3 層附錄的用法，以及 Skill **不該**觸發時就不會出現 |
+| **範例 3** | 從 GitHub（`anthropics/skills`）安裝外部 `doc-coauthoring` Skill（指令／手動／請 AI 三擇一） | 學會安全引入外部開源 Skill，並能檢查與移除 |
 
 > [!TIP]
 > **自學小撇步**：Skill 的成敗幾乎都在 `description`。每次 AI 沒有自動載入 Skill，先回頭修 `description`，不要直接改成手動點名了事。
@@ -213,21 +214,125 @@ chapters/ch01-markdown.md 的第一段讀起來通順嗎？給我一句修改建
 
 ---
 
-## 4. 卡關排解與清理方式
+## 4. 範例 3：從 GitHub 安裝外部 Skill（以 `anthropics/skills` 的 `doc-coauthoring` 為例）
+
+**情境**：除了自己寫的 `quiz-maker` 與 `glossary-maker`，寫講義或教學企劃時也可以直接借用開源社群寫好的專業流程。這裡使用 Anthropic 官方 GitHub 倉庫 [`anthropics/skills`](https://github.com/anthropics/skills) 裡純文字、不需額外程式環境的文件協作 Skill **`doc-coauthoring`**。
+
+### 步驟 1：先確認來源安全（觀念實作）
+
+在瀏覽器點開 `https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring`，確認它是官方維護的倉庫，並先瀏覽裡面的 `SKILL.md` 內容，確認只有文件協作步驟、沒有可疑的系統指令或外部腳本。
+
+### 步驟 2：加入這個外部 Skill（三種方式任選一種）
+
+#### 方式 A：用終端機指令加入（`npx skills`，需已安裝 Node.js）
+
+在一般終端機切換進 `03/` 資料夾後執行：
+
+```bash
+cd ~/terminal-ai-labs/handout/03
+
+# 先預覽這個 GitHub 倉庫裡有哪些 Skill（只查看，不會先安裝）
+npx -y skills add anthropics/skills --list
+
+# 只安裝 doc-coauthoring 到目前專案（.agents/skills/doc-coauthoring/）
+npx -y skills add anthropics/skills --skill doc-coauthoring -y
+```
+
+想把外部 Skill 裝到**全域**讓所有專案共用時，在第二條指令最後加上 `-g` 即可。
+
+#### 方式 B：手動從 GitHub 下載加入（不需 Node.js）
+
+在一般終端機把倉庫淺複製到暫存資料夾（或直接在 GitHub 網頁下載 `skills/doc-coauthoring/SKILL.md`）：
+
+```bash
+tmp_dir=$(mktemp -d)
+git clone --depth 1 https://github.com/anthropics/skills.git "$tmp_dir"
+echo "$tmp_dir"
+```
+
+用檔案總管前往印出的暫存路徑（Mac Finder 按 `Cmd + Shift + G` 貼上路徑），把 `skills/doc-coauthoring` 整個資料夾複製到 `03/.agents/skills/doc-coauthoring`（想裝到全域，則複製到 `~/.gemini/config/skills/` 或 `~/.config/opencode/skills/`），複製完成後即可刪除該暫存資料夾。
+
+#### 方式 C：用 Prompt 請 AI 幫忙加入
+
+在 `agy` 或 `opencode` 對話框直接送出：
+
+```text
+請幫我從 GitHub 倉庫 anthropics/skills 取得 doc-coauthoring 這個 Skill，安裝到目前專案的 .agents/skills/doc-coauthoring/。
+要求：
+1. 安裝前先檢查它的 SKILL.md，摘要說明它做什麼、有沒有需要執行外部腳本。
+2. 保留我原本自訂的 quiz-maker 與 glossary-maker，不要更動它們。
+```
+
+### 步驟 3：重新載入並試用外部 Skill
+
+先重新載入 Skill（`agy` 輸入 `/skills reload`；`OpenCode` 輸入 `/reload`），開新 Session（`/clear`）後輸入 `/skills`，確認清單同時出現原本自訂的 `quiz-maker`、`glossary-maker` 與外部的 `doc-coauthoring`。
+
+接著送出純 Markdown 文件協作測試請求：
+
+```text
+我想寫一份「新學期 Markdown 講義寫作規範提案」文件，請用 doc-coauthoring 的結構化流程引導我開始第一步（先不要直接幫我寫完，先列出你要向我收集哪些背景資訊）。
+```
+
+**預期看到**：AI 載入 `doc-coauthoring` Skill，照手冊開始第一階段的「收集背景資訊（Context Gathering）」提問引導，而不是直接吐出一整篇草稿。
+
+### ✅ 範例 3 驗收清單
+
+- [ ] 已先看過 `doc-coauthoring/SKILL.md`，確認來源與內容安全。
+- [ ] 輸入 `/skills` 時，同時看得到原本自訂的 `quiz-maker`、`glossary-maker` 與外部的 `doc-coauthoring`。
+- [ ] 測試時 AI 依照 `doc-coauthoring` 的結構化流程，先向你收集背景資訊。
+
+---
+
+## 5. 檢查目前的 Skill 與移除方式
+
+不管是自己寫的還是從 GitHub 裝來的 Skill，平時都能隨時盤點清單，不需要時也能乾淨移除。
+
+### A. 檢查目前已安裝哪些 Skill（三種做法）
+
+1. **對話內面板**：在 `agy` 或 `OpenCode` 輸入 `/skills`，直接看目前已載入的清單（剛增刪檔案後記得先執行 `agy` 的 `/skills reload` 或 `OpenCode` 的 `/reload`）。
+2. **終端機指令**：
+   ```bash
+   # 查看透過 npx skills 管理的專案 Skill（加上 -g 可查全域）
+   npx -y skills list
+
+   # 或直接列出專案資料夾裡的所有 Skill（包含自訂與外部）
+   ls -la .agents/skills
+   ```
+3. **用 Prompt 請 AI 盤點**：
+   ```text
+   請幫我檢查目前專案 .agents/skills/ 與全域目錄裡總共裝了哪些 Skill，用表格列出名稱、存放位置（專案或全域）與一句話用途。
+   ```
+
+### B. 移除不要的 Skill（三種方式任選，自訂與外部都適用）
+
+- **方式 A：用終端機指令移除**（適用透過 `npx skills` 安裝的 Skill，若是全域安裝請加上 `-g`）：
+  ```bash
+  npx -y skills remove doc-coauthoring -y
+  ```
+- **方式 B：手動刪除（檔案總管／文字編輯器）**：用檔案總管把 `.agents/skills/doc-coauthoring`（或想刪除的自訂 Skill 資料夾）整個刪除；若只是想**暫時停用**，把裡面的 `SKILL.md` 改名為 `SKILL.md.bak` 即可。
+- **方式 C：用 Prompt 請 AI 移除**：
+  ```text
+  請只幫我移除目前專案的 doc-coauthoring Skill（刪除 .agents/skills/doc-coauthoring/ 資料夾），保留原本自訂的 quiz-maker 與 glossary-maker，不要動其他檔案。
+  ```
+
+**移除後驗收**：執行 `/skills reload`（`agy`）或 `/reload`（`OpenCode`），再輸入 `/skills`，確認 `doc-coauthoring` 已從清單消失，而原本自訂的 `quiz-maker` 與 `glossary-maker` 依然還在。
+
+---
+
+## 6. 卡關排解
 
 | 常見問題 | 檢查方向 |
 | :--- | :--- |
-| 輸入 `/skills` 看不到剛建的 Skill | 確認路徑是 `.agents/skills/<名稱>/SKILL.md`（`.agents` 有 **s**、檔名全大寫 `SKILL.md`），並執行 `/skills reload`（或 `/reload`） |
+| 輸入 `/skills` 看不到剛建或剛裝的 Skill | 確認路徑是 `.agents/skills/<名稱>/SKILL.md`（`.agents` 有 **s**、檔名全大寫 `SKILL.md`），並執行 `/skills reload`（或 `/reload`） |
 | AI 永遠不會自動觸發這個 Skill | `description` 寫太短，補上「當使用者想……時使用」的觸發情境與常見說法 |
 | AI 載入了 Skill 卻沒讀 `references/template.md` | 在 `SKILL.md` 正文第一步明確寫「動手前先讀取 `references/template.md`」 |
 | 問無關的事也觸發 Skill | `description` 寫得太廣（例如「處理講義時使用」），改成具體的使用情境 |
 | `AGENTS.md` 和 `SKILL.md` 規定打架 | 同一件事只寫在一個地方，把重複段落從另一邊刪掉 |
-
-想移除自訂 Skill 時，用檔案總管把 `.agents/skills/quiz-maker`（或 `glossary-maker`）整個資料夾刪除，再重新載入清單即可。
+| `npx -y skills` 安裝失敗或找不到指令 | 確認已安裝 Node.js（`npx --version`）與網路正常，或改用「方式 B：手動從 GitHub 下載」或「方式 C：請 AI 幫忙加入」 |
 
 ---
 
-## 5. 自我挑戰（不看答案試試看）
+## 7. 自我挑戰（不看答案試試看）
 
 1. **修壞掉的 `description`**：把 `glossary-maker` 的 `description` 故意改成只剩「名詞表」三個字，重新載入後再做一次步驟 3，看看還會不會自動觸發？再改回完整版比較。
 2. **再做一個 Skill**：用一句話請 AI 建立 `chapter-template` Skill，功能是「開新章節時套用固定的五段式版型」，五段的內容由你決定。建立後用「幫我開一份第二章講義，主題是超連結」測試。
@@ -249,6 +354,7 @@ chapters/ch01-markdown.md 的第一段讀起來通順嗎？給我一句修改建
 - [ ] 能寫出同時包含「做什麼」和「什麼時候用」的 `description`。
 - [ ] 實際完成 `AGENTS.md` 瘦身與 `quiz-maker` 拆分，並用自然語言成功觸發。
 - [ ] 實際建立過帶 `references/` 的 `glossary-maker`，並驗證「該觸發」與「不該觸發」兩種情況。
+- [ ] 能從 GitHub 安全引入外部 Skill（指令／手動／請 AI），並會檢查清單與移除不需要的 Skill。
 
 ---
 

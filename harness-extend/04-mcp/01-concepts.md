@@ -35,6 +35,8 @@ AI 本來只能讀寫你目前打開的工作資料夾，碰不到你的 Notion 
 - **agy**：專案層在 `.agents/mcp_config.json`；全域層在 `~/.gemini/config/mcp_config.json`（可用 `agy mcp` 管理）。
 - **OpenCode**：專案層在專案根目錄 `opencode.json` 的 `mcp` 欄位；全域層在 `~/.config/opencode/opencode.json`。
 
+大多數開源的 MCP 伺服器都託管在 GitHub 上，例如官方參考倉庫 [`modelcontextprotocol/servers`](https://github.com/modelcontextprotocol/servers)（提供 Filesystem、Memory 等本機伺服器）以及第三方開源專案 [`upstash/context7`](https://github.com/upstash/context7)（提供免本機安裝的遠端文件查詢端點）。找到信任的 GitHub 專案後，可以透過終端機指令、手動編輯設定檔，或直接用 Prompt 請 AI 幫你加入。
+
 ---
 
 ## 3. MCP 會佔用多少白板空間（Context Window）？

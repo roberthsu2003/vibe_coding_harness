@@ -2,7 +2,7 @@
 
 > 📍 第 03 章：Skill 技能（第 1 / 2 頁：觀念篇）
 
-**這一頁你會學到**：為什麼有了 `AGENTS.md` 還需要 Skill、Skill 用「三層漸進載入」省白板空間的原理，以及怎麼寫出讓 AI 主動想起來的 `description`。
+**這一頁你會學到**：為什麼有了 `AGENTS.md` 還需要 Skill、Skill 用「三層漸進載入」省白板空間的原理、怎麼寫出讓 AI 主動想起來的 `description`，以及如何從 GitHub 安全引入外部開源 Skill。
 
 ---
 
@@ -80,6 +80,21 @@ Skill 有兩種觸發方式：平時只要說「幫我根據這章講義出課�
 2. **主檔精簡、長資料放 `references/`**：步驟超過一個畫面時，把長篇範例或格式規格拆進附錄資料夾。
 3. **寫清楚輸出格式與完成標準**：例如「答案收在 `<details>` 折疊區」「先不要直接公布答案」。
 4. **不寫 AI 已經會的廢話**：只寫你專屬的順序、格式要求和常見踩坑提醒。
+
+---
+
+## 5. 除了自己寫，也能從 GitHub 安裝外部 Skill
+
+學會自訂 Skill 後，並不是每套流程都要自己從零寫起。許多團隊與開源社群都會把現成的 Skill 放到 GitHub 上分享，例如 Anthropic 官方的 [`anthropics/skills`](https://github.com/anthropics/skills) 倉庫，或是集結各家開源 Skill 的 [skills.sh](https://skills.sh/) 目錄。
+
+把外部 Skill 放進專案有三種常見做法，裝好後都會和自訂 Skill 一起存放在 `.agents/skills/`（或全域目錄）裡，載入與使用方式完全一樣：
+
+1. **終端機指令安裝**：使用 `npx -y skills add <GitHub倉庫>`（例如 `anthropics/skills`），可先預覽清單再指定安裝某一個 Skill。
+2. **手動複製**：從 GitHub 下載該 Skill 資料夾（裡面含 `SKILL.md`），放進 `.agents/skills/<名稱>/`。
+3. **用 Prompt 請 AI 幫忙加入**：直接貼上 GitHub 倉庫與 Skill 名稱，請 AI 先檢查內容再幫你安裝到 `.agents/skills/`。
+
+> [!CAUTION]
+> **外部 Skill 載入前一定要先看過內容**：Skill 裡可以寫操作指示，甚至夾帶腳本檔案。引入任何第三方 Skill 前，優先選擇官方或有信譽的 GitHub 倉庫，並先打開它的 `SKILL.md` 看過一遍，確認沒有可疑指令再執行重新載入。
 
 ---
 

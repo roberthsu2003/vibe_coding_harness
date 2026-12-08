@@ -1,8 +1,8 @@
-# 4-2　動手做：接上參考資料夾與跨 Session 記憶
+# 4-2　動手做：接上本機 MCP、GitHub 外部遠端 MCP 與管理移除
 
 > 📍 第 04 章：MCP 外部工具（第 2 / 2 頁：實作篇）
 
-**這一頁你會學到**：接上官方的 Filesystem MCP 伺服器（`ref-docs`），驗證「範圍內讀得到、範圍外被系統擋下」；再接上官方的 Memory MCP 伺服器（`lesson-memory`），讓 AI 在 `/clear` 之後仍然記得你交代過的教學筆記。
+**這一頁你會學到**：接上官方 GitHub 倉庫 `modelcontextprotocol/servers` 裡的兩個本機 MCP（`ref-docs` 與 `lesson-memory`），再從 GitHub 開源專案 `upstash/context7` 接入外部遠端 MCP（`context7`），最後學會用指令、手動編輯與 Prompt 檢查目前清單並停用或移除 MCP。
 
 | 項目 | 說明 |
 | :--- | :--- |
@@ -11,8 +11,9 @@
 
 | 範例 | 你會親手做什麼 | 學到的重點 |
 | :---: | :--- | :--- |
-| **範例 1** | 用 Filesystem MCP 只開放 `ref-materials/`，再故意越界讀檔 | **最小範圍**是 MCP 伺服器在系統層擋下的，不靠 AI 自律 |
-| **範例 2** | 用 Memory MCP 存下教學筆記，`/clear` 後再查回來 | MCP 能補上白板做不到的事：**跨 Session 保存資料** |
+| **範例 1** | 用官方 Filesystem MCP 只開放 `ref-materials/`，再故意越界讀檔 | **最小範圍**是 MCP 伺服器在系統層擋下的，不靠 AI 自律 |
+| **範例 2** | 用官方 Memory MCP 存下教學筆記，`/clear` 後再查回來 | MCP 能補上白板做不到的事：**跨 Session 保存資料** |
+| **範例 3** | 從 GitHub（`upstash/context7`）加入遠端 `context7` MCP（指令／手動／請 AI 三擇一） | 體驗免安裝本機程式的遠端 HTTP 外部 MCP，並用它查詢最新官方文件 |
 
 > [!TIP]
 > **自學小撇步**：測試 MCP 時，請求裡一定要寫「只用某某 MCP 的工具」。目標檔案就在工作資料夾內時，AI 常會順手改用內建讀檔工具，你就分不清是不是 MCP 的功勞了。
@@ -64,7 +65,7 @@ npx --version
 
 ## 2. 範例 1：接上 `ref-docs` 並驗證最小範圍
 
-**情境**：你有一個放參考教材的資料夾，想讓 AI 讀，但不想讓它看到同一台電腦上的其他私人檔案。
+**情境**：你有一個放參考教材的資料夾，想讓 AI 讀，但不想讓它看到同一台電腦上的其他私人檔案。這裡使用的 `@modelcontextprotocol/server-filesystem` 來自 GitHub 官方倉庫 [`modelcontextprotocol/servers`](https://github.com/modelcontextprotocol/servers)。
 
 ### 步驟 1：連接 `ref-docs` MCP 伺服器
 
@@ -107,6 +108,9 @@ agy mcp add ref-docs npx -y @modelcontextprotocol/server-filesystem "$(pwd)/ref-
 ```
 
 接著執行 `opencode` 啟動（若已在執行可輸入 `/reload`），輸入 `/mcps` 確認看到 `ref-docs` 顯示已連線（按 `Esc` 返回）。
+
+> 也可以改用指令加入（寫入目前專案的 `opencode.json`）：  
+> `opencode mcp add ref-docs -- npx -y @modelcontextprotocol/server-filesystem "$(pwd)/ref-materials"`
 
 ### 步驟 2：測試「允許範圍內」正常讀檔
 
@@ -267,17 +271,124 @@ OpenCode 的環境變數欄位叫 `environment`，不是 `env`。
 
 ---
 
-## 4. 練完收尾：停用與移除
+## 4. 範例 3：從 GitHub 加入外部遠端 MCP（以 `upstash/context7` 為例）
 
-練完後離開對話（`/exit`），把兩個伺服器清掉，以免平時佔用連線或白板空間：
+**情境**：範例 1 和範例 2 是在自己電腦啟動本機程式（stdio）；許多開源服務還會直接提供**遠端 HTTP 端點**，連 Node.js 套件都不用裝在本機。[`upstash/context7`](https://github.com/upstash/context7) 是 GitHub 上知名的開源外部 MCP，讓 AI 能即時查詢最新版的官方技術文件（公開端點 `https://mcp.context7.com/mcp` 免申請帳號就能試用）。
 
-- **agy**：先試 `agy mcp disable ref-docs`（暫時停用，`agy mcp enable ref-docs` 可恢復），再執行 `agy mcp remove ref-docs` 與 `agy mcp remove lesson-memory` 移除，最後用 `agy mcp list` 確認清單乾淨。如果 AI 是把 `lesson-memory` 寫進專案層的 `.agents/mcp_config.json`，就請 AI 把那段刪掉。
-- **OpenCode**：用檔案總管刪除 `opencode.json`（或只把 `ref-docs`、`lesson-memory` 兩段刪掉），重啟後輸入 `/mcps` 確認已消失。
-- **記憶檔**：`memory/lesson-memory.jsonl` 不會因為移除伺服器而消失，不需要時用檔案總管刪除即可。
+### 步驟 1：先到 GitHub 確認來源安全
+
+在瀏覽器打開 `https://github.com/upstash/context7`，查看專案說明與它提供的遠端 MCP 端點網址，確認來源可信後再連線（符合 4-1 第 1 條「只裝信任的來源」守則）。
+
+### 步驟 2：加入 `context7` 外部 MCP（三種方式任選一種）
+
+#### 方式 A：用終端機指令加入
+
+- **`agy` 使用者**（會寫入全域 `~/.gemini/config/mcp_config.json`）：
+  ```bash
+  agy mcp add context7 https://mcp.context7.com/mcp
+  ```
+- **`OpenCode` 使用者**（預設寫入目前專案的 `opencode.json`；想套用到所有專案可加上 `--global`）：
+  ```bash
+  opencode mcp add context7 --url https://mcp.context7.com/mcp
+  ```
+
+#### 方式 B：手動編輯設定檔加入（專案層，可分享給組員）
+
+- **`agy`（`.agents/mcp_config.json`）**：在 `04/` 底下打開或新建 `.agents/mcp_config.json`：
+  ```json
+  {
+    "mcpServers": {
+      "context7": {
+        "url": "https://mcp.context7.com/mcp"
+      }
+    }
+  }
+  ```
+- **`OpenCode`（`opencode.json`）**：打開 `04/opencode.json`，在 `mcp.servers` 裡保留原本的 `ref-docs` 與 `lesson-memory`，在最後面加上逗號後補上：
+  ```json
+  "context7": {
+    "type": "remote",
+    "url": "https://mcp.context7.com/mcp"
+  }
+  ```
+
+#### 方式 C：用 Prompt 請 AI 幫忙加入
+
+在 `04/` 啟動 `agy` 或 `opencode`，直接送出：
+
+```text
+請幫我在這個專案加入一個外部遠端 MCP 伺服器，名稱叫 context7（來源是 GitHub 的 upstash/context7），端點網址是 https://mcp.context7.com/mcp。
+要求：保留我原本的 ref-docs 與 lesson-memory 設定不要動，完成後告訴我改了哪個設定檔，以及要怎麼重新載入與檢查連線。
+```
+
+**重載並確認連線**：設定好後重新載入（`agy` 請 `/exit` 後重新啟動；`OpenCode` 輸入 `/reload`），再用 `/mcp`（`agy`）或 `/mcps`（`OpenCode`）確認 `context7` 顯示已連線。
+
+### 步驟 3：實測用外部 MCP 查詢最新文件
+
+在 AI 視窗送出：
+
+```text
+請只用 context7 MCP 的工具，查詢 Mermaid 官方文件中「flowchart 流程圖」的基本語法，並用繁體中文寫出一個 5 行以內的課堂小範例（不要自己憑記憶回答，請標出你呼叫了哪個 context7 工具）。
+```
+
+**預期看到**：AI 呼叫 `context7` 提供的查詢工具（例如 `resolve-library-id` 與 `query-docs`），取得外部文件後寫出繁體中文的 Mermaid 流程圖範例。
+
+### ✅ 範例 3 驗收清單
+
+- [ ] `/mcp`（`agy`）或 `/mcps`（`OpenCode`）看得到 `context7` 已連線，且原本的 `ref-docs`、`lesson-memory` 仍在。
+- [ ] 畫面紀錄顯示 AI 呼叫了 `context7` 的工具來查詢外部文件。
 
 ---
 
-## 5. 卡關排解
+## 5. 檢查目前的 MCP、停用與移除
+
+無論是用終端機指令、手動寫 JSON，還是請 AI 加入的 MCP，都能隨時檢查清單、暫時停用或徹底移除。
+
+### A. 檢查目前已安裝與連線的 MCP（三種做法）
+
+1. **對話內面板**：`agy` 輸入 `/mcp`，`OpenCode` 輸入 `/mcps`（可查看每個伺服器的連線狀態與工具清單）。
+2. **終端機指令**：
+   ```bash
+   # agy 查看全部設定好的 MCP
+   agy mcp list
+
+   # OpenCode 查看目前專案與全域設定的 MCP 及狀態
+   opencode mcp list
+   ```
+3. **用 Prompt 請 AI 盤點**：
+   ```text
+   請幫我檢查目前專案與全域設定檔裡總共設定了哪些 MCP 伺服器，用表格列出名稱、類型（本機或遠端）、設定檔位置與存取範圍。
+   ```
+
+### B. 暫時停用（保留設定，需要時再打開）
+
+- **`agy`**：在一般終端機執行 `agy mcp disable context7`（想恢復時執行 `agy mcp enable context7`）。
+- **`OpenCode`**：打開 `opencode.json`，在對應的伺服器物件裡加上 `"enabled": false`（想恢復時改成 `true`），回到對話輸入 `/reload`。
+
+### C. 徹底移除 MCP（三種方式任選）
+
+- **方式 A：用終端機指令移除（`agy` 適用）**：
+  離開對話（`/exit`）後，在一般終端機依序移除這三個練習伺服器並確認清單乾淨：
+  ```bash
+  agy mcp remove ref-docs
+  agy mcp remove lesson-memory
+  agy mcp remove context7
+  agy mcp list
+  ```
+  （註：`OpenCode` 目前沒有 `opencode mcp remove` 指令，請使用下方的**方式 B** 或**方式 C**。）
+- **方式 B：手動編輯設定檔移除**：
+  - `agy`：若設定在專案層 `.agents/mcp_config.json`，刪掉不要的伺服器段落（或刪除整份練習用的設定檔）；全域層設定檔則在 `~/.gemini/config/mcp_config.json`。
+  - `OpenCode`：打開 `opencode.json`，從 `mcp.servers` 刪掉不要的伺服器段落（或把練習用的 `opencode.json` 整份刪除）。
+- **方式 C：用 Prompt 請 AI 移除**：
+  ```text
+  請幫我從設定檔移除 context7、ref-docs 與 lesson-memory 這三個練習用 MCP 伺服器，不要動到其他設定。完成後列出你改了哪個檔案，以及該怎麼重新載入確認清單已清空。
+  ```
+
+**移除後驗收**：重新載入或重啟工具後，執行 `agy mcp list`／`opencode mcp list` 或輸入 `/mcp`／`/mcps`，確認練習用伺服器都已消失。提醒：`memory/lesson-memory.jsonl` 這份本機記憶檔不會隨著移除伺服器而消失，不需要時請用檔案總管刪除。
+
+---
+
+## 6. 卡關排解
 
 | 遇到的狀況 | 先檢查這幾件事 |
 | :--- | :--- |
@@ -286,11 +397,12 @@ OpenCode 的環境變數欄位叫 `environment`，不是 `env`。
 | **AI 明明有接 MCP，卻偷偷用一般讀檔工具** | 目標檔案就在工作區內時 AI 會習慣用內建工具，測試時請明確寫出「只用某某 MCP 工具」 |
 | **`memory/` 裡一直沒有出現記憶檔** | 確認 `MEMORY_FILE_PATH` 是完整路徑、`memory/` 資料夾已事先建好（伺服器只會建檔案，不會建資料夾），並在設定後**重新啟動**工具 |
 | **`lesson-memory` 一直連不上** | 執行 `node --version` 確認是 **v24 以上**；agy 的 `-e` 要寫在名稱前面、指令前要有 `--`；OpenCode 的欄位是 `environment` 不是 `env` |
-| **AI 改設定時把 `ref-docs` 弄不見了** | 把設定檔內容貼給 AI，請它「同時保留 ref-docs 與 lesson-memory 兩段」重新修正 |
+| **AI 改設定時把 `ref-docs` 弄不見了** | 把設定檔內容貼給 AI，請它「同時保留 ref-docs、lesson-memory 與 context7 三段」重新修正 |
+| **遠端 `context7` 連不上或查詢逾時** | 確認網路能連外且網址為 `https://mcp.context7.com/mcp`；若遇免帳號公開端點頻率限制，稍候再試或改參考 `upstash/context7` 說明申請免費 API Key |
 
 ---
 
-## 6. 自我挑戰（不看答案試試看）
+## 7. 自我挑戰（不看答案試試看）
 
 1. **加開一個資料夾**：在 `04/` 建立 `ref-week2/` 並放一份 `week2.md`，想辦法讓 `ref-docs` **同時**能讀 `ref-materials/` 與 `ref-week2/`，但仍然讀不到 `secret-note.md`。
 2. **讓記憶越積越多**：開一個新 Session，請 AI 在「Markdown 常見錯誤」補上第 4 點（例如「圖片路徑用了反斜線 `\`」），再打開 `lesson-memory.jsonl` 確認是**新增**在原本的項目裡，而不是另外建了一個重複的項目。
@@ -310,8 +422,8 @@ OpenCode 的環境變數欄位叫 `environment`，不是 `env`。
 - [ ] 能說明 MCP 提供 Tools、Resources、Prompts 三種內容，以及本機與遠端連線的差別。
 - [ ] 能說出 MCP 放進白板的是工具規格書（Schema），以及傳統全載入與延遲載入的差別。
 - [ ] 能列出四條 MCP 安全守則，並說明「最小範圍」是由誰擋下越界讀取。
-- [ ] 實際完成 `ref-docs` 連線、越界讀取測試與清理移除。
-- [ ] 實際用 `lesson-memory` 跨 Session 保存並查回筆記，能說出它和 `AGENTS.md` 的差別。
+- [ ] 實際完成 `ref-docs` 連線、越界讀取測試，並用 `lesson-memory` 跨 Session 保存與查回筆記。
+- [ ] 能從 GitHub 倉庫引入外部遠端 MCP（如 `context7`），並會用指令、手動或 Prompt 檢查目前清單、停用與移除不需要的 MCP。
 
 ---
 

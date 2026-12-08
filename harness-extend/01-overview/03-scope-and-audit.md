@@ -36,7 +36,7 @@
 
 ## 3. 動手做：盤點你目前的擴充設定
 
-全程不需要寫程式。請先用**檔案總管（Mac Finder / Windows 檔案總管）**建立一個空的練習資料夾 `~/terminal-ai-labs/handout/01`，再在**一般終端機**切換進去並啟動 `agy` 或 `opencode`：
+全程不需要寫程式。請先用**檔案總管**（Mac Finder / Windows 檔案總管）建立一個空的練習資料夾 `~/terminal-ai-labs/handout/01`，再在**一般終端機**切換進去並啟動 `agy` 或 `opencode`：
 
 ```bash
 cd ~/terminal-ai-labs/handout/01
@@ -56,6 +56,7 @@ cd ~/terminal-ai-labs/handout/01
 | Skill | `/skills` | `/skills` |
 | MCP | `/mcp` | `/mcps` |
 | Hook | `/hooks` | 終端機執行 `opencode plugin list`（OpenCode 的 Hook 寫在外掛裡） |
+| 權限（Permissions） | `/permissions` | 終端機執行 `opencode debug config`（看 `permissions` 欄位） |
 | 整體狀態 | `/context`（看白板用量） | `/status`（看連線狀態） |
 
 **驗收**：AI 列出的清單與內建指令看到的相同。這個練習資料夾剛建立還是空的，專案層通常都是「無」；若有出現全域項目，代表你先前設定過個人設定，這是正常的。
