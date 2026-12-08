@@ -36,11 +36,6 @@
 | **開發方法** | [SDD 與 TDD 開發方式](sdd-tdd/) | 用一篇 Markdown 短文和兩個 Python 小程式，練習先定規格、再用測試逐步實作與驗收，並操作 GitHub Spec Kit | 3 站＋3 範例 |
 | **擴充 Harness** | [Rules、Skill、MCP、Hook](harness-extend/) | 以寫 Markdown 講義為例，分清四種擴充方式的時機與分工，組成可分享的講義寫作助手 | 6 章（13 頁） |
 
-> [!NOTE]
-> 每一章都從入門排到進階，並標示難度（★～★★★）。遇到問題時，可以查閱各章附的速查表與疑難排解。
-
-> [!TIP]
-> Agent 工具選一個學就好，兩者的章節安排相近。Branch 與 Worktree 章節不限定 AI 工具。
 
 > [!IMPORTANT]
 > **需要先會的 Git 基礎**：Branch 與 Worktree 章節假設你已經知道 commit 是什麼。還不熟的話，請先看 [Git 學習筆記](https://github.com/roberthsu2003/git)。
