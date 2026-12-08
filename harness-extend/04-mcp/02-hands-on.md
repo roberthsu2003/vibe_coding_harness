@@ -6,7 +6,6 @@
 
 | 項目 | 說明 |
 | :--- | :--- |
-| ⏱️ 預估時間 | 範例 1 約 20 分鐘、範例 2 約 20 分鐘 |
 | 🧰 需要工具 | `agy` 或 `opencode`（擇一）、Node.js 24 以上（含 `npx`）、網路連線、檔案總管、文字編輯器 |
 | 📚 先讀過 | [4-1 MCP 外部工具觀念](01-concepts.md)、[1-1 Session 與記憶白板](../01-overview/01-session-and-memory.md) |
 
