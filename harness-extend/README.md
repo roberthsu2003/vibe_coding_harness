@@ -31,27 +31,5 @@
 > [!TIP]
 > **時間不多？** 先讀第 01 站的「該用哪一種」決策表，之後遇到需求時再回來查。
 
-## 其他也很重要的擴充點
-
-Rules、Skill、MCP、Hook 之外，下面幾項常和它們一起出現。第 01 站會說明它們和四大項的關係。
-
-| 名稱 | 一句話說明 | 詳細教學 |
-| :--- | :--- | :--- |
-| **自訂斜線指令** | 把常打的一段話存成 `/指令`，由你主動觸發 | [OpenCode 03](../opencode/03-slash-commands.md)、[agy 03](../agy/03-slash-commands.md) |
-| **Subagent（子代理）** | 另開一個有獨立 context 的 AI 處理子任務，只把結果交回 | [OpenCode 07](../opencode/07-subagents.md)、[agy 07](../agy/07-subagents.md) |
-| **權限（Permissions）** | 決定哪些動作直接做、先問你或禁止 | [OpenCode 08](../opencode/08-permissions.md)、[agy 08](../agy/08-permissions.md) |
-| **Plugin（外掛）** | 把 Rules、Skill、Subagent、MCP、Hook 打包成一份，一次安裝 | [agy 05](../agy/05-skills.md) |
-
----
-
-## 參考資料
-
-| 文件 | 用途 |
-| :--- | :--- |
-| [AGENTS.md](https://agents.md/) | 跨工具通用的專案規則檔格式 |
-| [Agent Skills](https://agentskills.io/) | `SKILL.md` 的開放格式說明 |
-| [Model Context Protocol](https://modelcontextprotocol.io/) | MCP 官方文件與伺服器清單 |
-| [OpenCode 外掛文件](https://opencode.ai/docs/plugins/) | OpenCode 用外掛實作 Hook 的方式 |
-| [Harness 是什麼](../harness.md) | 回顧 Harness 的五大職責 |
 
 ← [回到專案首頁](../#教材總覽)
