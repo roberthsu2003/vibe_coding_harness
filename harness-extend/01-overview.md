@@ -23,16 +23,22 @@ cd ~/terminal-ai-labs/handout/01
 
 在看後面的流程圖之前，先把「Session（對話）」、「回合（Turn）」和「Context Window（記憶白板）」分開來看——用**開會**來比喻最容易記：
 
+![Session、回合與 Context Window 關係圖：一個 Session 包含多個回合（Turn），同一個 Session 共用一塊 Context Window 白板；用 /clear 或重新啟動開新 Session 時，會換成一塊全新的空白 Context Window](assets/session-context.svg)
+
 | 英文術語 | 中文稱呼 | 開會比喻 | 什麼時候發生／學生看得到的對應操作 |
 | :--- | :--- | :--- | :--- |
-| **Session / Conversation** | **一場對話**（工作階段） | **一場完整的會議**（有會議名稱與紀錄） | 啟動工具、輸入 `/clear` 開新對話、`/rename` 取名字、`/resume` 找回舊對話 |
+| **Session / Conversation** | **一場對話**（工作階段） | **一場完整的會議**（有會議名稱與紀錄） | • **開新 Session（配一塊全新的空白白板）**：直接啟動工具、輸入 `/clear`（或 `/new`）<br>• **繼續或管理既有 Session（沿用當時的白板）**：`/rename` 取名字、`/resume` 或 `-c` 找回舊對話 |
 | **Turn** | **一回合** | **一次提問與回答**（你發言一次 → AI 做完並回覆） | 在同一個 Session 裡，你每按一次 `Enter` 送出一句話到 AI 回覆完（觸發 `Stop Hook`） |
 | **Context Window** | **記憶白板面積**（上下文視窗） | **會議室白板的總面積**（寫太滿會擦不完） | 包含規則、所有回合紀錄與讀過的檔案；用 `/context` 看寫了幾 %，太滿就用 `/compact` 擦掉重抄重點 |
 
+> [!IMPORTANT]
+> **開新 Session 最重要的意義，就是「換一塊全新的、空白的 Context Window（白板）」！**
+> 直接啟動工具或輸入 `/clear` 開新 Session 時，上一場聊過的對話紀錄和讀過的檔案**不會**帶進來——只會重新載入規則（`AGENTS.md`／`GEMINI.md`）、Skill 目錄與 MCP 工具清單，一切從頭開始。所以換一個完全不同的任務（例如從寫第 1 章講義換成寫第 3 章講義）時，用 `/clear` 開新 Session 能避免舊對話干擾 AI、也讓記憶白板回到最乾淨的狀態。
+
 把這三個概念對照到接下來的圖裡：
-- **建立新 Session 時（流程圖左側，只做一次）**：系統為這場新對話建立一塊空白白板（Context Window），把 `AGENTS.md`／`GEMINI.md` 貼在最上方，並**跑一次 `SessionStart Hook`**。
+- **建立新 Session 時（流程圖左側，只做一次）**：系統為這場新對話開一塊**全新的空白白板（Context Window）**，把 `AGENTS.md`／`GEMINI.md` 貼在最上方，並**跑一次 `SessionStart Hook`**。
 - **在同一個 Session 內繼續聊天（流程圖右側虛線框，每回合重複）**：接下來你在同一場對話問第 2 句、第 3 句……都共用同一塊白板，只會重複跑虛線框裡的「思考 → 使用工具 → 結束回合」。例如一場 **5 回合**的 Session 裡，`SessionStart Hook` 只會跑 **1 次**，而 **`Stop Hook` 會在每回合結束時各觸發 1 次（共 5 次）**，不是等 `/exit` 關閉整個 Session 才觸發。
-- **使用 `/compact` 壓縮時**：仍然留在原本的 Session 裡，只是把白板上前面幾回合的長紀錄濃縮成重點摘要，清出空間繼續下一回合。
+- **比較 `/clear`、`/compact` 和 `/resume`**：`/clear` 會**開新 Session 與全新的空白 Context Window**；`/compact` 留在**同一個 Session**，把白板濃縮成摘要清出空間；`/resume`（或 `-c`）則是**切回舊 Session**，把當時白板上的紀錄接回來繼續聊。
 
 ---
 

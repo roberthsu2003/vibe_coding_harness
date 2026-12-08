@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2003/svg" viewBox="0 0 980 406" width="980" height="406" role="img" aria-labelledby="title desc">
+  <title id="title">Session、回合（Turn）與 Context Window 關係圖</title>
+  <desc id="desc">左側為 Session 1，包含 Turn 1、Turn 2、Turn 3 等多個回合，所有回合都累積在專屬的 Context Window 白板 #1。中間透過 /clear 或重新啟動開新 Session，切換到右側的 Session 2，擁有全新的空白 Context Window 白板 #2，只重新載入規則、Skill 目錄與 MCP 清單，不保留 Session 1 的舊對話紀錄。</desc>
+  <defs>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#6366f1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    .pill { font-size: 14px; font-weight: 700; fill: #fff; }
+    .panel-title { font-size: 17px; font-weight: 750; fill: #0f172a; }
+    .box-label { font-size: 14px; font-weight: 700; fill: #334155; }
+    .turn-title { font-size: 15px; font-weight: 750; fill: #1e293b; }
+    .turn-sub { font-size: 12px; fill: #475569; }
+    .bar-text { font-size: 12px; font-weight: 700; fill: #fff; }
+    .bar-empty { font-size: 12px; fill: #64748b; }
+    .note { font-size: 13px; fill: #334155; }
+    .mid-text { font-size: 13px; font-weight: 650; fill: #0f766e; }
+  </style>
+
+  <rect x="1" y="1" width="978" height="404" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+
+  <!-- Left Panel: Session 1 -->
+  <rect x="24" y="24" width="424" height="358" rx="16" fill="#fff" stroke="#a5b4fc" stroke-width="1.5"/>
+  <rect x="42" y="40" width="92" height="26" rx="13" fill="#4338ca"/>
+  <text x="88" y="58" class="pill" text-anchor="middle">Session 1</text>
+  <text x="146" y="59" class="panel-title">第一場對話（寫第 1 章講義）</text>
+
+  <!-- Turns inside Session 1 -->
+  <rect x="42" y="80" width="388" height="118" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="56" y="102" class="box-label">包含多個回合（Turns），每問一句就是一回合</text>
+
+  <rect x="56" y="114" width="108" height="66" rx="8" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="110" y="140" class="turn-title" text-anchor="middle">Turn 1</text>
+  <text x="110" y="162" class="turn-sub" text-anchor="middle">問答 + Stop Hook</text>
+
+  <path d="M167 147h12" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+
+  <rect x="182" y="114" width="108" height="66" rx="8" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="236" y="140" class="turn-title" text-anchor="middle">Turn 2</text>
+  <text x="236" y="162" class="turn-sub" text-anchor="middle">問答 + Stop Hook</text>
+
+  <path d="M293 147h12" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+
+  <rect x="308" y="114" width="108" height="66" rx="8" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="362" y="140" class="turn-title" text-anchor="middle">Turn 3 ...</text>
+  <text x="362" y="162" class="turn-sub" text-anchor="middle">問答 + Stop Hook</text>
+
+  <!-- Context Window #1 -->
+  <rect x="42" y="212" width="388" height="154" rx="12" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="56" y="234" class="box-label">專屬 Context Window（白板 #1）</text>
+
+  <rect x="56" y="248" width="360" height="28" rx="6" fill="#fff" stroke="#cbd5e1"/>
+  <rect x="58" y="250" width="56" height="24" rx="4" fill="#4338ca"/>
+  <text x="86" y="266" class="bar-text" text-anchor="middle">規則</text>
+  <rect x="116" y="250" width="84" height="24" rx="4" fill="#818cf8"/>
+  <text x="158" y="266" class="bar-text" text-anchor="middle">Turn 1</text>
+  <rect x="202" y="250" width="86" height="24" rx="4" fill="#6366f1"/>
+  <text x="245" y="266" class="bar-text" text-anchor="middle">Turn 2</text>
+  <rect x="290" y="250" width="92" height="24" rx="4" fill="#4f46e5"/>
+  <text x="336" y="266" class="bar-text" text-anchor="middle">Turn 3 ...</text>
+
+  <text x="56" y="298" class="note">• 越聊白板越滿（可用 /context 查看用了幾 %）</text>
+  <text x="56" y="320" class="note">• /compact 仍在 Session 1 內壓縮重點，不換白板</text>
+  <text x="56" y="342" class="note">• SessionStart Hook 只在剛開 Session 1 時跑 1 次</text>
+
+  <!-- Center Transition -->
+  <rect x="458" y="144" width="64" height="26" rx="13" fill="#0f766e"/>
+  <text x="490" y="162" class="pill" text-anchor="middle">/clear</text>
+  <path d="M456 184h64" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+  <text x="490" y="208" class="mid-text" text-anchor="middle">或重開工具</text>
+  <text x="490" y="228" class="mid-text" text-anchor="middle">開新 Session</text>
+
+  <!-- Right Panel: Session 2 -->
+  <rect x="532" y="24" width="424" height="358" rx="16" fill="#fff" stroke="#5eead4" stroke-width="1.5"/>
+  <rect x="550" y="40" width="92" height="26" rx="13" fill="#0f766e"/>
+  <text x="596" y="58" class="pill" text-anchor="middle">Session 2</text>
+  <text x="654" y="59" class="panel-title">全新對話（寫第 3 章講義）</text>
+
+  <!-- Turns inside Session 2 -->
+  <rect x="550" y="80" width="388" height="118" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="564" y="102" class="box-label">重新開始計算回合（不帶入 Session 1 對話）</text>
+
+  <rect x="564" y="114" width="124" height="66" rx="8" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="626" y="140" class="turn-title" text-anchor="middle">Turn 1</text>
+  <text x="626" y="162" class="turn-sub" text-anchor="middle">問答 + Stop Hook</text>
+
+  <path d="M691 147h16" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+  <rect x="710" y="114" width="124" height="66" rx="8" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="772" y="140" class="turn-title" text-anchor="middle">Turn 2 ...</text>
+  <text x="772" y="162" class="turn-sub" text-anchor="middle">問答 + Stop Hook</text>
+
+  <!-- Context Window #2 -->
+  <rect x="550" y="212" width="388" height="154" rx="12" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="564" y="234" class="box-label">全新空白 Context Window（白板 #2）</text>
+
+  <rect x="564" y="248" width="360" height="28" rx="6" fill="#fff" stroke="#cbd5e1"/>
+  <rect x="566" y="250" width="56" height="24" rx="4" fill="#4338ca"/>
+  <text x="594" y="266" class="bar-text" text-anchor="middle">規則</text>
+  <text x="772" y="266" class="bar-empty" text-anchor="middle">大量空白可用空間（無舊對話殘留）</text>
+
+  <text x="564" y="298" class="note">• 重載規則、Skill 目錄與 MCP 清單，SessionStart 跑 1 次</text>
+  <text x="564" y="320" class="note">• 完全沒有 Session 1 的對話紀錄，不干擾新任務</text>
+  <text x="564" y="342" class="note">• 想切回舊白板？用 /resume（或 -c）找回 Session 1</text>
+</svg>
