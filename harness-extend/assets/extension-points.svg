@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 956 360" width="956" height="360" role="img" aria-labelledby="title desc">
-  <title id="title">四種擴充方式在 AI 工作流程中的作用時機</title>
-  <desc id="desc">開始對話時載入 Rules 並觸發 SessionStart Hook；模型思考時依 description 決定是否讀取 Skill；使用工具時可以呼叫內建工具或 MCP 工具，前後各有 PreToolUse 和 PostToolUse Hook，權限設定也在這裡檢查；工具結果會回到模型繼續思考；回合結束時觸發 Stop Hook。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 416" width="980" height="416" role="img" aria-labelledby="title desc">
+  <title id="title">Session 與回合中的擴充機制作用時機</title>
+  <desc id="desc">左側為開新 Session 時只做一次的初始化：整份載入 AGENTS.md 或 GEMINI.md、視條件準備 rules/*.md，並執行一次 SessionStart Hook。右側虛線框代表同一個 Session 內每一回合重複執行的迴圈：模型思考（視 description 載入 Skill、累積於 Context 記憶白板）、使用工具（經過 PreToolUse Hook、權限檢查、內建工具或 MCP、PostToolUse Hook），以及結束回合時觸發 Stop Hook。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M1 1l7 4-7 4" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -8,64 +8,99 @@
   </defs>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
-    .stage { font-size: 21px; font-weight: 750; fill: #0f172a; }
-    .chip { font-size: 16px; font-weight: 650; fill: #fff; }
-    .note { font-size: 15px; fill: #475569; }
-    .loop { font-size: 15px; fill: #64748b; }
+    .badge { font-size: 13px; font-weight: 700; fill: #fff; }
+    .group-title { font-size: 15px; font-weight: 700; fill: #334155; }
+    .stage { font-size: 20px; font-weight: 750; fill: #0f172a; }
+    .substage { font-size: 13px; fill: #475569; }
+    .chip { font-size: 14px; font-weight: 650; fill: #fff; }
+    .note { font-size: 14px; fill: #475569; }
+    .box-title { font-size: 14px; font-weight: 700; fill: #1e293b; }
+    .box-note { font-size: 13px; fill: #475569; }
+    .loop { font-size: 14px; fill: #64748b; }
   </style>
 
-  <rect x="1" y="1" width="954" height="358" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <rect x="1" y="1" width="978" height="414" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
 
+  <!-- Left region badge -->
+  <rect x="44" y="16" width="176" height="26" rx="13" fill="#334155"/>
+  <text x="132" y="34" class="badge" text-anchor="middle">開新 Session 只做一次</text>
+
+  <!-- Right region dashed container -->
+  <rect x="266" y="16" width="690" height="384" rx="16" fill="#e2e8f0" fill-opacity="0.35" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="611" y="39" class="group-title" text-anchor="middle">同一個 Session 內，每一回合（你每送出一句話）重複執行</text>
+
+  <!-- Arrows -->
   <g fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)">
-    <path d="M231 92h22"/>
-    <path d="M467 92h22"/>
-    <path d="M703 92h22"/>
-    <path d="M596 298c0 36-236 36-236 2"/>
+    <path d="M244 150h36"/>
+    <path d="M488 150h18"/>
+    <path d="M718 150h18"/>
+    <path d="M612 346c0 34-228 34-228 2"/>
   </g>
-  <text x="478" y="350" class="loop" text-anchor="middle">工具結果交回模型，繼續下一步</text>
+  <text x="498" y="392" class="loop" text-anchor="middle">工具結果交回模型，繼續下一步（同一回合內可重複多次）</text>
 
-  <g transform="translate(24 24)">
-    <rect width="200" height="270" rx="14" fill="#fff" stroke="#cbd5e1"/>
-    <text x="16" y="40" class="stage">1. 開始對話</text>
-    <rect x="16" y="64" width="110" height="30" rx="15" fill="#4338ca"/>
-    <text x="71" y="85" class="chip" text-anchor="middle">Rules</text>
-    <text x="16" y="118" class="note">每次對話都載入</text>
-    <rect x="16" y="148" width="168" height="30" rx="15" fill="#b45309"/>
-    <text x="100" y="169" class="chip" text-anchor="middle">SessionStart Hook</text>
-    <text x="16" y="202" class="note">開場自動執行一次</text>
-  </g>
+  <!-- Card 1: Session Start -->
+  <g transform="translate(24 52)">
+    <rect width="216" height="292" rx="14" fill="#fff" stroke="#cbd5e1"/>
+    <text x="16" y="34" class="stage">1. 開新對話</text>
+    <text x="16" y="56" class="substage">建立新 Session 與空白白板</text>
 
-  <g transform="translate(260 24)">
-    <rect width="200" height="270" rx="14" fill="#fff" stroke="#cbd5e1"/>
-    <text x="16" y="40" class="stage">2. 模型思考</text>
-    <rect x="16" y="64" width="110" height="30" rx="15" fill="#0f766e"/>
-    <text x="71" y="85" class="chip" text-anchor="middle">Skill</text>
-    <text x="16" y="118" class="note">平時只看名稱與</text>
-    <text x="16" y="140" class="note">description，用到</text>
-    <text x="16" y="162" class="note">才讀完整手冊</text>
-  </g>
+    <rect x="16" y="72" width="184" height="28" rx="14" fill="#4338ca"/>
+    <text x="108" y="91" class="chip" text-anchor="middle">AGENTS.md / GEMINI.md</text>
+    <text x="16" y="118" class="note">開新對話就整份貼上白板</text>
 
-  <g transform="translate(496 24)">
-    <rect width="200" height="270" rx="14" fill="#fff" stroke="#cbd5e1"/>
-    <text x="16" y="40" class="stage">3. 使用工具</text>
-    <rect x="16" y="64" width="168" height="30" rx="15" fill="#b45309"/>
-    <text x="100" y="85" class="chip" text-anchor="middle">PreToolUse Hook</text>
-    <rect x="16" y="104" width="110" height="30" rx="15" fill="#475569"/>
-    <text x="71" y="125" class="chip" text-anchor="middle">權限檢查</text>
-    <rect x="16" y="144" width="168" height="30" rx="15" fill="#7e22ce"/>
-    <text x="100" y="165" class="chip" text-anchor="middle">內建工具／MCP</text>
-    <rect x="16" y="184" width="168" height="30" rx="15" fill="#b45309"/>
-    <text x="100" y="205" class="chip" text-anchor="middle">PostToolUse Hook</text>
-    <text x="16" y="240" class="note">每次用工具都經過</text>
+    <rect x="16" y="138" width="184" height="28" rx="14" fill="#0d9488"/>
+    <text x="108" y="157" class="chip" text-anchor="middle">rules/*.md</text>
+    <text x="16" y="184" class="note">分主題，可設條件才載入</text>
+
+    <rect x="16" y="204" width="184" height="28" rx="14" fill="#b45309"/>
+    <text x="108" y="223" class="chip" text-anchor="middle">SessionStart Hook</text>
+    <text x="16" y="250" class="note">建立新 Session 自動跑一次</text>
+    <text x="16" y="272" class="substage">（同場對話內不再重複）</text>
   </g>
 
-  <g transform="translate(732 24)">
-    <rect width="200" height="270" rx="14" fill="#fff" stroke="#cbd5e1"/>
-    <text x="16" y="40" class="stage">4. 結束回合</text>
-    <rect x="16" y="64" width="110" height="30" rx="15" fill="#b45309"/>
-    <text x="71" y="85" class="chip" text-anchor="middle">Stop Hook</text>
-    <text x="16" y="118" class="note">回覆後自動執行，</text>
-    <text x="16" y="140" class="note">例如發通知、跑</text>
-    <text x="16" y="162" class="note">最後一次檢查</text>
+  <!-- Card 2: Model Thinking -->
+  <g transform="translate(284 52)">
+    <rect width="200" height="292" rx="14" fill="#fff" stroke="#cbd5e1"/>
+    <text x="16" y="34" class="stage">2. 模型思考</text>
+    <rect x="16" y="54" width="110" height="28" rx="14" fill="#0f766e"/>
+    <text x="71" y="73" class="chip" text-anchor="middle">Skill</text>
+    <text x="16" y="102" class="note">平時只看名稱與</text>
+    <text x="16" y="122" class="note">description，用到</text>
+    <text x="16" y="142" class="note">才讀完整手冊</text>
+
+    <rect x="14" y="164" width="172" height="112" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="24" y="188" class="box-title">記憶白板（Context）</text>
+    <text x="24" y="210" class="box-note">每回合對話累積在這裡，</text>
+    <text x="24" y="230" class="box-note">太滿會漏看重點，可用</text>
+    <text x="24" y="250" class="box-note">/compact 濃縮重點</text>
+  </g>
+
+  <!-- Card 3: Tool Use -->
+  <g transform="translate(510 52)">
+    <rect width="204" height="292" rx="14" fill="#fff" stroke="#cbd5e1"/>
+    <text x="16" y="34" class="stage">3. 使用工具</text>
+    <rect x="16" y="54" width="172" height="28" rx="14" fill="#b45309"/>
+    <text x="102" y="73" class="chip" text-anchor="middle">PreToolUse Hook</text>
+    <rect x="16" y="94" width="120" height="28" rx="14" fill="#475569"/>
+    <text x="76" y="113" class="chip" text-anchor="middle">權限檢查</text>
+    <rect x="16" y="134" width="172" height="28" rx="14" fill="#7e22ce"/>
+    <text x="102" y="153" class="chip" text-anchor="middle">內建工具／MCP</text>
+    <rect x="16" y="174" width="172" height="28" rx="14" fill="#b45309"/>
+    <text x="102" y="193" class="chip" text-anchor="middle">PostToolUse Hook</text>
+    <text x="16" y="228" class="note">每次用工具都經過；</text>
+    <text x="16" y="248" class="note">權限與 Hook 由系統把關</text>
+  </g>
+
+  <!-- Card 4: Turn End -->
+  <g transform="translate(740 52)">
+    <rect width="198" height="292" rx="14" fill="#fff" stroke="#cbd5e1"/>
+    <text x="16" y="34" class="stage">4. 結束回合</text>
+    <rect x="16" y="54" width="120" height="28" rx="14" fill="#b45309"/>
+    <text x="76" y="73" class="chip" text-anchor="middle">Stop Hook</text>
+    <text x="16" y="102" class="note">回覆後自動執行，</text>
+    <text x="16" y="122" class="note">例如發通知或檢查</text>
+    <text x="16" y="142" class="note">（如掃描待補充）</text>
+    <text x="16" y="182" class="substage">等待你送出下一句，</text>
+    <text x="16" y="202" class="substage">進入下一回合（Turn）</text>
   </g>
 </svg>

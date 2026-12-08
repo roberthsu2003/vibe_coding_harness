@@ -72,7 +72,7 @@ Skill 省 context 的關鍵是**用到才讀**，而且分三層：
 
 | 內容 | 建議位置 | 說明 |
 | :--- | :--- | :--- |
-| 規則 | 專案根目錄 `AGENTS.md` | agy 與 OpenCode 都會自動讀取 |
+| 規則 | 專案根目錄 `AGENTS.md` | agy 與 OpenCode 都會自動讀取（`GEMINI.md` 僅 agy 讀取，兩者與 `rules/*.md` 的比較見[第 01 站](01-overview.md#agentsmdgeminimd-和-rulesmd-有什麼不同何時用哪個)） |
 | Skill | `.agents/skills/<名稱>/SKILL.md` | agy 的專案 Skill 位置；OpenCode 也會讀這個資料夾 |
 
 > [!NOTE]

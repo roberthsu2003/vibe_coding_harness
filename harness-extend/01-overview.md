@@ -2,7 +2,7 @@
 
 > ★ 入門　｜　[章節首頁](./)　｜　下一站：[02 Rules 與 Skill →](02-rules-skills.md)
 
-**這一站你會學到**：Rules、Skill、MCP、Hook 各在 AI 工作流程的哪個時機起作用、各佔多少 context，以及遇到寫講義的需求時該選哪一種。
+**這一站你會學到**：分清楚「一場對話（Session）」、「一回合（Turn）」與 Context Window、了解 `AGENTS.md`／`GEMINI.md` 與 `rules/*.md` 的差別、看懂四種擴充方式各在什麼時機起作用，以及遇到寫講義的需求時該選哪一種。
 
 ---
 
@@ -21,13 +21,13 @@ cd ~/terminal-ai-labs/handout/01
 
 ## 1. 它們在什麼時候起作用？
 
-AI 處理一個需求時，會一直重複「思考 → 使用工具 → 看結果 → 再思考」。四種擴充方式插在這個迴圈的不同位置：
+AI 處理一個需求時，會一直重複「思考 → 使用工具 → 看結果 → 再思考」。下圖把流程拆成左邊「**開新 Session 只做一次**」與右邊虛線框「**同一個 Session 內每一回合重複執行**」兩大階段：
 
-![四種擴充方式在 AI 工作流程中的作用時機：開始對話時載入 Rules，思考時視需要讀取 Skill，使用工具時經過 Hook、權限與 MCP，結束回合時觸發 Stop Hook](assets/extension-points.svg)
+![Session 與回合中的擴充機制作用時機：左側為開新 Session 時只做一次的 Rules 載入與 SessionStart Hook，右側虛線框為同一個 Session 內每一回合重複的思考、Skill、使用工具（PreToolUse、權限、MCP、PostToolUse）與 Stop Hook](assets/extension-points.svg)
 
 | 擴充方式 | 何時進入 AI 的視野 | 佔用 context | 會不會被忘記 |
 | :--- | :--- | :--- | :--- |
-| **Rules** | 每次對話一開始就整份載入 | **一直佔著**，寫越長越貴 | 可能。對話太長或規則太多時，AI 會漏看 |
+| **Rules**<br>（`AGENTS.md`／`GEMINI.md`／`rules/*.md`） | `AGENTS.md`、`GEMINI.md` 在開新 Session 就整份載入；`rules/*.md` 可設條件才載入 | 整份載入的規則會**一直佔著**；條件式規則用到才佔空間 | 可能。對話太長或規則太多時，AI 會漏看 |
 | **Skill** | 平時只載入名稱和 `description`，判斷需要時才讀完整內容 | 很少，用到才增加 | 可能。`description` 寫不清楚時，AI 不會想到要用 |
 | **MCP** | 連線後，伺服器提供的**工具清單**會一直放在 context 裡 | 每個伺服器的工具說明都佔空間 | 工具一直都在，但 AI 要自己決定呼叫 |
 | **Hook** | 不進 context，由系統在固定事件自動執行 | 幾乎為零（除非把輸出回傳給 AI） | **不會**。時機到了一定執行 |
@@ -35,9 +35,34 @@ AI 處理一個需求時，會一直重複「思考 → 使用工具 → 看結�
 > [!IMPORTANT]
 > **Rules 和 Skill 是「建議」，Hook 是「保證」。** 寫在 `AGENTS.md` 的「寫完講義要檢查有沒有未填完的待補充標記」，AI 大多會照做，但不保證每次都做；寫成 Hook 就由系統在固定時機自動掃描，不靠 AI 記性。
 
-### 什麼是 context？
+### 先分清楚：Session（一場對話）、回合（Turn）與 Context Window
 
-Context 是 AI 這一輪能看到的全部內容，包含規則、對話紀錄、讀過的檔案與工具說明。它的容量有上限，裝得越滿，AI 越容易漏掉重點，也越花錢。所以擴充的原則是：**常用的放進來，偶爾用的等需要再拿**。
+看懂上圖的關鍵，是把「Session（對話）」、「回合（Turn）」和「Context Window（記憶白板）」分開來看——用**開會**來比喻最容易記：
+
+| 英文術語 | 中文稱呼 | 開會比喻 | 什麼時候發生／學生看得到的對應操作 |
+| :--- | :--- | :--- | :--- |
+| **Session / Conversation** | **一場對話**（工作階段） | **一場完整的會議**（有會議名稱與紀錄） | 啟動工具、輸入 `/clear` 開新對話、`/rename` 取名字、`/resume` 找回舊對話 |
+| **Turn** | **一回合** | **一次提問與回答**（你發言一次 → AI 做完並回覆） | 在同一個 Session 裡，你每按一次 `Enter` 送出一句話到 AI 回覆完（觸發 `Stop Hook`） |
+| **Context Window** | **記憶白板面積**（上下文視窗） | **會議室白板的總面積**（寫太滿會擦不完） | 包含規則、所有回合紀錄與讀過的檔案；用 `/context` 看寫了幾 %，太滿就用 `/compact` 擦掉重抄重點 |
+
+把這三個概念對回上圖的兩邊：
+- **建立新 Session 時（左側，只做一次）**：系統為這場新對話建立一塊空白白板（Context Window），把 `AGENTS.md`／`GEMINI.md` 貼在最上方，並**跑一次 `SessionStart Hook`**。
+- **在同一個 Session 內繼續聊天（右側虛線框，每回合重複）**：接下來你問第 2 句、第 3 句、第 10 句，都在**同一場 Session**、共用同一塊白板，只會重複跑虛線框裡的「思考 → 使用工具 → 結束回合」，**`SessionStart Hook` 不會再跑**。
+- **使用 `/compact` 壓縮時**：仍然留在原本的 Session 裡，只是把白板上前面幾回合的長紀錄濃縮成重點摘要，清出空間繼續下一回合。
+
+### `AGENTS.md`、`GEMINI.md` 和 `rules/*.md` 有什麼不同？何時用哪個？
+
+很多人看到教材裡有時講 **Rules（規則）**、有時出現 `AGENTS.md`、`GEMINI.md`，又有時寫 `.agents/rules/*.md`，其實關係很單純：**Rules（規則）是「寫給 AI 看的規矩」這個總稱**，而這些檔名是存放規則的不同寫法：
+
+| 寫法／檔案名稱 | 載入時機與特色 | 適用工具 | 什麼時候用？ |
+| :--- | :--- | :--- | :--- |
+| **`AGENTS.md`**<br>（專案根目錄、子資料夾或全域） | **無條件永遠載入**（寫法為純 Markdown，不設觸發條件），對所在資料夾及子資料夾生效 | **跨工具通用**<br>（agy、OpenCode 與多數 AI 工具都讀） | **大多數專案首選**。只要放一份簡短的 `AGENTS.md` 就夠了 |
+| **`GEMINI.md`**<br>（專案根目錄或 `~/.gemini/`） | 效力與寫法**和 `AGENTS.md` 完全相同**，也是無條件載入 | **agy / Gemini 系列專用**<br>（OpenCode 不讀） | 習慣原本 Gemini CLI 命名，或只用 `agy` 時使用；若團隊跨工具合作建議改用 `AGENTS.md` |
+| **`rules/*.md`**<br>（如 `.agents/rules/*.md` 或 `~/.gemini/config/rules/*.md`） | 可依主題拆成多個 `.md` 檔，並在開頭設定 **`trigger` 觸發條件**（例如 `glob` 指定只看 `chapters/**/*.md` 才載入） | **agy 支援條件觸發**；OpenCode 則改寫在 `AGENTS.md` 或 `opencode.json` | 規則很多、或有「只有寫特定資料夾的講義才要遵守」的規範，想省下白板空間（Context）時再拆成多檔 |
+| **`Skill`**<br>（`.agents/skills/<名稱>/SKILL.md`） | 平時只載入名稱與 `description`，AI 判斷任務需要時才讀全文 | **agy 與 OpenCode 皆通用** | 步驟很多的操作流程或固定輸出格式（例如「出 3 題複習測驗」），**不該寫在規則裡**，應搬進 Skill |
+
+> [!TIP]
+> **新手記法**：先在專案根目錄寫好一份簡短的 **`AGENTS.md`**（通用又省事）；等規則多到需要依資料夾或檔案類型分開載入時，再把特定規則拆進 **`.agents/rules/*.md`**；如果是特定任務的操作步驟，則改放進 **Skill**。
 
 ---
 
@@ -140,6 +165,8 @@ Context 是 AI 這一輪能看到的全部內容，包含規則、對話紀錄�
 
 ## ✅ 自我檢查
 
+- [ ] 能分清楚一場對話（Session）、一回合（Turn）與 Context Window 的差別，知道 `SessionStart Hook` 只在開新對話時執行一次。
+- [ ] 能說明 `AGENTS.md`、`GEMINI.md` 和 `rules/*.md` 的不同與使用時機。
 - [ ] 能說出四種擴充方式各在工作流程的哪個時機起作用。
 - [ ] 知道為什麼 Rules 要寫短、Skill 的 `description` 要寫清楚。
 - [ ] 能說明「建議」和「保證」的差別，以及保護重要檔案該交給誰。
