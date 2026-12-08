@@ -6,6 +6,9 @@
 
 ![Skill 的運作方式](assets/skill-flow.svg)
 
+> [!TIP]
+> **還沒學過 Rules、Skill、MCP、Hook 的分工？** 這四項幾乎是現代所有 AI Harness 的共同語言。建議先看 [Rules、Skill、MCP、Hook 共通觀念](../harness-extend/) 與 [第 02 站：Rules 與 Skill 怎麼分](../harness-extend/02-rules-skills.md)，先用寫 Markdown 講義的範例搞懂什麼該放進 Skill，再回來照這站學 `agy` 的檔案結構與指令操作。
+
 ---
 
 ## 開始前：建立本節練習資料夾

@@ -34,7 +34,7 @@
 | 10 | [實戰情境](10-scenarios.md) | ★★ | 中斷、復原、壓縮對話、審查改動 |
 
 > [!TIP]
-> **時間不多？** 讀完 01～03 就能開始用，04～06 介紹設定與專案規則，07～09 練習分工與自動化，第 10 站整理常見的實戰操作。
+> **時間不多或想先懂觀念？** 讀完 01～03 就能開始用；學 **04～06 站**（環境配置、MCP、Skill、規則）前，**強烈建議先看 [Rules、Skill、MCP、Hook 共通觀念](../harness-extend/)**——這四項幾乎是現代所有 AI Harness 都具備的共同能力，先用寫 Markdown 講義的零程式碼範例弄懂分工，再回來看 OpenCode 的設定檔與指令會更容易吸收！07～09 練習分工與自動化，第 10 站整理常見的實戰操作。
 
 ---
 
@@ -43,6 +43,7 @@
 | 文件 | 用途 |
 | :--- | :--- |
 | [維護指令與疑難排解](reference.md) | 常用管理指令、常見問題、新舊版對照 |
+| [Rules、Skill、MCP、Hook 共通觀念](../harness-extend/) | 學習第 04～06 站前建議先看，用寫 Markdown 講義的範例先掌握跨工具共通觀念 |
 | [官方文件（V2）](https://opencode.ai/v2/docs/) | OpenCode 2 官方文件 |
 | [在 Herdr 中使用 OpenCode](../herdr/opencode-integration.md) | Herdr 整合 |
 

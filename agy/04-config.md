@@ -6,6 +6,9 @@
 
 ![agy 的設定檔位置](assets/config-map.svg)
 
+> [!TIP]
+> **先懂觀念再看設定！** 個人規則（Rules）與外部工具（MCP）幾乎是現在所有 AI Harness 共通的擴充機制。建議先花 10 分鐘讀完 [Rules、Skill、MCP、Hook 共通觀念](../harness-extend/)（尤其是[第 01 站全貌](../harness-extend/01-overview.md)），再回來學 `agy` 的設定檔位置與實作，會更容易理解為什麼這樣設計。
+
 ---
 
 ## 開始前：建立本節練習資料夾
@@ -228,6 +231,9 @@ agy -i "What is 1 + 1?"
 ## 5. 連接外部工具：MCP
 
 **MCP（Model Context Protocol）** 能讓 AI 連接外部工具（例如讀寫特定資料夾、查資料庫、操作 GitHub 或 Figma）。
+
+> [!TIP]
+> 第一次接觸 MCP？建議先看 [MCP 觀念與安全守則](../harness-extend/03-mcp-hooks.md#1-mcp讓-ai-接上外部教材與服務)，了解為什麼要限制最小存取範圍與留意提示詞風險，再回來做底下的連線實測。
 
 MCP 設定檔同樣分兩個層級：
 - **專案層級**：`<專案根目錄>/.agents/mcp_config.json`（只給這個專案用）

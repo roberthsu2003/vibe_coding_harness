@@ -32,7 +32,7 @@
 | 10 | [實戰情境](10-scenarios.md) | ★★ | 中斷任務、壓縮對話、Plan 模式、修復失敗測試 |
 
 > [!TIP]
-> **時間不多？** 讀完 01～03 就能開始用；04～06 讓 AI 更符合你的需求；07～09 是進階的自動化與團隊工作流程；10 整理常見的實戰應對與 Prompt 寫法。
+> **時間不多或想先懂觀念？** 讀完 01～03 就能開始用；學 **04～06 站**（個人規則、Skill、MCP、Hook）前，**強烈建議先看 [Rules、Skill、MCP、Hook 共通觀念](../harness-extend/)**——這四項幾乎是現代所有 AI Harness 都具備的共同能力，先用寫 Markdown 講義的零程式碼範例弄懂分工，再回來看 `agy` 的設定檔位置與操作會更容易吸收！07～09 是進階的自動化與團隊工作流程；10 整理常見的實戰應對與 Prompt 寫法。
 
 ---
 
@@ -41,6 +41,7 @@
 | 文件 | 用途 |
 | :--- | :--- |
 | [維護指令與疑難排解](reference.md) | 常用 CLI 子指令、設定檔位置與常見問題排解 |
+| [Rules、Skill、MCP、Hook 共通觀念](../harness-extend/) | 學習第 04～06 站前建議先看，用寫 Markdown 講義的範例先掌握跨工具共通觀念 |
 | [官方文件](https://antigravity.google/docs) | Google Antigravity 官方技術文件 |
 | [官方 CLI Reference](https://antigravity.google/docs/cli/reference/) | 完整的斜線指令、設定項目與命令列參數 |
 | [搭配 Herdr 多工環境](../herdr/) | 在同一個終端機同時跑多個 AI 與測試 |
