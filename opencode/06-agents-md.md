@@ -5,7 +5,7 @@
 **這一站你會學到**：用 `AGENTS.md` 告訴 AI 這個專案的規矩，讓它照你的方式工作。
 
 > [!TIP]
-> **先看共通觀念更好上手！** Rules（`AGENTS.md`）幾乎是現在所有 AI Harness 都有的專案規則格式。建議先讀完 [Rules、Skill、MCP、Hook 共通觀念](../harness-extend/) 與 [第 02 站：Rules 規則完整講解](../harness-extend/02-rules.md)，了解哪些內容該寫進 `AGENTS.md`、哪些該拆成 Skill，再回來套用 OpenCode 的設定。
+> **先看共通觀念更好上手！** Rules（`AGENTS.md`）幾乎是現在所有 AI Harness 都有的專案規則格式。建議先讀完 [Rules、Skill、MCP、Hook 共通觀念](../harness-extend/) 與 [第 02 章：Rules 規則](../harness-extend/02-rules/)，了解哪些內容該寫進 `AGENTS.md`、哪些該拆成 Skill，再回來套用 OpenCode 的設定。
 
 ---
 

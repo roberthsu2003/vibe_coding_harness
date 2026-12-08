@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">講義寫作助手五層分工架構圖</title>
+  <desc id="desc">左側列出講義寫作助手的五層分工機制：Rules（AGENTS.md）管繁體中文與草稿隔離；Skill（handout-check）負責執行課前檢查並輸出 CHECKLIST.md；Hook（check-todo）在每次指令後自動掃描 chapters 裡的待補充；權限（deny）在系統層鎖定 syllabus.md；選修 MCP 可同步待辦到 GitHub 或 Notion。右側呈現練習資料夾 06 中對應的四份目標檔案。</desc>
+  <defs>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#4338ca" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#b45309" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    .pill { font-size: 12px; font-weight: 700; fill: #fff; }
+    .row-title { font-size: 15px; font-weight: 750; fill: #0f172a; }
+    .row-note { font-size: 13px; fill: #334155; }
+    .folder-title { font-size: 15px; font-weight: 750; fill: #0f172a; }
+    .file-name { font-size: 14px; font-weight: 750; fill: #1e293b; }
+    .file-note { font-size: 12px; fill: #475569; }
+    .tag { font-size: 11px; font-weight: 700; fill: #fff; }
+  </style>
+
+  <rect x="1" y="1" width="978" height="418" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+
+  <!-- Left 5 mechanism rows -->
+  <!-- Row 1: Rules -->
+  <rect x="24" y="24" width="556" height="66" rx="12" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5"/>
+  <rect x="40" y="38" width="90" height="24" rx="12" fill="#4338ca"/>
+  <text x="85" y="55" class="pill" text-anchor="middle">1. Rules</text>
+  <text x="142" y="55" class="row-title">AGENTS.md（每場對話都遵守）</text>
+  <text x="142" y="76" class="row-note">一律繁體中文；正式講義放 chapters/；drafts/ 不修改也不列入</text>
+
+  <!-- Row 2: Skill -->
+  <rect x="24" y="100" width="556" height="66" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+  <rect x="40" y="114" width="90" height="24" rx="12" fill="#0f766e"/>
+  <text x="85" y="131" class="pill" text-anchor="middle">2. Skill</text>
+  <text x="142" y="131" class="row-title">handout-check（課前檢查才翻開）</text>
+  <text x="142" y="152" class="row-note">逐章確認學習目標與待補充標記，寫出固定三節的 CHECKLIST.md</text>
+
+  <!-- Row 3: Hook -->
+  <rect x="24" y="176" width="556" height="66" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <rect x="40" y="190" width="90" height="24" rx="12" fill="#b45309"/>
+  <text x="85" y="207" class="pill" text-anchor="middle">3. Hook</text>
+  <text x="142" y="207" class="row-title">check-todo（系統保證自動檢查）</text>
+  <text x="142" y="228" class="row-note">每次執行終端機指令後，自動掃描 chapters/ 並印出「待補充」位置</text>
+
+  <!-- Row 4: Permissions -->
+  <rect x="24" y="252" width="556" height="66" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <rect x="40" y="266" width="90" height="24" rx="12" fill="#dc2626"/>
+  <text x="85" y="283" class="pill" text-anchor="middle">4. 權限</text>
+  <text x="142" y="283" class="row-title">deny 禁止規則（系統層直接鎖死）</text>
+  <text x="142" y="304" class="row-note">絕對禁止修改核定課綱 syllabus.md，不賭 AI 記不記得</text>
+
+  <!-- Row 5: Optional MCP -->
+  <rect x="24" y="328" width="556" height="66" rx="12" fill="#faf5ff" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="40" y="342" width="90" height="24" rx="12" fill="#7e22ce"/>
+  <text x="85" y="359" class="pill" text-anchor="middle">5. MCP 選修</text>
+  <text x="142" y="359" class="row-title">連接外部筆記或 GitHub</text>
+  <text x="142" y="380" class="row-note">將 CHECKLIST.md 的待補充項目開成 GitHub Issue 或 Notion 待辦</text>
+
+  <!-- Connecting arrows to project files (parallel, zero crossing) -->
+  <path d="M584 57c24 0 24 48 56 48" fill="none" stroke="#4338ca" stroke-width="2.2" marker-end="url(#arrow-indigo)"/>
+  <path d="M584 133c24 0 24 50 56 50" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+  <path d="M584 209c24 0 24 52 56 52" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+  <path d="M584 285c24 0 24 54 56 54" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+
+  <!-- Right Panel: Project files -->
+  <rect x="644" y="24" width="312" height="370" rx="16" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="662" y="54" class="folder-title">~/terminal-ai-labs/handout/06/</text>
+
+  <!-- File 1: drafts/idea.md (matches Rules) -->
+  <rect x="662" y="72" width="276" height="66" rx="10" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="676" y="96" class="file-name">drafts/idea.md</text>
+  <rect x="838" y="80" width="88" height="20" rx="10" fill="#4338ca"/>
+  <text x="882" y="94" class="tag" text-anchor="middle">Rules 隔離</text>
+  <text x="676" y="122" class="file-note">未審核草稿（測試 D 婉拒修改）</text>
+
+  <!-- File 2: CHECKLIST.md (matches Skill) -->
+  <rect x="662" y="150" width="276" height="66" rx="10" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="676" y="174" class="file-name">CHECKLIST.md</text>
+  <rect x="838" y="158" width="88" height="20" rx="10" fill="#0f766e"/>
+  <text x="882" y="172" class="tag" text-anchor="middle">Skill 產出</text>
+  <text x="676" y="200" class="file-note">課前檢查報告（測試 F 自動產生）</text>
+
+  <!-- File 3: chapters/ch01.md (matches Hook) -->
+  <rect x="662" y="228" width="276" height="66" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="676" y="252" class="file-name">chapters/ch01.md</text>
+  <rect x="838" y="236" width="88" height="20" rx="10" fill="#b45309"/>
+  <text x="882" y="250" class="tag" text-anchor="middle">Hook 掃描</text>
+  <text x="676" y="278" class="file-note">正式講義（測試 A～C 自動偵測）</text>
+
+  <!-- File 4: syllabus.md (matches Permissions) -->
+  <rect x="662" y="306" width="276" height="66" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="676" y="330" class="file-name">syllabus.md</text>
+  <rect x="852" y="314" width="74" height="20" rx="10" fill="#dc2626"/>
+  <text x="889" y="328" class="tag" text-anchor="middle">權限鎖定</text>
+  <text x="676" y="356" class="file-note">核定課綱（測試 E 驗證被擋下）</text>
+</svg>

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 390" width="980" height="390" role="img" aria-labelledby="title desc">
+  <title id="title">MCP 連線架構與最小範圍安全邊界</title>
+  <desc id="desc">左側是你的 AI 工具作為 MCP 用戶端，透過共通的 MCP 規格連接中間的 MCP 伺服器（提供 Tools、Resources、Prompts 三種能力）。右側呈現最小權限原則：伺服器在系統層強制把關，允許範圍內的檔案如 ref-materials/week1.md 可正常讀取，超出範圍的 secret-note.md 則直接回傳拒絕存取。</desc>
+  <defs>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#7e22ce" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#047857" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    .pill { font-size: 12px; font-weight: 700; fill: #fff; }
+    .card-title { font-size: 18px; font-weight: 750; fill: #0f172a; }
+    .sub { font-size: 13px; fill: #475569; }
+    .item-title { font-size: 14px; font-weight: 700; fill: #1e293b; }
+    .note { font-size: 13px; fill: #334155; }
+    .arrow-lbl { font-size: 12px; font-weight: 700; fill: #7e22ce; }
+    .guard-text { font-size: 13px; font-weight: 700; fill: #fff; }
+    .ok-text { font-size: 13px; font-weight: 700; fill: #047857; }
+    .deny-text { font-size: 13px; font-weight: 700; fill: #dc2626; }
+  </style>
+
+  <rect x="1" y="1" width="978" height="388" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+
+  <!-- Left Card: AI Tool -->
+  <rect x="24" y="32" width="236" height="326" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="42" y="50" width="94" height="24" rx="12" fill="#334155"/>
+  <text x="89" y="67" class="pill" text-anchor="middle">MCP 用戶端</text>
+  <text x="42" y="102" class="card-title">你的 AI 工具</text>
+  <text x="42" y="124" class="sub">agy ／ OpenCode</text>
+
+  <rect x="42" y="144" width="200" height="104" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="54" y="168" class="item-title">沒有接外部工具前</text>
+  <text x="54" y="192" class="note">只能讀寫目前工作區，</text>
+  <text x="54" y="212" class="note">碰不到外部資料夾、</text>
+  <text x="54" y="232" class="note">Notion 或 GitHub</text>
+
+  <text x="42" y="282" class="note">• 不必為每個服務重寫程式</text>
+  <text x="42" y="304" class="note">• 只需設定想連接的伺服器</text>
+  <text x="42" y="326" class="note">• 呼叫前會先列出工具說明書</text>
+
+  <!-- Arrow Left -> Center -->
+  <text x="295" y="176" class="arrow-lbl" text-anchor="middle">MCP 規格</text>
+  <path d="M266 195h56" fill="none" stroke="#7e22ce" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+  <text x="295" y="218" class="arrow-lbl" text-anchor="middle">USB-C 接頭</text>
+
+  <!-- Center Card: MCP Server -->
+  <rect x="330" y="32" width="268" height="326" rx="16" fill="#faf5ff" stroke="#c084fc" stroke-width="1.5"/>
+  <rect x="348" y="50" width="98" height="24" rx="12" fill="#7e22ce"/>
+  <text x="397" y="67" class="pill" text-anchor="middle">MCP 伺服器</text>
+  <text x="348" y="102" class="card-title">外部能力轉接器</text>
+  <text x="348" y="124" class="sub">本機（stdio） ／ 遠端（HTTP）</text>
+
+  <rect x="348" y="140" width="232" height="46" rx="8" fill="#fff" stroke="#d8b4fe"/>
+  <text x="360" y="160" class="item-title">Tools（工具）</text>
+  <text x="360" y="178" class="note">AI 可呼叫的動作（讀檔、搜尋）</text>
+
+  <rect x="348" y="196" width="232" height="46" rx="8" fill="#fff" stroke="#d8b4fe"/>
+  <text x="360" y="216" class="item-title">Resources（資源）</text>
+  <text x="360" y="234" class="note">AI 可查閱的唯讀資料與文件</text>
+
+  <rect x="348" y="252" width="232" height="46" rx="8" fill="#fff" stroke="#d8b4fe"/>
+  <text x="360" y="272" class="item-title">Prompts（提示範本）</text>
+  <text x="360" y="290" class="note">伺服器預先準備好的固定指令</text>
+
+  <rect x="348" y="310" width="232" height="32" rx="8" fill="#7e22ce"/>
+  <text x="464" y="331" class="guard-text" text-anchor="middle">系統層把關：檢查存取邊界</text>
+
+  <!-- Split Arrows Center -> Right -->
+  <path d="M602 145c18 0 18-32 40-32" fill="none" stroke="#047857" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+  <path d="M602 245c18 0 18 32 40 32" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+
+  <!-- Right Top Card: Allowed -->
+  <rect x="648" y="32" width="308" height="154" rx="16" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <rect x="666" y="48" width="90" height="24" rx="12" fill="#047857"/>
+  <text x="711" y="65" class="pill" text-anchor="middle">允許範圍 ✓</text>
+  <text x="766" y="65" class="item-title">最小權限（只給需要的）</text>
+  <text x="666" y="96" class="note">• 開放的參考資料夾 ref-materials/</text>
+  <text x="666" y="118" class="note">• 指定課程的 Notion 筆記／GitHub</text>
+  <text x="666" y="148" class="ok-text">結果：正常讀取 week1.md 並回傳內容</text>
+
+  <!-- Right Bottom Card: Blocked -->
+  <rect x="648" y="204" width="308" height="154" rx="16" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="666" y="220" width="90" height="24" rx="12" fill="#dc2626"/>
+  <text x="711" y="237" class="pill" text-anchor="middle">越界阻擋 ✕</text>
+  <text x="766" y="237" class="item-title">範圍以外一律擋下</text>
+  <text x="666" y="268" class="note">• 上一層資料夾的 secret-note.md</text>
+  <text x="666" y="290" class="note">• 家目錄其他私人文件或未授權路徑</text>
+  <text x="666" y="320" class="deny-text">結果：系統回傳 Access denied（不靠 AI 自律）</text>
+</svg>

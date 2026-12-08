@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" width="980" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">Hook 四大觸發時機與三種作用示意圖</title>
+  <desc id="desc">上半部呈現四種 Hook 事件的觸發時機：左側 SessionStart 在開新 Session 時只執行 1 次；右側虛線框代表同一個 Session 內每一回合重複執行的迴圈，依序為 PreToolUse（呼叫工具前）、實際執行工具、PostToolUse（工具完成後）與 Stop（每回合結束各觸發 1 次）。下半部列出 Hook 的三種作用：擋下（Block）、回饋（Feedback）與旁觀（Observe）。</desc>
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#b45309" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    .badge { font-size: 12px; font-weight: 700; fill: #fff; }
+    .container-title { font-size: 14px; font-weight: 750; fill: #92400e; }
+    .chip { font-size: 13px; font-weight: 700; fill: #fff; }
+    .sub-title { font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .note { font-size: 12px; fill: #334155; }
+    .effect-title { font-size: 15px; font-weight: 750; fill: #0f172a; }
+    .effect-note { font-size: 13px; fill: #334155; }
+  </style>
+
+  <rect x="1" y="1" width="978" height="398" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+
+  <!-- Top Left: SessionStart -->
+  <rect x="24" y="24" width="186" height="218" rx="14" fill="#fff" stroke="#fdba74" stroke-width="1.5"/>
+  <rect x="40" y="38" width="114" height="22" rx="11" fill="#334155"/>
+  <text x="97" y="53" class="badge" text-anchor="middle">開新對話（1 次）</text>
+  <rect x="40" y="72" width="154" height="30" rx="15" fill="#b45309"/>
+  <text x="117" y="92" class="chip" text-anchor="middle">SessionStart</text>
+  <text x="40" y="128" class="sub-title">何時：啟動或 /clear</text>
+  <text x="40" y="152" class="note">• 一場對話只跑 1 次</text>
+  <text x="40" y="174" class="note">• 後續第 2～5 回合</text>
+  <text x="49" y="192" class="note">不會再重跑</text>
+  <text x="40" y="218" class="note">例：印出已完成講義清單</text>
+
+  <!-- Arrow into Turn loop -->
+  <path d="M214 134h26" fill="none" stroke="#64748b" stroke-width="2.2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Top Right: Turn loop -->
+  <rect x="246" y="24" width="710" height="218" rx="14" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="601" y="48" class="container-title" text-anchor="middle">同一個 Session 內，每一回合（Turn）重複執行以下流程</text>
+
+  <!-- Step 1: PreToolUse -->
+  <rect x="262" y="64" width="150" height="160" rx="12" fill="#fff" stroke="#fdba74"/>
+  <rect x="274" y="78" width="126" height="28" rx="14" fill="#b45309"/>
+  <text x="337" y="97" class="chip" text-anchor="middle">PreToolUse</text>
+  <text x="274" y="130" class="sub-title">呼叫工具之前</text>
+  <text x="274" y="154" class="note">• 搶在動手前檢查</text>
+  <text x="274" y="174" class="note">• 不通過就直接擋下</text>
+  <text x="274" y="200" class="note">例：攔截修改課綱檔</text>
+
+  <path d="M416 144h18" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <!-- Step 2: Tool execution -->
+  <rect x="438" y="64" width="134" height="160" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="450" y="78" width="110" height="28" rx="14" fill="#334155"/>
+  <text x="505" y="97" class="chip" text-anchor="middle">執行工具</text>
+  <text x="450" y="130" class="sub-title">權限＋實際操作</text>
+  <text x="450" y="154" class="note">• 讀寫 Markdown</text>
+  <text x="450" y="174" class="note">• 執行終端機指令</text>
+  <text x="450" y="194" class="note">• 或呼叫 MCP 工具</text>
+
+  <path d="M576 144h18" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <!-- Step 3: PostToolUse -->
+  <rect x="598" y="64" width="154" height="160" rx="12" fill="#fff" stroke="#fdba74"/>
+  <rect x="610" y="78" width="130" height="28" rx="14" fill="#b45309"/>
+  <text x="675" y="97" class="chip" text-anchor="middle">PostToolUse</text>
+  <text x="610" y="130" class="sub-title">工具完成之後</text>
+  <text x="610" y="154" class="note">• 立刻掃描或驗證</text>
+  <text x="610" y="174" class="note">• 可用 matcher 過濾</text>
+  <text x="610" y="200" class="note">例：掃描「待補充」</text>
+
+  <path d="M756 144h18" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <!-- Step 4: Stop -->
+  <rect x="778" y="64" width="162" height="160" rx="12" fill="#fff" stroke="#fdba74"/>
+  <rect x="794" y="78" width="130" height="28" rx="14" fill="#b45309"/>
+  <text x="859" y="97" class="chip" text-anchor="middle">Stop</text>
+  <text x="792" y="130" class="sub-title">每回合結束時</text>
+  <text x="792" y="154" class="note">• 5 回合對話跑 5 次</text>
+  <text x="792" y="174" class="note">• 不是等離開才執行</text>
+  <text x="792" y="200" class="note">例：通知或最後檢查</text>
+
+  <!-- Bottom: 3 Hook Effects -->
+  <rect x="24" y="262" width="296" height="114" rx="14" fill="#fff" stroke="#fca5a5" stroke-width="1.5"/>
+  <rect x="42" y="278" width="116" height="24" rx="12" fill="#dc2626"/>
+  <text x="100" y="295" class="badge" text-anchor="middle">1. 擋下 (Block)</text>
+  <text x="168" y="295" class="effect-title">直接拒絕操作</text>
+  <text x="42" y="326" class="effect-note">在 PreToolUse 檢查不通過時擋下，</text>
+  <text x="42" y="348" class="effect-note">例如：禁止覆蓋核定課綱 syllabus.md</text>
+
+  <rect x="342" y="262" width="296" height="114" rx="14" fill="#fff" stroke="#fdba74" stroke-width="1.5"/>
+  <rect x="360" y="278" width="132" height="24" rx="12" fill="#b45309"/>
+  <text x="426" y="295" class="badge" text-anchor="middle">2. 回饋 (Feedback)</text>
+  <text x="502" y="295" class="effect-title">送回給 AI 處理</text>
+  <text x="360" y="326" class="effect-note">把檢查結果回傳給 AI 看或要求補完，</text>
+  <text x="360" y="348" class="effect-note">例如：掃出「待補充」提醒 AI 主動補齊</text>
+
+  <rect x="660" y="262" width="296" height="114" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="678" y="278" width="130" height="24" rx="12" fill="#334155"/>
+  <text x="743" y="295" class="badge" text-anchor="middle">3. 旁觀 (Observe)</text>
+  <text x="818" y="295" class="effect-title">記錄與通知</text>
+  <text x="678" y="326" class="effect-note">只印出畫面輸出或通知，不中斷流程，</text>
+  <text x="678" y="348" class="effect-note">例如：列出異動檔案、送出完成提示音</text>
+</svg>

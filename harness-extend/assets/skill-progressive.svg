@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 380" width="980" height="380" role="img" aria-labelledby="title desc">
+  <title id="title">Skill 三層漸進載入示意圖</title>
+  <desc id="desc">說明 Skill 如何透過三層漸進載入節省 Context Window：第 1 層在開新 Session 只載入 name 與 description，像書背書名與簡介；第 2 層在 AI 判斷任務需要時才載入 SKILL.md 正文；第 3 層在正文指示時才讀取 references 與 examples 附錄檔案。</desc>
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    .pill { font-size: 13px; font-weight: 700; fill: #fff; }
+    .stage { font-size: 18px; font-weight: 750; fill: #0f172a; }
+    .sub { font-size: 13px; font-weight: 600; fill: #0f766e; }
+    .box-head { font-size: 14px; font-weight: 700; fill: #1e293b; }
+    .note { font-size: 13px; fill: #334155; }
+    .arrow-lbl { font-size: 12px; font-weight: 650; fill: #0f766e; }
+    .bar-lbl { font-size: 12px; font-weight: 650; fill: #334155; }
+    .summary { font-size: 14px; font-weight: 700; fill: #134e4a; }
+  </style>
+
+  <rect x="1" y="1" width="978" height="378" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+
+  <!-- Card 1 -->
+  <rect x="24" y="24" width="276" height="272" rx="14" fill="#fff" stroke="#5eead4" stroke-width="1.5"/>
+  <rect x="42" y="40" width="76" height="24" rx="12" fill="#0f766e"/>
+  <text x="80" y="57" class="pill" text-anchor="middle">第 1 層</text>
+  <text x="42" y="90" class="stage">書背書名與簡介</text>
+  <text x="42" y="112" class="sub">SKILL.md 開頭：name + description</text>
+
+  <rect x="42" y="128" width="240" height="92" rx="10" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="54" y="150" class="box-head">開新 Session 就載入</text>
+  <text x="54" y="174" class="note">• AI 隨時瞄得到書架目錄</text>
+  <text x="54" y="196" class="note">• 靠 description 判斷何時使用</text>
+
+  <text x="42" y="242" class="bar-lbl">白板佔用：極少（約幾十個字）</text>
+  <rect x="42" y="252" width="240" height="14" rx="7" fill="#e2e8f0"/>
+  <rect x="42" y="252" width="30" height="14" rx="7" fill="#0f766e"/>
+
+  <!-- Arrow 1 -> 2 -->
+  <text x="326" y="138" class="arrow-lbl" text-anchor="middle">任務符合</text>
+  <path d="M306 154h38" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+  <text x="326" y="176" class="arrow-lbl" text-anchor="middle">才打開讀</text>
+
+  <!-- Card 2 -->
+  <rect x="352" y="24" width="276" height="272" rx="14" fill="#fff" stroke="#5eead4" stroke-width="1.5"/>
+  <rect x="370" y="40" width="76" height="24" rx="12" fill="#0d9488"/>
+  <text x="408" y="57" class="pill" text-anchor="middle">第 2 層</text>
+  <text x="370" y="90" class="stage">打開手冊看正文</text>
+  <text x="370" y="112" class="sub">SKILL.md 正文步驟與格式</text>
+
+  <rect x="370" y="128" width="240" height="92" rx="10" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="382" y="150" class="box-head">判斷需要時才讀全文</text>
+  <text x="382" y="174" class="note">• 載入詳細步驟與輸出版型</text>
+  <text x="382" y="196" class="note">• 沒用到的手冊完全不佔這層</text>
+
+  <text x="370" y="242" class="bar-lbl">白板佔用：用到的那回合才增加</text>
+  <rect x="370" y="252" width="240" height="14" rx="7" fill="#e2e8f0"/>
+  <rect x="370" y="252" width="132" height="14" rx="7" fill="#0d9488"/>
+
+  <!-- Arrow 2 -> 3 -->
+  <text x="654" y="138" class="arrow-lbl" text-anchor="middle">正文指示</text>
+  <path d="M634 154h38" fill="none" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+  <text x="654" y="176" class="arrow-lbl" text-anchor="middle">才去翻閱</text>
+
+  <!-- Card 3 -->
+  <rect x="680" y="24" width="276" height="272" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="698" y="40" width="76" height="24" rx="12" fill="#334155"/>
+  <text x="736" y="57" class="pill" text-anchor="middle">第 3 層</text>
+  <text x="698" y="90" class="stage">翻閱附錄與範本</text>
+  <text x="698" y="112" class="sub">references/ 與 examples/</text>
+
+  <rect x="698" y="128" width="240" height="92" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="710" y="150" class="box-head">照步驟需要時才讀取</text>
+  <text x="710" y="174" class="note">• 放長篇對照表與大型範例</text>
+  <text x="710" y="196" class="note">• 避免把 SKILL.md 本身寫太長</text>
+
+  <text x="698" y="242" class="bar-lbl">白板佔用：按需翻閱，絕不預載</text>
+  <rect x="698" y="252" width="240" height="14" rx="7" fill="#e2e8f0"/>
+  <rect x="698" y="252" width="210" height="14" rx="7" fill="#334155"/>
+
+  <!-- Bottom summary -->
+  <rect x="24" y="312" width="932" height="44" rx="12" fill="#ccfbf1" stroke="#5eead4"/>
+  <text x="490" y="339" class="summary" text-anchor="middle">書架上放 20 個 Skill 也不怕塞爆白板；關鍵是第 1 層的 description 要寫清楚「做什麼」與「什麼時候用」！</text>
+</svg>

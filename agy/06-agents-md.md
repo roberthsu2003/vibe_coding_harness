@@ -5,7 +5,7 @@
 **這一站你會學到**：用 `AGENTS.md` 與專案規則（Rules）告訴 AI 這個專案的規矩，並透過實際小範例親眼驗證 AI 真的有照做。
 
 > [!TIP]
-> **先看共通觀念更好上手！** Rules（`AGENTS.md`）與 Hook 幾乎是現在所有 AI Harness 都有的核心機制。建議先讀完 [Rules、Skill、MCP、Hook 共通觀念](../harness-extend/) 與 [第 02 站：Rules 規則完整講解](../harness-extend/02-rules.md)，了解哪些內容該寫進規則、哪些該拆成 Skill，再回來套用 `agy` 的詳細設定。
+> **先看共通觀念更好上手！** Rules（`AGENTS.md`）與 Hook 幾乎是現在所有 AI Harness 都有的核心機制。建議先讀完 [Rules、Skill、MCP、Hook 共通觀念](../harness-extend/) 與 [第 02 章：Rules 規則](../harness-extend/02-rules/)，了解哪些內容該寫進規則、哪些該拆成 Skill，再回來套用 `agy` 的詳細設定。
 
 ---
 
@@ -158,7 +158,7 @@ globs: ["docs/**/*.md"]
 `AGENTS.md` 和 `rules/*.md` 是寫給 AI 看的「文字規範」，AI 偶爾還是可能忘記；如果你想確保**某些動作在特定時機點一定會自動執行**，就要用 **Hook（事件掛鉤）**。
 
 > [!TIP]
-> 想先用零程式碼的 Markdown 講義範例看懂 Hook 四種觸發時機？可先參考 [第 05 站：Hook 觸發時機與實戰](../harness-extend/05-hooks.md)。
+> 想先用零程式碼的 Markdown 講義範例看懂 Hook 四種觸發時機？可先參考 [第 05 章：Hook 事件掛鉤](../harness-extend/05-hooks/)。
 
 | 機制 | 本質 | 誰來執行 | 適合做什麼 |
 | :--- | :--- | :--- | :--- |

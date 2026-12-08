@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" width="980" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">Rules 三層載入階層與白板長度對比</title>
+  <desc id="desc">左側展示規則的三層階層式載入：全域個人規則、專案根目錄規則與子資料夾或條件規則（越往下越精準）。右側對比精簡規則（20 到 40 行）保留大量白板空間讓 AI 專注，與過長規則把白板貼滿導致漏看重點的差異。</desc>
+  <defs>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#4338ca" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+    .panel-title { font-size: 17px; font-weight: 750; fill: #0f172a; }
+    .pill { font-size: 12px; font-weight: 700; fill: #fff; }
+    .card-title { font-size: 15px; font-weight: 750; fill: #1e293b; }
+    .path { font-size: 12px; font-weight: 600; fill: #4338ca; }
+    .note { font-size: 13px; fill: #334155; }
+    .bar-light { font-size: 12px; font-weight: 700; fill: #fff; }
+    .bar-dark { font-size: 12px; font-weight: 650; fill: #334155; }
+  </style>
+
+  <rect x="1" y="1" width="978" height="398" rx="18" fill="#f1f5f9" stroke="#cbd5e1"/>
+
+  <!-- Left Panel: 3-tier hierarchy -->
+  <rect x="24" y="24" width="452" height="352" rx="16" fill="#fff" stroke="#a5b4fc" stroke-width="1.5"/>
+  <text x="44" y="54" class="panel-title">三層規則載入階層（越往下越精準）</text>
+
+  <!-- Tier 1 -->
+  <rect x="44" y="72" width="412" height="78" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="58" y="84" width="84" height="22" rx="11" fill="#334155"/>
+  <text x="100" y="99" class="pill" text-anchor="middle">第 1 層 全域</text>
+  <text x="152" y="100" class="card-title">個人通用規範（所有資料夾共用）</text>
+  <text x="58" y="122" class="path">~/.gemini/config/AGENTS.md 或 ~/.config/opencode/AGENTS.md</text>
+  <text x="58" y="140" class="note">適合放個人偏好，例如「一律使用繁體中文回覆」</text>
+
+  <path d="M250 152v14" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+
+  <!-- Tier 2 -->
+  <rect x="44" y="170" width="412" height="78" rx="12" fill="#eef2ff" stroke="#a5b4fc"/>
+  <rect x="58" y="182" width="84" height="22" rx="11" fill="#4338ca"/>
+  <text x="100" y="197" class="pill" text-anchor="middle">第 2 層 專案</text>
+  <text x="152" y="198" class="card-title">專案根目錄規則（可分享給組員）</text>
+  <text x="58" y="220" class="path">專案根目錄/AGENTS.md（或 GEMINI.md）</text>
+  <text x="58" y="238" class="note">開新 Session 無條件整份貼上白板，放全專案核心規矩</text>
+
+  <path d="M250 250v14" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+
+  <!-- Tier 3 -->
+  <rect x="44" y="268" width="412" height="90" rx="12" fill="#f0fdfa" stroke="#5eead4"/>
+  <rect x="58" y="280" width="96" height="22" rx="11" fill="#0f766e"/>
+  <text x="106" y="295" class="pill" text-anchor="middle">第 3 層 條件</text>
+  <text x="164" y="296" class="card-title">子資料夾或條件規則（按需載入）</text>
+  <text x="58" y="318" class="path">chapters/AGENTS.md 或 .agents/rules/*.md（設定 glob）</text>
+  <text x="58" y="336" class="note">只有讀寫 chapters/ 底下的檔案時才貼上白板，</text>
+  <text x="58" y="352" class="note">不碰該資料夾就完全不佔記憶空間（OpenCode 支援子資料夾）</text>
+
+  <!-- Right Panel: Why keep rules short -->
+  <rect x="504" y="24" width="452" height="352" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="524" y="54" class="panel-title">為什麼 AGENTS.md 要寫短？</text>
+
+  <!-- Good example -->
+  <rect x="524" y="72" width="412" height="134" rx="12" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <rect x="540" y="86" width="66" height="22" rx="11" fill="#047857"/>
+  <text x="573" y="101" class="pill" text-anchor="middle">建議 ✓</text>
+  <text x="616" y="102" class="card-title">精簡規則（約 20～40 行以內）</text>
+
+  <rect x="540" y="120" width="380" height="28" rx="6" fill="#fff" stroke="#cbd5e1"/>
+  <rect x="542" y="122" width="68" height="24" rx="4" fill="#4338ca"/>
+  <text x="576" y="138" class="bar-light" text-anchor="middle">短規則</text>
+  <text x="765" y="138" class="bar-dark" text-anchor="middle">大量空白留給對話與講義內容</text>
+
+  <text x="540" y="170" class="note">• 重點清楚集中，AI 在整場對話中都不易漏看</text>
+  <text x="540" y="191" class="note">• 特定工作的長步驟交給 Skill，維持白板清爽</text>
+
+  <!-- Bad example -->
+  <rect x="524" y="224" width="412" height="134" rx="12" fill="#fef2f2" stroke="#fca5a5"/>
+  <rect x="540" y="238" width="66" height="22" rx="11" fill="#dc2626"/>
+  <text x="573" y="253" class="pill" text-anchor="middle">地雷 ✕</text>
+  <text x="616" y="254" class="card-title">過長規則（塞進流程、範例與廢話）</text>
+
+  <rect x="540" y="272" width="380" height="28" rx="6" fill="#fff" stroke="#cbd5e1"/>
+  <rect x="542" y="274" width="248" height="24" rx="4" fill="#dc2626"/>
+  <text x="666" y="290" class="bar-light" text-anchor="middle">200+ 行規則與範例全貼在白板開頭</text>
+  <text x="854" y="290" class="bar-dark" text-anchor="middle">空間被擠壓</text>
+
+  <text x="540" y="322" class="note">• 白板一開場就被填滿，AI 注意力反而被稀釋</text>
+  <text x="540" y="343" class="note">• 規則常被遺忘 → 應瘦身並把長流程拆成 Skill</text>
+</svg>
