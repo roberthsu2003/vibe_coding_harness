@@ -1,6 +1,6 @@
 # 第 03 章：Skill 技能
 
-這一章採「先體驗、再懂原理、最後自己寫」的順序：先從 GitHub 安全安裝 2 個現成的外部 Skill（`doc-coauthoring` 與 `internal-comms`），練習檢查安裝結果、開新 Session 實測並乾淨移除；接著看懂為什麼要把特定任務從 `AGENTS.md` 拆進 Skill、三層漸進載入的原理與 `description` 寫法；最後自己動手拆出 `quiz-maker`、打造附範本的 `glossary-maker`。
+這一章採「先體驗、再懂原理、最後自己寫」的順序：先從 GitHub 安全安裝 2 個現成的外部 Skill（`frontend-design` 與 `theme-factory`），練習檢查安裝結果、開新 Session 實測並乾淨移除；接著看懂為什麼要把特定任務從 `AGENTS.md` 拆進 Skill、三層漸進載入的原理與 `description` 寫法；最後自己動手拆出 `quiz-maker`、打造附範本的 `glossary-maker`。
 
 1. [3-1　先體驗外部 Skill：安裝、檢查、實測與移除](01-external-skills.md) — 外部體驗篇：從 GitHub 安裝 2 個外部 Skill、檢查清單、實測運作與移除驗收
 2. [3-2　Skill 技能：按需載入的工作手冊](02-concepts.md) — 觀念篇：與 Rules 的分工、三層載入、結構與 `description` 寫法、外部 Skill 安全守則

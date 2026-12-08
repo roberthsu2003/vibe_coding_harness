@@ -32,7 +32,7 @@
 - [2-2　動手做：建立專案規則並比較規則寫法](02-rules/02-hands-on.md) — **實作篇**：① 建立 `AGENTS.md` 並驗證 ② 模糊 vs 具體規則對照實驗
 
 ### [第 03 章：Skill 技能](03-skills/README.md)（進階 ★★）
-- [3-1　先體驗外部 Skill：安裝、檢查、實測與移除](03-skills/01-external-skills.md) — **外部體驗篇**：從 GitHub 安裝 `doc-coauthoring` 與 `internal-comms`、檢查、實測與移除
+- [3-1　先體驗外部 Skill：安裝、檢查、實測與移除](03-skills/01-external-skills.md) — **外部體驗篇**：從 GitHub 安裝 `frontend-design` 與 `theme-factory`、檢查、實測與移除
 - [3-2　Skill 技能：按需載入的工作手冊](03-skills/02-concepts.md) — **觀念篇**：與 Rules 分工、三層漸進載入、`description` 寫法與安全守則
 - [3-3　動手做：打造自己的 Skill（quiz-maker 與 glossary-maker）](03-skills/03-hands-on.md) — **自訂實作篇**：① 過長規則拆成 Skill ② 附範本的 Skill 與「該／不該觸發」測試
 
