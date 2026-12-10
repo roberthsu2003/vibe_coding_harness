@@ -84,15 +84,15 @@
 
 ```text
 幫我設定權限：syllabus.md 絕對不准改，就算我叫你改也一樣；看 Git 狀態不用問我；其他終端機指令都要先問我。
-動手前先跟我說你要改哪個設定檔、加哪些規則，並用白話解釋每一條，等我說「好」再改。如果是全域設定檔，先幫我備份。
+動手前先跟我說你要改哪個設定檔、加哪些規則，並用白話解釋每一條，等我說「好」再改。權限一律寫在這個專案裡，不要動全域設定；如果你是 agy，就寫在 .agents/agy-settings.json。
 ```
 
 AI 說明後，先對照下表確認它改的位置，再回覆「好」：
 
 | 工具 | 權限放在哪裡 | 注意事項 |
 | :--- | :--- | :--- |
-| **OpenCode** | 專案的 `opencode.json` | 可一起分享給組員，設定只影響這個講義資料夾 |
-| **agy** | 全域 `~/.gemini/antigravity-cli/settings.json` | 會影響你電腦上所有專案！一定要讓 AI 先備份，下一頁結尾會教你還原 |
+| **OpenCode** | 專案的 `opencode.json` | 啟動時自動讀取；可一起分享給組員，設定只影響這個講義資料夾 |
+| **agy** | 專案的 `.agents/agy-settings.json` | 可一起分享給組員；**之後要用 `agy --settings .agents/agy-settings.json` 啟動才會生效** |
 
 ### 步驟 4：Hook（第 06 章）
 
@@ -144,10 +144,10 @@ AI 說明後，先對照下表確認它改的位置，再回覆「好」：
 
 - `AGENTS.md`：有四條簡短規則，`syllabus.md` 那條附了原因，整份一個畫面看得完。
 - `.agents/skills/handout-check/SKILL.md`：有 `name: handout-check` 和包含「課前檢查」字樣的 `description`。
-- 權限：OpenCode 看得到專案的 `opencode.json`；agy 的權限在全域設定，等一下用 `/permissions` 確認。
+- 權限：OpenCode 看得到專案的 `opencode.json`；agy 看得到 `.agents/agy-settings.json`。
 - Hook 檔案：agy 看得到 `.agents/hooks.json`；OpenCode 看得到 `.opencode/` 底下的外掛檔案。
 
-確認檔案都在之後，輸入 `/exit` 離開 AI 工具再重新啟動（讓規則、Skill、Hook 與權限全部重新載入），用 `/skills`、`/permissions` 與 `/hooks`（OpenCode 改看 `.opencode/plugins/` 裡的外掛檔，或在終端機執行 `opencode plugin list`）確認都有列出，就能前往下一頁進行踩線驗收！
+確認檔案都在之後，輸入 `/exit` 離開 AI 工具再重新啟動（讓規則、Skill、Hook 與權限全部重新載入；agy 要用 `agy --settings .agents/agy-settings.json` 啟動，權限才會生效），用 `/skills`、`/permissions` 與 `/hooks`（OpenCode 改看 `.opencode/plugins/` 裡的外掛檔，或在終端機執行 `opencode plugin list`）確認都有列出，就能前往下一頁進行踩線驗收！
 
 ---
 

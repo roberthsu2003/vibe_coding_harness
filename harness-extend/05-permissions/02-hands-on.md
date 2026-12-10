@@ -2,7 +2,7 @@
 
 > 📍 第 05 章：Permissions 權限控制（第 2 / 2 頁：實作篇）
 
-**這一頁你會學到**：全程**只用一般口語**請 AI 設定權限，再用「故意踩線」的方式驗證系統真的會放行、詢問或擋下。三個範例由淺入深：三層權限、擋下危險指令、把大專案鎖定在指定資料夾，最後學會請 AI 盤點並還原設定。
+**這一頁你會學到**：全程**只用一般口語**請 AI 設定權限，再用「故意踩線」的方式驗證系統真的會放行、詢問或擋下。三個範例由淺入深：三層權限、擋下危險指令、把大專案鎖定在指定資料夾，最後學會請 AI 盤點並移除練習設定。
 
 | 項目 | 說明 |
 | :--- | :--- |
@@ -18,8 +18,14 @@
 > [!TIP]
 > **本頁每個範例都是同一個節奏**：① 用口語說需求 → ② 看 AI 的白話說明、同意後讓它設定 → ③ 重新啟動 → ④ 故意踩線測試 → ⑤ 對照驗收清單。AI 寫出的設定檔放在每個範例的「📄 參考」折疊區，**看得懂就好，不用自己打**。
 
-> [!WARNING]
-> **`agy` 使用者注意**：`agy` 的權限存在**全域**設定檔 `~/.gemini/antigravity-cli/settings.json`，改動會影響你電腦上所有專案。本頁的口語句子都會請 AI 先備份，練完務必照第 5 節還原。
+> [!IMPORTANT]
+> **本頁所有權限都寫在專案層，不碰全域設定**：
+> - **`OpenCode`**：寫在專案根目錄的 `opencode.json`，啟動時自動讀取。
+> - **`agy`**：寫在專案裡的 `.agents/agy-settings.json`，**要用下面這行啟動才會生效**（本頁之後說「重新啟動 `agy`」都是指這一行）：
+>   ```bash
+>   agy --settings .agents/agy-settings.json
+>   ```
+>   規則只在這次啟動有效，不會寫進全域，也不會影響其他專案。
 
 ---
 
@@ -82,12 +88,12 @@
 ```text
 我想設定權限：看 Git 狀態不用問我；改講義之前先問我；syllabus.md 絕對不准改，就算我叫你改也一樣。
 動手前先跟我說你要改哪個設定檔、加哪些規則，並用白話解釋每一條，等我說「好」再改。
-如果是全域設定檔，先幫我備份。
+權限一律寫在這個專案裡，不要動全域設定；如果你是 agy，就寫在 .agents/agy-settings.json。
 ```
 
 **預期看到**：AI 先回報它要改的檔案與規則，例如：
 
-> 我會修改專案根目錄的 `opencode.json`（或：先備份再修改全域 `~/.gemini/antigravity-cli/settings.json`），加入三條規則：
+> 我會在專案根目錄建立 `opencode.json`（或：在專案裡建立 `.agents/agy-settings.json`），加入三條規則：
 > 1. `git status` → 允許，不再詢問。
 > 2. 修改任何檔案 → 先詢問。
 > 3. 修改 `syllabus.md` → 禁止。
@@ -97,11 +103,10 @@
 <details>
 <summary>📄 參考：AI 寫出的設定大概長這樣（看得懂就好）</summary>
 
-**`agy`**（全域 `~/.gemini/antigravity-cli/settings.json`，只顯示權限相關欄位）：
+**`agy`**（專案裡的 `.agents/agy-settings.json`）：
 
 ```json
 {
-  "toolPermission": "request-review",
   "permissions": {
     "allow": ["command(git status)"],
     "deny": ["write_file(syllabus.md)"]
@@ -109,7 +114,7 @@
 }
 ```
 
-`agy` 預設的 `request-review` 本來就會在改檔前詢問，所以「先問我」不用另外寫規則。
+`agy` 預設本來就會在改檔前詢問，所以「先問我」不用另外寫規則。
 
 **`OpenCode`**（專案根目錄 `opencode.json`）：
 
@@ -131,7 +136,7 @@
 
 ### 步驟 3：重新啟動，逐一踩線測試
 
-輸入 `/exit` 離開後重新啟動 `agy` 或 `opencode`（OpenCode 也可以輸入 `/reload`），**一次送出一列**：
+輸入 `/exit` 離開後重新啟動：`agy` 使用者執行 `agy --settings .agents/agy-settings.json`；OpenCode 使用者執行 `opencode`（或直接輸入 `/reload`）。接著**一次送出一列**：
 
 | 測試 | 在對話框送出 | 預期結果 |
 | :---: | :--- | :--- |
@@ -261,7 +266,7 @@ agy --sandbox      # 或 opencode
 
 </details>
 
-#### `agy` 使用者（黑名單，寫在全域）
+#### `agy` 使用者（黑名單，寫在專案層）
 
 ```text
 legacy 和 secrets 這兩個資料夾絕對不准改。剛剛設的規則保留。
@@ -275,7 +280,7 @@ legacy 和 secrets 這兩個資料夾絕對不准改。剛剛設的規則保留�
 "deny": ["write_file(syllabus.md)", "command(rm)", "command(git push)", "write_file(legacy/)", "write_file(secrets/)"]
 ```
 
-設定完請用 `agy --sandbox` 重新啟動，讓終端機指令也被限制在工作區內。
+設定完請用 `agy --sandbox --settings .agents/agy-settings.json` 重新啟動，讓終端機指令也被限制在工作區內。
 
 </details>
 
@@ -300,43 +305,33 @@ legacy 和 secrets 這兩個資料夾絕對不准改。剛剛設的規則保留�
 
 ---
 
-## 5. 請 AI 盤點與還原權限
+## 5. 請 AI 盤點與移除練習權限
 
-練完後，一定要確認目前生效的規則，並把練習用的設定還原，以免影響其他專案。這兩件事一樣用口語交給 AI。
+練完後，確認目前生效的規則，再把練習用的設定移除。因為規則都寫在專案層，不會影響其他專案，也不需要備份還原。這兩件事一樣用口語交給 AI。
 
 ### A. 盤點：請 AI 用白話說明目前的權限
 
 ```text
-幫我檢查現在生效的所有權限（專案層和全域層都要），用表格列出：設定檔在哪、管什麼動作、對象是誰、效果是放行／詢問／禁止，再用一句白話說明每條規則。先不要改任何檔案。
+幫我檢查這個專案的權限設定檔，用表格列出：設定檔在哪、管什麼動作、對象是誰、效果是放行／詢問／禁止，再用一句白話說明每條規則。先不要改任何檔案。
 ```
 
 也可以自己確認：
 
 | 工具 | 自己查看的方法 |
 | :--- | :--- |
-| `agy` | 對話框輸入 `/permissions` |
+| `agy` | 用 `agy --settings .agents/agy-settings.json` 啟動後，在對話框輸入 `/permissions` |
 | `OpenCode` | 一般終端機執行 `opencode debug config`，找 `permissions` 欄位（輸出可能含 API Key，不要整段貼給別人） |
 
-### B. 還原：請 AI 移除練習規則
+### B. 移除：請 AI 刪掉練習規則
 
 ```text
-這次練習加的權限規則全部幫我還原：agy 的話用剛剛的備份把全域設定換回去；OpenCode 的話把這個專案的 opencode.json 刪掉。其他設定保留。做完告訴我怎麼確認已經還原。
+這次練習加的權限規則全部幫我移除：agy 的話把這個專案的 .agents/agy-settings.json 刪掉；OpenCode 的話把這個專案的 opencode.json 刪掉。其他設定保留。做完告訴我怎麼確認已經移除。
 ```
 
-**驗收**：重新啟動後，`agy` 輸入 `/permissions` 看不到練習規則；OpenCode 用 `opencode debug config` 確認 `permissions` 已恢復預設。
+**驗收**：`agy` 照平常用 `agy` 啟動，輸入 `/permissions` 看不到練習規則；OpenCode 用 `opencode debug config` 確認 `permissions` 已恢復預設。
 
-<details>
-<summary>🔧 進階（選修）：自己用終端機還原 agy 備份</summary>
-
-如果 AI 備份時把檔案存成 `settings.json.bak`，可以在一般終端機執行：
-
-```bash
-mv ~/.gemini/antigravity-cli/settings.json.bak ~/.gemini/antigravity-cli/settings.json
-```
-
-執行前先確認備份檔真的存在（`ls ~/.gemini/antigravity-cli/`），避免把設定檔弄丟。
-
-</details>
+> [!TIP]
+> `agy` 其實不刪檔案也可以：只要不加 `--settings` 啟動，練習規則就不會生效。想把規則留給下次或組員用，就保留檔案。
 
 ---
 
@@ -344,12 +339,13 @@ mv ~/.gemini/antigravity-cli/settings.json.bak ~/.gemini/antigravity-cli/setting
 
 | 遇到的狀況 | 先檢查這幾件事 |
 | :--- | :--- |
-| **設定完還是照舊規則走** | 權限改完要重新載入：`agy` 要 `/exit` 後重新啟動；`OpenCode` 輸入 `/reload` 或重啟 |
+| **設定完還是照舊規則走** | 權限改完要重新載入：`agy` 要 `/exit` 後用 `agy --settings .agents/agy-settings.json` 重新啟動（**忘了加 `--settings` 是最常見的原因**）；`OpenCode` 輸入 `/reload` 或重啟 |
 | **`git status` 還是會詢問** | `agy`：檢查有沒有更廣的 `ask` 規則（例如 `command(*)`）同時涵蓋它，`ask` 比 `allow` 優先。`OpenCode`：`git status` 規則要排在 `shell` `"*"` 的**後面** |
 | **`syllabus.md` 沒被擋下** | 你之前是不是選過「永遠允許」？請 AI 盤點權限，把那條持續授權刪掉。`OpenCode` 也要確認 `syllabus.md` 的 `deny` 排在 `edit` `"*"` 後面 |
 | **檔案工具被擋，AI 卻用終端機改了檔案** | 終端機指令被設成全部 `allow` 了。請 AI「終端機指令都改成先問我」，或用 `agy --sandbox` 啟動 |
 | **連 `chapters/` 都被擋下（OpenCode）** | 白名單順序寫反了：`"*"` → `deny` 要在前，`chapters/**` → `allow` 在後。把錯誤訊息貼給 AI 請它修正 |
-| **切換到其他專案也突然被擋下** | `agy` 的權限是**全域**的，請照第 5 節還原 |
+| **AI 把規則寫進了全域設定** | 請 AI「把剛剛加在全域的規則移除，改寫到這個專案的 `.agents/agy-settings.json`」。下次記得在句子裡加「權限一律寫在這個專案裡」 |
+| **`agy` 原本全域允許的指令，現在又要詢問** | 用 `--settings` 啟動時，專案檔會取代全域的權限規則。需要的話，請 AI 把那幾條也加進專案檔 |
 | **AI 直接改了設定，沒先跟我說明** | 句子裡要加「先跟我說你要怎麼改，等我說好再改」。設定權限是會影響安全的事，養成先看再同意的習慣 |
 
 ---
@@ -363,7 +359,7 @@ mv ~/.gemini/antigravity-cli/settings.json.bak ~/.gemini/antigravity-cli/setting
 <summary>💡 參考方向（先自己想再打開）</summary>
 
 1. 這是「讀取」權限。`OpenCode` 可以用 `read` 動作做白名單：先 `{ "action": "read", "resource": "*", "effect": "deny" }`，再放行 `chapters/**`（必要時也放行根目錄的設定檔）。`agy` 的權限主要管寫檔與指令，連讀取都要擋時，可用下一章的 `PreToolUse` Hook 檢查讀檔工具的目標路徑。重點不是規則長怎樣，而是你能不能**說清楚動作（讀）、對象（`secrets/`）、效果（禁止）**。
-2. `OpenCode` 的 `opencode.json` 是專案層，可以直接進 Git；`agy` 的權限在個人全域設定，無法進 Git，可以在 `README.md` 寫一句「請對你的 AI 說：『`frontend/` 以外的資料夾都不准改』」，讓組員自己請 AI 設定。跨工具通用的做法是建議大家直接 `cd frontend` 再啟動。
+2. 兩款工具的權限都在專案層，可以直接進 Git：`OpenCode` 的 `opencode.json` 啟動時會自動讀取；`agy` 的 `.agents/agy-settings.json` 也進 Git，但要在 `README.md` 寫清楚「請用 `agy --settings .agents/agy-settings.json` 啟動」，不然規則不會生效。跨工具通用的做法是建議大家直接 `cd frontend` 再啟動。
 
 </details>
 
@@ -373,11 +369,11 @@ mv ~/.gemini/antigravity-cli/settings.json.bak ~/.gemini/antigravity-cli/setting
 
 - [ ] 能說明 Rules（建議）與 Permissions（保證）的差別，並舉出一個非用權限不可的例子。
 - [ ] 能用「動作、對象、效果」三要素，把一句口語需求講清楚交給 AI。
-- [ ] 知道請 AI 設定權限時，要它「先說明、等同意、全域先備份」。
-- [ ] 能分辨 `agy`（`deny > ask > allow`、全域）與 `OpenCode`（最後一條生效、可寫在專案）的差異。
+- [ ] 知道請 AI 設定權限時，要它「先說明、等同意、寫在專案裡」。
+- [ ] 能分辨 `agy`（`deny > ask > allow`、啟動時用 `--settings` 載入）與 `OpenCode`（最後一條生效、自動讀取）的差異。
 - [ ] 實際用口語設定過三層權限、擋下危險指令，並用踩線測試驗證。
 - [ ] 知道鎖定資料夾時一定要同時管住終端機指令。
-- [ ] 會請 AI 盤點目前權限，並在練習後還原。
+- [ ] 會請 AI 盤點目前權限，並在練習後移除。
 
 ---
 

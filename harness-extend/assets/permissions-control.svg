@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="100%" role="img" aria-labelledby="title desc">
   <title id="title">agy 與 OpenCode 權限優先順序差異及鎖定資料夾防終端機繞過圖</title>
-  <desc id="desc">上半部對比兩款工具的權限規則判定順序：左側 agy 為全域設定，優先順序是 deny 大於 ask 大於 allow，適合黑名單寫法；右側 OpenCode 支援專案設定，採最後一條符合的規則生效，適合先全部 deny 再在後面放行 allow 的白名單寫法。下半部提醒鎖定指定資料夾時必須同時把 shell 設為 ask 或開啟沙盒，防止 AI 改用終端機指令繞過檔案編輯限制。</desc>
+  <desc id="desc">上半部對比兩款工具的權限規則判定順序：左側 agy 使用專案內的 .agents/agy-settings.json，啟動時以 --settings 載入，優先順序是 deny 大於 ask 大於 allow，適合黑名單寫法；右側 OpenCode 使用專案根目錄的 opencode.json，採最後一條符合的規則生效，適合先全部 deny 再在後面放行 allow 的白名單寫法。下半部提醒鎖定指定資料夾時必須同時把 shell 設為 ask 或開啟沙盒，防止 AI 改用終端機指令繞過檔案編輯限制。</desc>
   <defs>
     <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M1 1l7 4-7 4" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -27,7 +27,7 @@
   <rect x="42" y="42" width="128" height="24" rx="12" fill="#b91c1c"/>
   <text x="106" y="59" class="pill" text-anchor="middle">agy（黑名單優先）</text>
   <text x="182" y="59" class="heading">規則衝突時：deny ＞ ask ＞ allow</text>
-  <text x="42" y="88" class="note">設定檔：全域 ~/.gemini/.../settings.json（預設先詢問）</text>
+  <text x="42" y="88" class="note">設定檔：專案 .agents/agy-settings.json（--settings 載入）</text>
 
   <rect x="42" y="106" width="420" height="72" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
   <text x="56" y="128" class="code">1. deny:  write_file(syllabus.md)   ← 一旦命中就鎖死</text>
