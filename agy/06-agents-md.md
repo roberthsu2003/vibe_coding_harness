@@ -158,7 +158,7 @@ globs: ["docs/**/*.md"]
 `AGENTS.md` 和 `rules/*.md` 是寫給 AI 看的「文字規範」，AI 偶爾還是可能忘記；如果你想確保**某些動作在特定時機點一定會自動執行**，就要用 **Hook（事件掛鉤）**。
 
 > [!TIP]
-> 想先用零程式碼的 Markdown 講義範例看懂 Hook 四種觸發時機？可先參考 [第 05 章：Hook 事件掛鉤](../harness-extend/05-hooks/)。
+> 想先用零程式碼的 Markdown 講義範例看懂 Hook 四種觸發時機？可先參考 [第 06 章：Hook 事件掛鉤](../harness-extend/06-hooks/)。
 
 | 機制 | 本質 | 誰來執行 | 適合做什麼 |
 | :--- | :--- | :--- | :--- |

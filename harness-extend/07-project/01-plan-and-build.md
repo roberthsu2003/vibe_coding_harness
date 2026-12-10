@@ -94,4 +94,4 @@
 
 ---
 
-[← 上一頁：6-2 動手設定權限與限定工作資料夾](../06-permissions/02-hands-on.md)　｜　[📖 課程總目錄](../README.md)　｜　[下一頁：7-2 故意踩線驗收與分享 →](02-verify-and-share.md)
+[← 上一頁：6-2 動手用口語建立 Hook](../06-hooks/02-hands-on.md)　｜　[📖 課程總目錄](../README.md)　｜　[下一頁：7-2 故意踩線驗收與分享 →](02-verify-and-share.md)

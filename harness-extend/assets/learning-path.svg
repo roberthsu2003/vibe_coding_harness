@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 404" width="100%" role="img" aria-labelledby="title desc">
-  <title id="title">Rules、Skill、MCP、Hook、Permissions 七站學習路線</title>
-  <desc id="desc">第 01 站看懂全貌與 Session、回合、Context Window；第 02 站專攻 Rules 規則；第 03 站專攻 Skill 技能；第 04 站專攻 MCP 外部工具與安全守則；第 05 站專攻 Hook 事件掛鉤；第 06 站專攻 Permissions 權限控制與限定大專案指定資料夾；第 07 站把全部組合成一個講義寫作助手。</desc>
+  <title id="title">Rules、Skill、MCP、Permissions、Hook 七站學習路線</title>
+  <desc id="desc">第 01 站看懂全貌與 Session、回合、Context Window；第 02 站專攻 Rules 規則；第 03 站專攻 Skill 技能；第 04 站專攻 MCP 外部工具與安全守則；第 05 站專攻 Permissions 權限控制與限定大專案指定資料夾；第 06 站專攻 Hook 事件掛鉤；第 07 站把全部組合成一個講義寫作助手。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M1 1l7 4-7 4" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -68,22 +68,22 @@
 
   <!-- 05 -->
   <g transform="translate(160 224)">
-    <rect width="244" height="156" rx="14" fill="#fff" stroke="#fdba74"/>
-    <rect x="16" y="16" width="44" height="26" rx="13" fill="#b45309"/>
+    <rect width="244" height="156" rx="14" fill="#fff" stroke="#f87171"/>
+    <rect x="16" y="16" width="44" height="26" rx="13" fill="#b91c1c"/>
     <text x="38" y="34" class="step" text-anchor="middle">05</text>
-    <text x="16" y="74" class="name">Hook 事件掛鉤</text>
-    <text x="16" y="104" class="detail">系統保證執行的關卡</text>
-    <text x="16" y="130" class="outcome">四大時機自動檢查不靠 AI 記性</text>
+    <text x="16" y="74" class="name">Permissions 權限</text>
+    <text x="16" y="104" class="detail">口語設定三層規則與鎖定資料夾</text>
+    <text x="16" y="130" class="outcome">大專案只放行指定目錄、防繞過</text>
   </g>
 
   <!-- 06 -->
   <g transform="translate(436 224)">
-    <rect width="244" height="156" rx="14" fill="#fff" stroke="#f87171"/>
-    <rect x="16" y="16" width="44" height="26" rx="13" fill="#b91c1c"/>
+    <rect width="244" height="156" rx="14" fill="#fff" stroke="#fdba74"/>
+    <rect x="16" y="16" width="44" height="26" rx="13" fill="#b45309"/>
     <text x="38" y="34" class="step" text-anchor="middle">06</text>
-    <text x="16" y="74" class="name">Permissions 權限</text>
-    <text x="16" y="104" class="detail">三層規則與鎖定工作資料夾</text>
-    <text x="16" y="130" class="outcome">大專案只放行指定目錄、防繞過</text>
+    <text x="16" y="74" class="name">Hook 事件掛鉤</text>
+    <text x="16" y="104" class="detail">時機到了一定會做的事</text>
+    <text x="16" y="130" class="outcome">口語三句話請 AI 建四種 Hook</text>
   </g>
 
   <!-- 07 -->

@@ -324,4 +324,4 @@ npx -y @modelcontextprotocol/inspector node "$(pwd)/my-mcps/handout-stats.mjs"
 
 ---
 
-[← 上一頁：4-2 MCP 外部工具觀念](02-concepts.md)　｜　[📖 課程總目錄](../README.md)　｜　[下一頁：5-1 Hook 事件掛鉤觀念 →](../05-hooks/01-concepts.md)
+[← 上一頁：4-2 MCP 外部工具觀念](02-concepts.md)　｜　[📖 課程總目錄](../README.md)　｜　[下一頁：5-1 Permissions 權限控制觀念 →](../05-permissions/01-concepts.md)

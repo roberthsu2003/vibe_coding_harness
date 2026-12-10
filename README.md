@@ -34,7 +34,7 @@
 | **全程輔助** | [Yazi](yazi/) | 用鍵盤瀏覽與管理檔案，驗收 AI 改的內容 | 6 站 |
 | | [Glow](glow/) | 在終端機裡閱讀排版好的 Markdown 文件 | 4 站 |
 | **開發方法** | [SDD 與 TDD 開發方式](sdd-tdd/) | 用一篇 Markdown 短文和兩個 Python 小程式，練習先定規格、再用測試逐步實作與驗收，並操作 GitHub Spec Kit | 3 章（6 頁） |
-| **擴充 Harness** | [Rules、Skill、MCP、Hook、Permissions](harness-extend/) | 以寫 Markdown 講義為例，分清五種擴充與權限控制機制的時機與分工，組成可分享的講義寫作助手 | 7 章（17 頁） |
+| **擴充 Harness** | [Rules、Skill、MCP、Permissions、Hook](harness-extend/) | 以寫 Markdown 講義為例，分清五種擴充與權限控制機制的時機與分工，組成可分享的講義寫作助手 | 7 章（17 頁） |
 
 
 > [!IMPORTANT]

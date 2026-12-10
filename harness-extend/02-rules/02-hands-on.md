@@ -236,7 +236,7 @@ cd ~/terminal-ai-labs/handout/02
 | **剛改完 `AGENTS.md`，AI 還是用舊習慣** | 規則是在**開新 Session** 時才載入，請輸入 `/clear` 開新對話或重啟工具再試 |
 | **AI 偶爾漏掉其中一條規則** | `AGENTS.md` 是否太長了？刪掉空話、把長步驟拆進下一章的 Skill，重要規則附原因放前面 |
 | **範例 2 兩輪結果幾乎一樣** | 確認第二輪前有**重啟 AI**；也可以多跑一輪 `round3.md`，看模糊規則的結構會不會又變了 |
-| **AI 真的改了 `drafts/idea.md`** | 這正好說明 Rules 只是「建議」。想**保證**不被改，要用第 5 章的 Hook 或權限設定 |
+| **AI 真的改了 `drafts/idea.md`** | 這正好說明 Rules 只是「建議」。想**保證**不被改，要用第 05 章的權限或第 06 章的 Hook |
 | **`agy` 的 `rules/*.md` 沒有觸發** | 確認資料夾是 `.agents/rules/`（`.agents` 有 **s**），且寫法為 `globs: ["chapters/**/*.md"]` |
 | **OpenCode 沒有讀到規則** | 確認檔名為全大寫 `AGENTS.md`（OpenCode 不讀 `GEMINI.md` 與 `CLAUDE.md`，也不支援 `rules/` 的 `trigger`） |
 
