@@ -1,0 +1,8 @@
+--- a/students.py
++++ b/students.py
+@@ -2,4 +2,4 @@
+ 
+ 
+ def grade_class(rows):
+-    return [(name, score_to_grade(score)) for name, score in rows]
++    return [(name, "未評分" if score == "" else score_to_grade(score)) for name, score in rows]

@@ -1,0 +1,24 @@
+--- /dev/null
++++ b/test_students.py
+@@ -0,0 +1,16 @@
++import unittest
++
++from students import grade_class
++
++
++class ClassTests(unittest.TestCase):
++    def test_order_and_duplicate_names(self):
++        self.assertEqual(grade_class([("林", 95), ("林", 59)]),
++                         [("林", "A+"), ("林", "F")])
++
++    def test_empty_class(self):
++        self.assertEqual(grade_class([]), [])
++
++    def test_invalid_score(self):
++        with self.assertRaises(ValueError):
++            grade_class([("林", 101)])
+--- /dev/null
++++ b/students.py
+@@ -0,0 +1,2 @@
++def grade_class(rows):
++    return []

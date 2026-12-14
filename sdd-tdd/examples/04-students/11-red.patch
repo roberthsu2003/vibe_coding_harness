@@ -1,0 +1,19 @@
+--- a/test_grade.py
++++ b/test_grade.py
+@@ -4,8 +4,14 @@
+ 
+ 
+ class ScoreToGradeTests(unittest.TestCase):
+-    def test_full_score_is_a(self):
+-        self.assertEqual(score_to_grade(100), "A")
++    def test_full_score_is_a_plus(self):
++        self.assertEqual(score_to_grade(100), "A+")
++
++    def test_ninety_five_is_lowest_a_plus(self):
++        self.assertEqual(score_to_grade(95), "A+")
++
++    def test_ninety_four_is_still_a(self):
++        self.assertEqual(score_to_grade(94), "A")
+ 
+     def test_ninety_is_lowest_a(self):
+         self.assertEqual(score_to_grade(90), "A")

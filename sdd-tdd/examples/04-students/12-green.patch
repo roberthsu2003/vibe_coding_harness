@@ -1,0 +1,9 @@
+--- a/students.py
++++ b/students.py
+@@ -1,2 +1,5 @@
++from grade import score_to_grade
++
++
+ def grade_class(rows):
+-    return []
++    return [(name, score_to_grade(score)) for name, score in rows]

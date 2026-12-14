@@ -1,0 +1,17 @@
+--- a/test_report.py
++++ b/test_report.py
+@@ -13,3 +13,14 @@
+ 
+     def test_header_only(self):
+         self.assertEqual(export_csv([]), "姓名,等第\n")
++
++    def test_two_terms(self):
++        rows = [("林", 95), ("張", 100), ("李", 89)]
++        self.assertEqual(export_csv(rows, term="previous"),
++                         "姓名,等第\n林,A\n張,A\n李,B\n")
++        self.assertEqual(export_csv(rows, term="current"),
++                         "姓名,等第\n林,A+\n張,A+\n李,B\n")
++
++    def test_unknown_term_even_if_empty(self):
++        with self.assertRaises(ValueError):
++            export_csv([], term="future")

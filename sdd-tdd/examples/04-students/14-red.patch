@@ -1,0 +1,23 @@
+--- /dev/null
++++ b/test_report.py
+@@ -0,0 +1,15 @@
++import csv
++import io
++import unittest
++
++from report import export_csv
++
++
++class ReportTests(unittest.TestCase):
++    def test_csv_round_trip(self):
++        data = export_csv([("陳,小明", 95), ("李", "")])
++        self.assertEqual(list(csv.reader(io.StringIO(data))),
++                         [["姓名", "等第"], ["陳,小明", "A+"], ["李", "未評分"]])
++
++    def test_header_only(self):
++        self.assertEqual(export_csv([]), "姓名,等第\n")
+--- /dev/null
++++ b/report.py
+@@ -0,0 +1,2 @@
++def export_csv(rows):
++    return ""
