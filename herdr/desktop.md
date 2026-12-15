@@ -4,6 +4,17 @@
 
 [章節首頁](./)　｜　[安裝與第一次啟動](01-install.md)　｜　[終端機版 TUI 指令](cli.md)
 
+## 桌面版速查
+
+| 想知道什麼 | 在一般終端機輸入 | 也可以問 agy |
+| --- | --- | --- |
+| 畫面分成幾塊 | `herdr-app ls` | 目前分頁有幾個窗格？ |
+| 焦點在哪裡 | `herdr-app status` | 現在打字會送到哪裡？ |
+| 哪些程式還在跑 | `hc ls --table` | 我剛開的助理還在嗎？ |
+| 已結束的工作 | `hc ls --all --table` | 剛才的查詢有執行成功嗎？請讀回輸出。 |
+
+看更多[中文操作範例](03-agents.md)或[指令實驗](lab.md)。
+
 ## 1. 一張表看懂：Herdr Desktop vs Herdr CLI（TUI）
 
 | 比較項目 | Herdr Desktop（Herdr App） | Herdr CLI（Herdr TUI） |
@@ -54,7 +65,7 @@
 | `hc machine add <名稱>` | 將可透過 SSH 連線的遠端主機加入側欄管理 |
 | `hc machine ls` | 列出已連接的主機 |
 | `hc run --bg <指令>` | 在背景啟動另一個 Agent 或腳本任務 |
-| `hc send <目標> "<訊息>"` | 傳送訊息或指示給指定窗格／Agent |
+| `hc send <目標> "<訊息>"` | 傳送訊息或指示給指定終端機中的程式 |
 
 ---
 

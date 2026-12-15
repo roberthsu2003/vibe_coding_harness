@@ -4,11 +4,11 @@
 
 ## 學習目標
 
-- 理解 **git worktree**：讓小模型在「平行時空」（獨立的資料夾和分支）裡工作，就算改壞了也不會影響主專案。
-- 看主管**審查**小模型的改動（`git diff`），確認沒問題才**合併**回 main。
+- 理解 **git worktree**：讓助理在「平行時空」（獨立的資料夾和分支）裡工作，就算改壞了也不會影響主專案。
+- 看主管**審查**助理的改動（`git diff`），確認沒問題才**合併**回 main。
 - 看到完整的收尾：**合併 → 移除 worktree → 刪除分支**。
 
-![第 4 關的流程：主管 AI 留在主目錄，小模型在 worktree 裡工作，審查後才合併](../../assets/lesson-worktree-review.svg)
+![第 4 關的流程：主管 AI 留在主目錄，助理在 worktree 裡工作，審查後才合併](../../assets/lesson-worktree-review.svg)
 
 > 想深入了解 worktree？見 [Branch 與 Worktree 操作指南](../../../worktree/)。
 
@@ -19,7 +19,7 @@
 在 [Desktop 練習環境](../prepare.md)的 agy 對話框貼上以下需求。
 
 ```text
-幫我開一個新的 git 專案，讓小模型在獨立的分支（用 worktree）寫一份 Git 基本指令的筆記，你審查沒問題再合併回 main，最後把 worktree 清乾淨。
+幫我開一個新的 git 專案，讓助理在獨立的分支（用 worktree）寫一份 Git 基本指令的筆記，你審查沒問題再合併回 main，最後把 worktree 清乾淨。
 ```
 
 ## 你會看到什麼
@@ -49,7 +49,7 @@
 | :--- | :--- |
 | 準備 | 建立 git 專案、`.gitignore`、第一次 commit |
 | 隔離 | `git worktree add` 建立獨立資料夾和分支 |
-| 派工 | 小模型在 worktree 裡寫筆記 |
+| 派工 | 助理在 worktree 裡寫筆記 |
 | 審查 | `git status` 確認只新增了筆記檔、執行檢查程式 |
 | 合併 | 在 worktree 裡 commit，回到 main 執行 `git merge` |
 | 清理 | 先退出本次助理，再以 `git worktree remove`、`git branch -d` 清理已合併的工作 |
@@ -71,21 +71,35 @@ git worktree list
 
 ## 想一想
 
-1. 為什麼要讓小模型在 worktree 裡工作，而不是直接在主專案裡改？
-2. 小模型被交代「不要執行 git commit」，那 commit 是誰做的？為什麼要這樣分工？
-3. 如果審查時發現小模型偷偷改了別的檔案，主管應該怎麼做？
+1. 為什麼要讓助理在 worktree 裡工作，而不是直接在主專案裡改？
+2. 助理被交代「不要執行 git commit」，那 commit 是誰做的？為什麼要這樣分工？
+3. 如果審查時發現助理偷偷改了別的檔案，主管應該怎麼做？
+
+<details>
+<summary>先自己回答，再看參考答案</summary>
+
+worktree 讓分支有自己的檔案目錄。主管應先審查再提交。遇到範圍外的變更要先停下核對來源，保留現場。
+
+</details>
+
+**過關標準**　主分支看得到筆記，工作目錄清單只剩本次專案的主目錄。
+
+**卡住時**　若 Git 提示身分未設定，先確認練習專案使用的提交名稱和信箱，不要修改全機設定。
 
 ## 變化題（換句話再做 2～3 次）
 
-- 「在剛才的 git 專案裡，讓小模型用新的 worktree 再寫一份『常見錯誤與解法』，你審查後合併，記得清理。」
-- 「讓小模型在 worktree 裡寫一個簡單的猜數字遊戲，你先寫測試，測試通過才合併回 main。」
+- 「在剛才的 git 專案裡，讓助理用新的 worktree 再寫一份『常見錯誤與解法』，你審查後合併，記得清理。」
+- 「讓助理在 worktree 裡寫一個簡單的猜數字遊戲，你先寫測試，測試通過才合併回 main。」
 - 合併完成後問 agy：「幫我用 git log 看看剛才的合併紀錄，並解釋每一行的意思。」
 
 完成後 → [第 5 關：平行開發](../05-parallel-worktrees/)
 
 ---
 
-## 🔧 進階：自己下指令（選修）
+<details>
+<summary>選讀｜想自己下指令時再展開</summary>
+
+請另外開一般終端機，先核對實際路徑和 ID。若主管正在執行同一件事，等它完成或暫停後再操作。
 
 下面分段示範主管會做的事。先確認練習專案已經初始化，且沒有同名分支或終端機。
 
@@ -104,7 +118,7 @@ hc read notes
 ```bash
 hc send --wait --timeout 300 notes '只建立 git-basics.md，介紹 git status 和 git diff，不提交、不再派工。'
 hc read --lines 60 notes
-git -C .worktrees/notes status                            # 看小模型改了什麼
+git -C .worktrees/notes status                            # 看助理改了什麼
 git -C .worktrees/notes diff                              # 看改動內容
 ```
 
@@ -120,3 +134,7 @@ git branch -d feature/git-basics                          # 刪除已合併的�
 ```
 
 > `git -C <路徑>` 的意思是「到那個資料夾執行 git」，不用真的 `cd` 過去。
+
+</details>
+
+[關卡地圖](../)　｜　[卡住了](../../help.md)　｜　[下一關 →](../05-parallel-worktrees/)

@@ -61,25 +61,25 @@
   <text x="90" y="270" class="desc" text-anchor="middle">安裝 Desktop</text>
   <text x="90" y="287" class="desc" text-anchor="middle">確認 hc 連線</text>
 
-  <text x="220" y="250" class="name" text-anchor="middle">基本操作</text>
-  <text x="220" y="270" class="desc" text-anchor="middle">分頁與分割</text>
-  <text x="220" y="287" class="desc" text-anchor="middle">終端機 ID</text>
+  <text x="220" y="250" class="name" text-anchor="middle">開店準備</text>
+  <text x="220" y="270" class="desc" text-anchor="middle">左右開窗格</text>
+  <text x="220" y="287" class="desc" text-anchor="middle">共用菜單</text>
 
-  <text x="350" y="250" class="name" text-anchor="middle">觀察 AI 狀態</text>
-  <text x="350" y="270" class="desc" text-anchor="middle">讀取畫面</text>
-  <text x="350" y="287" class="desc" text-anchor="middle">核對答案</text>
+  <text x="350" y="250" class="name" text-anchor="middle">中文操作</text>
+  <text x="350" y="270" class="desc" text-anchor="middle">交換窗格</text>
+  <text x="350" y="287" class="desc" text-anchor="middle">啟動新 AI</text>
 
-  <text x="480" y="250" class="name" text-anchor="middle">實戰情境</text>
-  <text x="480" y="270" class="desc" text-anchor="middle">監看變更</text>
-  <text x="480" y="287" class="desc" text-anchor="middle">關窗實驗</text>
+  <text x="480" y="250" class="name" text-anchor="middle">驗收帳單</text>
+  <text x="480" y="270" class="desc" text-anchor="middle">找出錯帳</text>
+  <text x="480" y="287" class="desc" text-anchor="middle">重算金額</text>
 
-  <text x="610" y="250" class="name" text-anchor="middle">底層原理</text>
+  <text x="610" y="250" class="name" text-anchor="middle">畫面與工作</text>
   <text x="610" y="270" class="desc" text-anchor="middle">為什麼關掉視窗</text>
   <text x="610" y="287" class="desc" text-anchor="middle">AI 還在跑？</text>
 
-  <text x="740" y="250" class="name" text-anchor="middle">多 Agent 協同</text>
-  <text x="740" y="270" class="desc" text-anchor="middle">主管 AI 派工</text>
-  <text x="740" y="287" class="desc" text-anchor="middle">給小模型</text>
+  <text x="740" y="250" class="name" text-anchor="middle">第一次派工</text>
+  <text x="740" y="270" class="desc" text-anchor="middle">請助理寫稿</text>
+  <text x="740" y="287" class="desc" text-anchor="middle">主管驗收</text>
 
   <text x="870" y="250" class="name" text-anchor="middle">動手練習</text>
   <text x="870" y="270" class="desc" text-anchor="middle">6 關小範例</text>

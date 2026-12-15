@@ -21,7 +21,7 @@
 
   <rect width="960" height="400" rx="16" fill="url(#bg)" stroke="#cbd5e1" stroke-width="1.5"/>
   <text x="480" y="38" class="title" text-anchor="middle">第 5 關在做什麼：兩條分支平行開發，再合併回 main</text>
-  <text x="480" y="62" class="sub" text-anchor="middle">每個小模型在自己的 worktree（獨立資料夾＋分支）工作，互不干擾</text>
+  <text x="480" y="62" class="sub" text-anchor="middle">每個助理在自己的 worktree（獨立資料夾＋分支）工作，互不干擾</text>
 
   <!-- main line -->
   <line x1="60" y1="200" x2="900" y2="200" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
@@ -45,12 +45,12 @@
   <!-- branch labels / worktree cards -->
   <rect x="290" y="88" width="320" height="26" rx="13" fill="#ecfdf5" stroke="#a7f3d0"/>
   <text x="304" y="106" class="branch" style="fill:#047857">.worktrees/code</text>
-  <text x="440" y="106" class="txt">小模型 coder：寫統計程式</text>
+  <text x="440" y="106" class="txt">助理 coder：寫統計程式</text>
   <text x="450" y="160" class="txt" text-anchor="middle">pytest 全部通過 ✓</text>
 
   <rect x="290" y="286" width="320" height="26" rx="13" fill="#f5f3ff" stroke="#ddd6fe"/>
   <text x="304" y="304" class="branch" style="fill:#6d28d9">.worktrees/docs</text>
-  <text x="440" y="304" class="txt">小模型 writer：寫說明文件</text>
+  <text x="440" y="304" class="txt">助理 writer：寫說明文件</text>
   <text x="450" y="252" class="txt" text-anchor="middle">段落與範例都正確 ✓</text>
 
   <!-- cleanup -->

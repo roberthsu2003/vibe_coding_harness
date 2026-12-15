@@ -24,12 +24,12 @@
 
   <rect width="960" height="330" rx="16" fill="url(#bg)" stroke="#cbd5e1" stroke-width="1.5"/>
   <text x="480" y="38" class="title" text-anchor="middle">退回修改：一輪一輪變好</text>
-  <text x="480" y="62" class="sub" text-anchor="middle">主管不親自修改，只把「錯誤訊息原文」交給小模型；每一輪的失敗都是下一輪的提示</text>
+  <text x="480" y="62" class="sub" text-anchor="middle">主管把錯誤訊息交給助理，修改後再用同一套標準檢查</text>
 
   <!-- Round 1 -->
   <g filter="url(#shadow)"><rect x="40" y="86" width="250" height="190" rx="14" fill="#ffffff" stroke="#fecaca" stroke-width="1.5"/></g>
   <text x="60" y="116" class="round">第 1 輪</text>
-  <rect x="60" y="130" width="52" height="20" rx="10" fill="#10b981"/><text x="86" y="144" class="who" text-anchor="middle">小模型</text>
+  <rect x="60" y="130" width="52" height="20" rx="10" fill="#10b981"/><text x="86" y="144" class="who" text-anchor="middle">助理</text>
   <text x="120" y="145" class="txt">只知道大概，先寫一版</text>
   <rect x="60" y="162" width="40" height="20" rx="10" fill="#3b82f6"/><text x="80" y="176" class="who" text-anchor="middle">主管</text>
   <text x="108" y="177" class="txt">執行測試／檢查程式</text>
@@ -44,7 +44,7 @@
   <!-- Round 2 -->
   <g filter="url(#shadow)"><rect x="355" y="86" width="250" height="190" rx="14" fill="#ffffff" stroke="#fde68a" stroke-width="1.5"/></g>
   <text x="375" y="116" class="round">第 2 輪</text>
-  <rect x="375" y="130" width="52" height="20" rx="10" fill="#10b981"/><text x="401" y="144" class="who" text-anchor="middle">小模型</text>
+  <rect x="375" y="130" width="52" height="20" rx="10" fill="#10b981"/><text x="401" y="144" class="who" text-anchor="middle">助理</text>
   <text x="435" y="145" class="txt">照著錯誤訊息修改</text>
   <rect x="375" y="162" width="40" height="20" rx="10" fill="#3b82f6"/><text x="395" y="176" class="who" text-anchor="middle">主管</text>
   <text x="423" y="177" class="txt">再檢查一次</text>
@@ -59,7 +59,7 @@
   <!-- Round 3 -->
   <g filter="url(#shadow)"><rect x="670" y="86" width="250" height="190" rx="14" fill="#ffffff" stroke="#86efac" stroke-width="2"/></g>
   <text x="690" y="116" class="round">第 3 輪</text>
-  <rect x="690" y="130" width="52" height="20" rx="10" fill="#10b981"/><text x="716" y="144" class="who" text-anchor="middle">小模型</text>
+  <rect x="690" y="130" width="52" height="20" rx="10" fill="#10b981"/><text x="716" y="144" class="who" text-anchor="middle">助理</text>
   <text x="750" y="145" class="txt">修正最後一個問題</text>
   <rect x="690" y="162" width="40" height="20" rx="10" fill="#3b82f6"/><text x="710" y="176" class="who" text-anchor="middle">主管</text>
   <text x="738" y="177" class="txt">最後檢查</text>
@@ -67,5 +67,5 @@
   <text x="795" y="218" class="res" style="fill:#047857" text-anchor="middle">✓ 6 passed 全部通過</text>
   <text x="690" y="256" class="txt">驗收合格，回報給你</text>
 
-  <text x="480" y="308" class="sub" text-anchor="middle">最多 3 次。3 次還不通過，主管會停下來說明卡在哪裡，問你要不要繼續（數字僅為示意）</text>
+  <text x="480" y="308" class="sub" text-anchor="middle">初稿後最多重寫 3 次。仍未通過，由主管補足並重測。圖中數字為示例。</text>
 </svg>

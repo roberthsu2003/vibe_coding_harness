@@ -2,7 +2,7 @@
 
 > 本頁記錄終端機版 TUI 的操作。視窗版課程請看 [Desktop 學習路線](./)與 [hc 常用指令](desktop.md)。
 
-> 📚 參考　｜　[章節首頁](./)　｜　相關：[03 觀察 AI 狀態](03-agents.md)、[OpenCode 操作指南](../opencode/)
+> 📚 參考　｜　[章節首頁](./)　｜　相關：[選讀實驗室](lab.md)、[OpenCode 操作指南](../opencode/)
 
 **分工**：OpenCode 負責 AI 寫程式，Herdr 負責版面、狀態燈號與背景持續執行。本頁以 macOS / Linux 為例。
 
@@ -62,7 +62,7 @@ herdr agent start coder --kind opencode --pane <窗格ID> -- -m opencode/muse-sp
 
 - **只支援完整的 `opencode` TUI**：OpenCode 的 Mini 版與 headless 模式不會載入這個 plugin，無法回報狀態。[官方說明](https://herdr.dev/docs/integrations/#opencode)
 - **恢復對話不等於恢復程式**：Herdr 重啟後可恢復 OpenCode 對話，但 shell、測試、伺服器等程式要重新啟動。暫離（`prefix+q`）則一切照常執行。[Session state](https://herdr.dev/docs/session-state/)
-- **不要在專案放主管規則的 `AGENTS.md`**：OpenCode 會自動讀取 `AGENTS.md`。如果你讓另一個 AI 當主管，主管規則請放在主管專用的檔案（例如 agy 讀取的 `GEMINI.md`），詳見 [06 多 Agent 協同](06-supervisor-subagent.md#4-用-ai-幫自己的專案寫-geminimd)。
+- **不要在專案放主管規則的 `AGENTS.md`**：OpenCode 會自動讀取 `AGENTS.md`。如果你讓另一個 AI 當主管，主管規則請放在主管專用的檔案（例如 agy 讀取的 `GEMINI.md`），詳見 [06 多 Agent 協同](06-supervisor-subagent.md)。
 
 ## 6. 疑難排解
 

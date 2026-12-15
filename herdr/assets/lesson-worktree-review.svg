@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="100%" role="img" aria-label="第 4 關的流程：主管 AI 留在主目錄，小模型在獨立的 worktree 裡寫筆記，經過審查再合併回 main，最後移除 worktree 和分支。">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="100%" role="img" aria-label="第 4 關的流程：主管 AI 留在主目錄，助理在獨立的 worktree 裡寫筆記，經過審查再合併回 main，最後移除 worktree 和分支。">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#f8fafc"/>
@@ -23,8 +23,8 @@
   </style>
 
   <rect width="960" height="430" rx="16" fill="url(#bg)" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="480" y="38" class="title" text-anchor="middle">第 4 關：小模型在隔離的資料夾工作，主管審查後才合併</text>
-  <text x="480" y="62" class="sub" text-anchor="middle">就算小模型改壞了，主目錄的 main 也不會受影響</text>
+  <text x="480" y="38" class="title" text-anchor="middle">第 4 關：助理在隔離的資料夾工作，主管審查後才合併</text>
+  <text x="480" y="62" class="sub" text-anchor="middle">就算助理改壞了，主目錄的 main 也不會受影響</text>
 
   <!-- main folder -->
   <g filter="url(#shadow)"><rect x="40" y="90" width="380" height="190" rx="14" fill="#ffffff"/></g>
@@ -40,7 +40,7 @@
   <rect x="540" y="90" width="380" height="38" rx="14" fill="#10b981"/><rect x="540" y="114" width="380" height="14" fill="#10b981"/>
   <text x="730" y="114" class="head" text-anchor="middle">worktree　.worktrees/notes</text>
   <text x="564" y="162" class="h">分支：feature/git-basics</text>
-  <text x="564" y="192" class="txt">小模型只在這裡寫筆記</text>
+  <text x="564" y="192" class="txt">助理只在這裡寫筆記</text>
   <text x="564" y="218" class="txt">不執行 git commit</text>
   <text x="564" y="244" class="txt">由主管審查後才 commit</text>
 
