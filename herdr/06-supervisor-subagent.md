@@ -20,24 +20,39 @@
 
 ### 0-1. 我在哪裡？工具齊了嗎？
 
-以下指令適用於 Bash 或 Zsh。請在 Herdr 的 shell 進入本次練習的專案根目錄，再執行：
+在 Herdr 的專案根目錄啟動 agy 或 OpenCode，選一個就好。把下面的 Prompt 貼到 **AI 對話框**。如果兩個都無法啟動，先看 [安裝教學](01-install.md)。
 
-```bash
-pwd
-echo "HERDR_ENV=${HERDR_ENV:-未設定}"
-for tool in herdr agy opencode jq npx; do
-  command -v "$tool" || echo "找不到 $tool"
-done
+```text
+請幫我檢查這個環境能不能做 Herdr 練習。請實際使用唯讀工具查詢：
+1. 目前的工作目錄是哪裡？
+2. HERDR_ENV 的值是多少？只查這個環境變數。
+3. 目前環境能找到 herdr、agy、opencode、jq 和 npx 嗎？請逐一列出路徑。
+
+請用繁體中文表格列出檢查項目、實際結果和建議。
+找不到的項目寫「找不到」，沒有權限或工具可查的項目寫「無法驗證」。
+不要安裝軟體、修改設定或操作 Herdr 窗格。
 ```
 
-應看到專案路徑、`HERDR_ENV=1` 和五個工具的路徑。若環境值不對，先依 [安裝教學](01-install.md) 進入 Herdr，再切回專案目錄。不要手動把環境變數改成 1。缺少 `npx` 時先安裝包含 npm 的 Node.js。
+**怎麼看結果？** 先核對路徑是不是你的專案，再看 `HERDR_ENV` 是否為 `1`。若未設定或值不符，請從 Herdr 窗格重新啟動 AI，再問一次。不要手動更改這個值。
+
+本章用 `jq` 自動取出窗格 ID，`npx` 用於安裝技能。若只缺 `npx`，可以先做下一步，確認是否需要安裝技能。
 
 ### 0-2. 先查再裝：兩個 AI 共用一份
 
-```bash
-for file in .agents/skills/herdr/SKILL.md   ~/.gemini/antigravity-cli/skills/herdr/SKILL.md   ~/.agents/skills/herdr/SKILL.md ~/.config/opencode/skills/herdr/SKILL.md; do
-  if test -s "$file"; then echo "找到 $file"; head -4 "$file"; fi
-done
+接著在同一個對話貼上第二段 Prompt。這次要找的是教 AI 操作 Herdr 的技能檔。
+
+```text
+請用唯讀工具逐一檢查下列 Herdr 技能檔。第一個路徑從目前專案根目錄算起，
+其餘路徑從我的家目錄算起。
+
+.agents/skills/herdr/SKILL.md
+~/.gemini/antigravity-cli/skills/herdr/SKILL.md
+~/.agents/skills/herdr/SKILL.md
+~/.config/opencode/skills/herdr/SKILL.md
+
+請用表格列出每個檔案的完整路徑、是否存在、檔頭的 name 是否為 herdr。
+如果沒有權限讀取，請標示「無法驗證」。不要安裝或修改任何檔案。
+最後告訴我，依這些路徑判斷，agy 和 OpenCode 各自可能找到哪一份技能？
 ```
 
 | 找到的位置 | 代表什麼 |
@@ -46,13 +61,15 @@ done
 | `~/.gemini/antigravity-cli/skills/herdr/SKILL.md` | agy 的全域技能 |
 | `~/.agents/skills/herdr/SKILL.md` 或 `~/.config/opencode/skills/herdr/SKILL.md` | OpenCode 可搜尋的全域技能 |
 
-如果兩邊已有全域技能，直接驗證即可。若沒有輸出或只有一邊找到，在專案根目錄執行 [Herdr 官方安裝指令](https://github.com/herdrdev/herdr/blob/master/docs/next/website/src/content/docs/agent-skill.mdx) 的專案版：
+**下一步**：找到技能檔，或 AI 回報「無法驗證」時，先做 0-3，分別測試兩個 AI。若兩邊都能載入，就不用重裝。
+
+若有一邊缺少技能，請退出 AI，回到專案根目錄的 shell，執行 [Herdr 官方安裝指令](https://github.com/herdrdev/herdr/blob/master/docs/next/website/src/content/docs/agent-skill.mdx) 的專案版：
 
 ```bash
 npx skills add herdrdev/herdr --skill herdr
 ```
 
-若出現選單，選專案範圍（Project）與共用目錄 `.agents/skills`，如需挑選工具則勾選 Antigravity 和 OpenCode。安裝後重跑上面的檢查，確認檔頭有 `name: herdr`。若安裝器放到其他目錄，可將 [官方 SKILL.md](https://github.com/herdrdev/herdr/blob/master/skills/herdr/SKILL.md) 的完整原文另存到專案的 `.agents/skills/herdr/SKILL.md`，保留開頭的 `---` 和描述。
+若出現選單，選專案範圍（Project）與共用目錄 `.agents/skills`，如需挑選工具則勾選 Antigravity 和 OpenCode。安裝後重新啟動 AI，再貼一次 0-2 的 Prompt，確認檔頭有 `name: herdr`。若安裝器放到其他目錄，可將 [官方 SKILL.md](https://github.com/herdrdev/herdr/blob/master/skills/herdr/SKILL.md) 的完整原文另存到專案的 `.agents/skills/herdr/SKILL.md`，保留開頭的 `---` 和描述。
 
 ### 0-3. 分別驗證：AI 真的找得到嗎？
 
@@ -69,7 +86,7 @@ npx skills add herdrdev/herdr --skill herdr
 
 **自我檢查**：兩邊都要有技能清單或工具紀錄可核對，並能說明只有在 `HERDR_ENV=1` 時才繼續，否則停止並告知使用者。光看回答正確，無法確認技能已載入。
 
-**找不到時**：先用 `pwd` 核對啟動目錄，再檢查檔名大小寫、檔頭和技能權限。若只有 OpenCode 找得到，留意 `~/.agents` 在家目錄，`.agents` 在目前專案，兩者位置不同。
+**找不到時**：先用 0-1 的 Prompt 核對啟動目錄，再檢查檔名大小寫、檔頭和技能權限。若只有 OpenCode 找得到，留意 `~/.agents` 在家目錄，`.agents` 在目前專案，兩者位置不同。
 
 ## 1. 老師示範：貼一次指令，讓 AI 在新窗格接單
 
