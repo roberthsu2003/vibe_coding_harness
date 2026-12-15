@@ -1,77 +1,64 @@
-# 03　AI 狀態燈號
+# 03　觀察 AI 狀態：該等、該回應，還是該驗收？
 
-> ★★ 進階　｜　[← 02 基本操作](02-basics.md)　｜　[章節首頁](./)　｜　下一站：[04 實戰情境 →](04-scenarios.md)
+[← 02 基本操作](02-basics.md)　｜　[章節首頁](./)　｜　[04 實戰情境 →](04-scenarios.md)
 
-**這一站你會學到**：看懂 AI 的狀態燈號、安裝 AI 整合、設定聲音與通知。
+**AI 安靜下來了，代表任務做完了嗎？** 它也可能正在等你確認。這一章先看 Desktop 的狀態提示，再讀實際畫面。
 
----
+## 1. 在 B 啟動 OpenCode
 
-## 1. 狀態燈號
+沿用第 02 章的兩個終端機。A 保留 shell，B 用來和 AI 對話。尚未安裝的同學可先看 [OpenCode 教學](../opencode/)。
 
-在窗格裡啟動 AI（例如 `opencode`、`claude`、`agy`），Herdr 會自動認出它，並在左側欄與分頁上顯示燈號：
-
-![AI 狀態燈號](assets/agent-status.svg)
-
-| 燈號 | 狀態 | 你該做什麼 |
-| :---: | :--- | :--- |
-| 🟢 空心 | `idle` 待命中 | 可以交代新任務 |
-| 🟡 | `working` 工作中 | 等它就好，可以去做別的事 |
-| 🔴 | `blocked` 等你回應 | **切過去看它在問什麼**，不回應它就不會繼續 |
-| 🟢 實心 | `done` 剛做完 | 切過去看成果，看完會變回空心 |
-| 🟣 | `unknown` 認不出來 | 安裝該 AI 的整合（見下一節） |
-
-> [!IMPORTANT]
-> 🔴 `blocked` 最重要。同時跑好幾個 AI 時，只要盯著側欄有沒有紅燈就好。
-
----
-
-## 2. 安裝 AI 整合（讓燈號更準確）
-
-Herdr 能直接從畫面辨識多數 AI。安裝官方整合後，AI 會主動回報自己的狀態，燈號更準確；部分整合還支援 Herdr 重啟後恢復 AI 對話。
+在 **B 的 shell** 輸入以下指令。
 
 ```bash
-herdr integration status                    # 查看哪些整合已安裝
-herdr integration install opencode          # 安裝整合（換成你要的名稱）
+opencode
 ```
 
-| AI 工具 | 整合名稱 |
-| :--- | :--- |
-| OpenCode | `opencode`（詳見 [OpenCode 整合](opencode-integration.md)） |
-| Claude Code | `claude` |
-| Codex CLI | `codex` |
-| Antigravity CLI（agy） | `antigravity-cli` |
+完成登入、確認專案位置和模型後，在 **OpenCode 對話框** 貼上以下問題。
 
-安裝後，**關掉並重新啟動該 AI**才會生效。完整清單請執行 `herdr integration` 查看。
-
----
-
-## 3. 聲音與通知
-
-AI 在**背景工作區**變成 🔴 或 🟢 時，Herdr 會播放提示音。可以在 `~/.config/herdr/config.toml` 調整：
-
-```toml
-[ui.sound]
-enabled = true                       # 開關提示音
-# done_path = "sounds/done.mp3"      # 自訂「做完了」的音效（mp3）
-# request_path = "sounds/request.mp3" # 自訂「等你回應」的音效（mp3）
-
-[ui.toast]
-delivery = "herdr"                   # 跳出通知：off / herdr / terminal / system
+```text
+只讀目前目錄的 README.md，找出第一個一級標題。
+請附行號和完整原文。找不到就說明原因，不要修改檔案。
 ```
 
-改完設定後執行：
+## 2. 回到 A 看進度
+
+先觀察 Desktop 側欄中 B 的狀態提示。再到 **A 的 shell** 執行以下指令，將 `t7` 換成第 02 章記下的 ID。
 
 ```bash
-herdr server reload-config                                  # 套用新設定
-herdr notification show "測試通知" --sound done             # 試聽音效
+hc get t7
+hc read t7
 ```
 
----
+- `hc get` 查詢終端機和程式目前的狀態。
+- `hc read` 讀取當下畫面，讓你看見 AI 的問題、答案或錯誤。
 
-## ✅ 自我檢查
+### 看見這些狀態時，下一步做什麼？
 
-- [ ] 在窗格啟動一個 AI，看到側欄出現它的燈號
-- [ ] 能說出 🔴 和 🟢 實心各代表什麼、該做什麼
-- [ ] 執行過 `herdr integration status`
+| 狀態範例 | 先做什麼 |
+| --- | --- |
+| `working` | 讓它繼續處理，避免重複送出同一個問題。 |
+| `blocked` | 回到 B 讀取提示。若要求額外權限，核對是否符合這次唯讀任務。 |
+| `done` 或 `idle` | 找出這一輪的回答。剛啟動、尚未收到問題也可能是閒置狀態。 |
+| `error` | 記下錯誤原文，先查明哪一步失敗。 |
 
-> 下一站：[04 實戰情境 →](04-scenarios.md)
+不同模型、整合方式和版面顯示的資訊會有差異。若只看到 shell 狀態，或回答太快而沒看到變化，直接查看 B 的畫面即可。不要只靠顏色判斷。
+
+## 3. 自己核對一次
+
+若答案已捲出畫面，在 A 讀取最近的紀錄，再列出檔案開頭。
+
+```bash
+hc read --lines 60 t7
+cat -n README.md | head -30
+```
+
+若標題在第 30 行之後，改用 `cat -n README.md | less`，按空白鍵翻頁、按 `q` 離開。確認行號、原文和標題層級都相符。
+
+## 自我檢查
+
+- [ ] 能用一句話說明 AI 正在做什麼，以及判斷的依據。
+- [ ] 能分辨「等待我確認」和「已交回答案」。
+- [ ] 能指出 README 中對應的原文。
+
+保留 A 和 B，下一章練習[同時監看工作與查閱結果](04-scenarios.md)。

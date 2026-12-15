@@ -1,10 +1,8 @@
 # Herdr Desktop 與 Herdr CLI 差異比較
 
-> [章節首頁](./)　｜　相關：[01 安裝與第一次啟動](01-install.md)、[CLI 指令與疑難排解](cli.md)
+> [第 01～07 章](./)全程使用視窗版 Herdr Desktop 與 `hc`。
 
-Herdr 推出了全新的原生桌面應用程式 **Herdr Desktop（Herdr App）**。本教材第 01～07 站與實作練習以終端機版的 **Herdr CLI（TUI）** 為主，這頁幫你快速看懂兩者的差別，並選擇適合你的版本。
-
----
+[章節首頁](./)　｜　[安裝與第一次啟動](01-install.md)　｜　[終端機版 TUI 指令](cli.md)
 
 ## 1. 一張表看懂：Herdr Desktop vs Herdr CLI（TUI）
 
@@ -31,7 +29,7 @@ Herdr 推出了全新的原生桌面應用程式 **Herdr Desktop（Herdr App）*
 - **選 Herdr CLI（Herdr TUI）**，如果你：
   - 習慣在純終端機（例如 iTerm2、Ghostty、Alacritty、VS Code 內建終端機）裡工作。
   - 常在沒有桌面環境的遠端 Linux 伺服器上開發。
-  - 要跟著本教材的 **[01～07 站與實作練習](practice/)** 一步步操作 `herdr` 指令。
+  - 需要在終端機內使用 `herdr pane` 或 `herdr agent` 控制 TUI。
 
 ---
 
@@ -52,9 +50,9 @@ Herdr 推出了全新的原生桌面應用程式 **Herdr Desktop（Herdr App）*
 
 | 指令 | 用途 |
 | :--- | :--- |
-| `hc status` | 查看 `herdr-core` 執行狀態 |
+| `hc server status` | 查看 `herdr-core` 執行狀態 |
 | `hc machine add <名稱>` | 將可透過 SSH 連線的遠端主機加入側欄管理 |
-| `hc machine list` | 列出已連接的主機 |
+| `hc machine ls` | 列出已連接的主機 |
 | `hc run --bg <指令>` | 在背景啟動另一個 Agent 或腳本任務 |
 | `hc send <目標> "<訊息>"` | 傳送訊息或指示給指定窗格／Agent |
 

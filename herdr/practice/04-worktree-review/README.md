@@ -16,6 +16,8 @@
 
 ## 對 agy 說
 
+在 [Desktop 練習環境](../prepare.md)的 agy 對話框貼上以下需求。
+
 ```text
 幫我開一個新的 git 專案，讓小模型在獨立的分支（用 worktree）寫一份 Git 基本指令的筆記，你審查沒問題再合併回 main，最後把 worktree 清乾淨。
 ```
@@ -37,7 +39,7 @@
 
 ### 2. 確認畫面會比較多
 
-這一關 agy 會執行很多 git 指令（`git init`、`git worktree add`、`git status`、`git commit`、`git merge`……），**每個都會問你一次**，大約 8～10 次。都是安全的指令，看一眼選 **2** 即可。
+在另一個 Desktop 終端機用 `hc ls --table` 找出助理 ID，再用 `hc get 助理ID` 核對工作目錄位於指定 worktree。遇到 Git 確認提示，請核對分支、路徑和操作範圍再決定。
 
 > 🔎 趁這個機會，每次確認時唸出指令名稱。做完這關，你就看過一次完整的 git 工作流程了。
 
@@ -50,7 +52,7 @@
 | 派工 | 小模型在 worktree 裡寫筆記 |
 | 審查 | `git status` 確認只新增了筆記檔、執行檢查程式 |
 | 合併 | 在 worktree 裡 commit，回到 main 執行 `git merge` |
-| 清理 | `git worktree remove`、`git branch -d`，關閉小模型窗格 |
+| 清理 | 先退出本次助理，再以 `git worktree remove`、`git branch -d` 清理已合併的工作 |
 
 ### 4. 回報
 
@@ -85,7 +87,7 @@ git worktree list
 
 ## 🔧 進階：自己下指令（選修）
 
-agy 背後執行的 worktree 指令：
+下面分段示範主管會做的事。先確認練習專案已經初始化，且沒有同名分支或終端機。
 
 ```bash
 cd ~/herdr-lab/work/git-notes
@@ -93,9 +95,23 @@ cd ~/herdr-lab/work/git-notes
 git worktree add .worktrees/notes -b feature/git-basics   # 建立獨立資料夾與分支
 git worktree list                                         # 查看所有 worktree
 
+hc run --bg --name notes --cwd "$PWD/.worktrees/notes" opencode
+hc read notes
+```
+
+確認助理就緒，再交代工作。
+
+```bash
+hc send --wait --timeout 300 notes '只建立 git-basics.md，介紹 git status 和 git diff，不提交、不再派工。'
+hc read --lines 60 notes
 git -C .worktrees/notes status                            # 看小模型改了什麼
 git -C .worktrees/notes diff                              # 看改動內容
-git -C .worktrees/notes add -A
+```
+
+新檔案未追蹤時不會出現在一般 diff 中。先打開筆記審閱，通過驗收後退出助理，再逐行提交與合併。任何一步失敗都先停下。
+
+```bash
+git -C .worktrees/notes add git-basics.md
 git -C .worktrees/notes commit -m "新增筆記"
 
 git merge feature/git-basics                              # 在主目錄（main）合併

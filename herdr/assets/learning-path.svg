@@ -22,7 +22,7 @@
   </style>
 
   <rect width="960" height="360" rx="16" fill="url(#bg)" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="480" y="40" class="title" text-anchor="middle">Herdr 學習路線：由淺至深</text>
+  <text x="480" y="40" class="title" text-anchor="middle">Herdr Desktop 學習路線：由淺至深</text>
   <text x="480" y="64" class="sub" text-anchor="middle">跟著編號往右走，每一站只學一件事</text>
 
   <!-- Stage bands -->
@@ -58,20 +58,20 @@
 
   <!-- Labels -->
   <text x="90" y="250" class="name" text-anchor="middle">安裝與啟動</text>
-  <text x="90" y="270" class="desc" text-anchor="middle">裝好 Herdr</text>
-  <text x="90" y="287" class="desc" text-anchor="middle">第一次進入</text>
+  <text x="90" y="270" class="desc" text-anchor="middle">安裝 Desktop</text>
+  <text x="90" y="287" class="desc" text-anchor="middle">確認 hc 連線</text>
 
   <text x="220" y="250" class="name" text-anchor="middle">基本操作</text>
-  <text x="220" y="270" class="desc" text-anchor="middle">窗格、分頁</text>
-  <text x="220" y="287" class="desc" text-anchor="middle">Prefix 快捷鍵</text>
+  <text x="220" y="270" class="desc" text-anchor="middle">分頁與分割</text>
+  <text x="220" y="287" class="desc" text-anchor="middle">終端機 ID</text>
 
-  <text x="350" y="250" class="name" text-anchor="middle">AI 狀態燈號</text>
-  <text x="333" y="270" class="desc" text-anchor="middle">看懂</text><circle cx="360" cy="266" r="5" fill="#eab308"/><circle cx="374" cy="266" r="5" fill="#ef4444"/><circle cx="388" cy="266" r="5" fill="#22c55e"/>
-  <text x="350" y="287" class="desc" text-anchor="middle">安裝整合</text>
+  <text x="350" y="250" class="name" text-anchor="middle">觀察 AI 狀態</text>
+  <text x="350" y="270" class="desc" text-anchor="middle">讀取畫面</text>
+  <text x="350" y="287" class="desc" text-anchor="middle">核對答案</text>
 
   <text x="480" y="250" class="name" text-anchor="middle">實戰情境</text>
-  <text x="480" y="270" class="desc" text-anchor="middle">常見版面配置</text>
-  <text x="480" y="287" class="desc" text-anchor="middle">暫離與回來</text>
+  <text x="480" y="270" class="desc" text-anchor="middle">監看變更</text>
+  <text x="480" y="287" class="desc" text-anchor="middle">關窗實驗</text>
 
   <text x="610" y="250" class="name" text-anchor="middle">底層原理</text>
   <text x="610" y="270" class="desc" text-anchor="middle">為什麼關掉視窗</text>
@@ -83,7 +83,7 @@
 
   <text x="870" y="250" class="name" text-anchor="middle">動手練習</text>
   <text x="870" y="270" class="desc" text-anchor="middle">6 關小範例</text>
-  <text x="870" y="287" class="desc" text-anchor="middle">只說中文就能做</text>
+  <text x="870" y="287" class="desc" text-anchor="middle">平行派工</text>
 
-  <text x="480" y="335" class="desc" text-anchor="middle">遇到問題時查閱：CLI 指令與疑難排解 ｜ OpenCode 整合 ｜ 版本與更新</text>
+  <text x="480" y="335" class="desc" text-anchor="middle">全程使用 Herdr Desktop 與 hc</text>
 </svg>

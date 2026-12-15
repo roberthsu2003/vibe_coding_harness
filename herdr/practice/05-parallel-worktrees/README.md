@@ -16,6 +16,8 @@
 
 ## 對 agy 說
 
+在 [Desktop 練習環境](../prepare.md)的 agy 對話框貼上以下需求。
+
 ```text
 幫我開一個新的 git 專案，同時讓兩個小模型工作：一個寫簡單的統計程式（平均數和中位數），一個寫這個專案的說明文件。各自用自己的 worktree，你檢查完都沒問題就合併回 main，最後把 worktree 清乾淨。
 ```
@@ -43,9 +45,9 @@
 
 ### 2. 平行工作（大約 3～5 分鐘）
 
-- 畫面上會**同時出現兩個小模型窗格**，兩個都亮 🟡。
+- 在 Desktop 另一個本機終端機執行 `hc ls --table`，應能找到兩位助理各自的 ID。
 - agy 先把任務送給 coder，**不等它做完**就接著送給 writer，然後才分別等待兩個完成。這就是「平行派工」。
-- 和第 4 關一樣會有很多 git 指令的確認畫面，選 **2** 即可。
+- 遇到 Git 確認提示，核對分支與 worktree 路徑再決定。
 
 ### 3. 回報
 
@@ -86,17 +88,30 @@ git worktree list
 
 ## 🔧 進階：自己下指令（選修）
 
-平行派工的關鍵：送出任務時**不加 `--wait`**，送完再分別等待。
+以下示範手動接手派工。先確認兩個 worktree 已建立、尚未派工，且 agy 不會重複送出任務。若名稱已被使用，請換名。
 
 ```bash
-herdr agent prompt coder  "你是 SubAgent……寫 stats.py……"     # 送出後立刻回來
-herdr agent prompt writer "你是 SubAgent……寫 README.md……"    # 不用等 coder
-herdr agent wait coder  --timeout 600000                      # 再分別等待
-herdr agent wait writer --timeout 600000
-herdr agent list                                              # 隨時查看所有 Agent 的狀態
+cd ~/herdr-lab/work/stats
+git worktree list
+hc ls --table
+hc run --bg --name coder --cwd "$PWD/.worktrees/code" opencode
+hc run --bg --name writer --cwd "$PWD/.worktrees/docs" opencode
+hc read coder
+hc read writer
 ```
 
-合併與清理：
+確認兩者的 ID、工作目錄與輸入框。平行派工的關鍵是先把兩份任務都送出，再分別等待。
+
+```bash
+hc send coder '只建立 stats.py，實作 mean 和 median，不提交、不再派工、不操作 hc。'
+hc send writer '只建立 README.md，說明 stats.py 的 mean 和 median，附使用範例。不提交、不再派工、不操作 hc。'
+hc wait --timeout 600 coder
+hc wait --timeout 600 writer
+hc read --lines 60 coder
+hc read --lines 60 writer
+```
+
+分別檢查程式和文件，確認範例能執行。若有逾時、衝突或未完成的工作，先停下。驗收通過後由主管分別提交，退出兩個助理，確認主目錄在 main 且乾淨，再合併與清理。
 
 ```bash
 cd ~/herdr-lab/work/stats

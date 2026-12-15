@@ -1,6 +1,8 @@
 # 📚 參考：在 Herdr 中使用 OpenCode
 
-> 📚 參考　｜　[章節首頁](./)　｜　相關：[03 AI 狀態燈號](03-agents.md)、[OpenCode 操作指南](../opencode/)
+> 本頁記錄終端機版 TUI 的操作。視窗版課程請看 [Desktop 學習路線](./)與 [hc 常用指令](desktop.md)。
+
+> 📚 參考　｜　[章節首頁](./)　｜　相關：[03 觀察 AI 狀態](03-agents.md)、[OpenCode 操作指南](../opencode/)
 
 **分工**：OpenCode 負責 AI 寫程式，Herdr 負責版面、狀態燈號與背景持續執行。本頁以 macOS / Linux 為例。
 

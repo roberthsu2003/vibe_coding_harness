@@ -1,17 +1,10 @@
-# Herdr：讓多個 AI 在同一個終端機裡一起工作
+# Herdr Desktop：在同一個視窗裡管理多個 AI
 
-**Herdr** 是專為 AI coding agent 設計的終端多工台。它把一個終端機視窗切成好幾個小視窗，讓你可以：
+第 01～07 章全程使用 **Herdr.app** 和 **`hc`**。從開啟兩個終端機開始，最後讓主管 AI 同時派工給兩位助理，分別檢查程式和文件。
 
-- 一邊讓 AI 寫程式，一邊看它改了什麼。
-- 同時跑好幾個 AI，並用**狀態燈號**一眼看出誰在工作、誰在等你。
-- 關掉視窗後，AI **繼續在背景工作**；明天打開還能接著做。
-
-![Herdr 的三層結構](assets/herdr-layers.svg)
-
-> [!NOTE]
-> **Herdr Desktop vs Herdr CLI**：Herdr 除了本教材介紹的終端機版 **Herdr CLI（TUI）** 之外，也推出了原生桌面版 **Herdr Desktop（Herdr App）**。兩者差異與安裝方式請見 [Herdr Desktop 與 CLI 差異比較](desktop.md)。
-
----
+- **第一次使用**　從[第 01 章](01-install.md)安裝視窗版。
+- **已經裝好 Desktop**　從[第 02 章](02-basics.md)練習分割畫面。
+- **已經熟悉終端機 ID**　從[第 06 章](06-supervisor-subagent.md)開始派工。
 
 ## 學習路線
 
@@ -19,25 +12,21 @@
 
 | 站 | 主題 | 難度 | 你會學到 |
 | :---: | :--- | :---: | :--- |
-| 01 | [安裝與第一次啟動](01-install.md) | ★ | 裝好 Herdr、第一次進入與離開 |
-| 02 | [基本操作](02-basics.md) | ★ | 工作區／分頁／窗格、Prefix 快捷鍵 |
-| 03 | [AI 狀態燈號](03-agents.md) | ★★ | 看懂 🟡🔴🟢、安裝 AI 整合、聲音提醒 |
-| 04 | [實戰情境](04-scenarios.md) | ★★ | 三種常用版面、暫離與回來、重開機後找回進度 |
+| 01 | [安裝與第一次啟動](01-install.md) | ★ | 安裝 Desktop、確認 hc 能連線 |
+| 02 | [基本操作](02-basics.md) | ★ | 分割畫面、切換分頁、辨認終端機 ID |
+| 03 | [觀察 AI 狀態](03-agents.md) | ★★ | 讀取畫面、處理等待確認、核對答案 |
+| 04 | [實戰情境](04-scenarios.md) | ★★ | 監看變更、查詢已結束的任務、關窗實驗 |
 | 05 | [底層原理](05-architecture.md) | ★★★ | 為什麼關掉視窗 AI 還在跑？ |
-| 06 | [多 Agent 協同](06-supervisor-subagent.md) | ★★★ | 讓主管 AI 派工給小模型、驗收、退回修改 |
-| 07 | [動手練習](practice/) | 🎯 | 6 關小範例，只說中文就能完成 |
+| 06 | [多 Agent 協同](06-supervisor-subagent.md) | ★★★ | 用 Desktop 的 `hc` 派工給 OpenCode、驗收、退回修改 |
+| 07 | [動手練習](practice/) | 🎯 | Desktop 六關練習，從查詢終端機到平行派工 |
 
-> [!TIP]
-> **時間不多？** 先讀 01、02，就能開始用 Herdr；03、04 讓你用得順手；05、06 是想深入了解時再讀。
+## 參考資料
 
----
+- [視窗版和終端機版的差異](desktop.md)與[官方網站](https://herdr.dev/)
+- [OpenCode 操作指南](../opencode/)
 
-## 📚 參考資料（遇到問題時查閱）
+以下資料保留給使用終端機版 TUI 的讀者，指令和本課不同。
 
-| 文件 | 用途 |
-| :--- | :--- |
-| [CLI 指令與疑難排解](cli.md) | 用指令操作窗格與 AI、常用維護指令、常見問題 |
-| [Herdr Desktop 與 CLI 差異](desktop.md) | 原生桌面版 Herdr Desktop 介紹、與 Herdr CLI 的差異及 `hc` 指令 |
-| [在 Herdr 中使用 OpenCode](opencode-integration.md) | OpenCode 整合的安裝與限制 |
-| [版本與更新紀錄](updates.md) | 如何更新 Herdr、官方文件來源 |
-| [官方文件](https://herdr.dev/docs/) | Herdr 官方網站 |
+- [TUI 指令與疑難排解](cli.md)
+- [TUI 的 OpenCode 整合](opencode-integration.md)
+- [TUI 版本與更新紀錄](updates.md)

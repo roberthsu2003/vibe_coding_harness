@@ -14,6 +14,8 @@
 
 ## 對 agy 說
 
+在 [Desktop 練習環境](../prepare.md)的 agy 對話框貼上以下需求。
+
 ```text
 請小模型寫一份 Yazi 的介紹給初學者看。第一次只告訴它主題就好，你另外訂嚴格的標準檢查，不合格就把問題告訴它，叫它改到通過。
 ```
@@ -86,13 +88,18 @@ agy 會整理每一輪的結果，例如：
 
 ## 🔧 進階：自己下指令（選修）
 
-agy 在背後重複做這三件事：
+在主管仍保留助理、檢查失敗時，從另一個 Desktop 終端機執行。先核對實際任務目錄和助理 ID，避免和 agy 同時退回。
 
 ```bash
-python3 checks/yazi-intro/check_doc.py                    # 1. 執行檢查，取得錯誤訊息
-herdr agent prompt writer "驗收不通過：<錯誤訊息>，請修改" \
-  --wait --timeout 300000                                 # 2. 把錯誤交給小模型，等它改完
-python3 checks/yazi-intro/check_doc.py                    # 3. 再檢查一次
+cd ~/herdr-lab
+python3 checks/yazi-intro/check_doc.py
+hc ls --table
 ```
 
-自己動手試試：打開 `checks/yazi-intro/check_doc.py`，把字數要求調高，再請 agy「用同一份檢查程式重新驗收一次」，看看會發生什麼事。
+若你接手退回，將 `writer` 換成本次助理 ID，將訊息換成實際錯誤。等修改完成後，重跑同一份檢查。
+
+```bash
+hc send --wait --timeout 300 writer '驗收未通過，請修正這個問題：缺少安裝段落。只改任務卡指定文件。'
+hc read --lines 60 writer
+python3 checks/yazi-intro/check_doc.py
+```
