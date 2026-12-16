@@ -26,7 +26,7 @@
 +def export_csv(rows, term="current"):
      stream = io.StringIO(newline="")
      writer = csv.writer(stream, lineterminator="\n")
-     writer.writerow(["姓名", "等第"])
+     writer.writerow(["姓名", "等級"])
 -    writer.writerows(grade_class(rows))
 +    writer.writerows(grade_class(rows, term=term))
      return stream.getvalue()

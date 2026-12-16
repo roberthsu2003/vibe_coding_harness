@@ -11,7 +11,7 @@
  def export_csv(rows):
      stream = io.StringIO(newline="")
      writer = csv.writer(stream, lineterminator="\n")
-     writer.writerow(["姓名", "等第"])
+     writer.writerow(["姓名", "等級"])
 -    for name, score in rows:
 -        grade = "未評分" if score == "" else score_to_grade(score)
 -        writer.writerow([name, grade])

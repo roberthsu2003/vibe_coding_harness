@@ -69,7 +69,7 @@ git commit -m "v1.3 區分未評分與零分"
 教務處希望用試算表讀取名冊。用含逗號的姓名測試，讀回 CSV 後應仍是兩欄。這版刻意保留重複判斷，下一頁再整理。
 
 ```bash
-echo 'v1.4 export_csv 回傳 CSV 文字，標題為姓名、等第。空表只有標題，姓名可含逗號。' >> spec.md
+echo 'v1.4 export_csv 回傳 CSV 文字，標題為姓名、等級。空表只有標題，姓名可含逗號。' >> spec.md
 cat "$changes/14-red.patch"
 git apply "$changes/14-red.patch"
 python3 -B -m unittest -v
