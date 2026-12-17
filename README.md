@@ -30,7 +30,7 @@
 | | [Antigravity CLI (agy)](agy/) | Google Antigravity 的終端機 agent，可切換 Gemini、Claude 等模型 | 10 站 |
 | **2. 放心地改程式** | [Branch 分支篇](worktree/)（第 01～03 站） | 開分支、合併、解決衝突，AI 改壞了也不影響 main | 準備步驟＋3 站 |
 | **3. 讓多個 AI 同時做** | [Worktree 多工篇](worktree/04-why-worktree.md)（第 04～07 站） | 每個 AI 一個資料夾，同時開發互不干擾 | 4 站 |
-| | [Herdr](herdr/) | 在同一個終端機管理多個 AI，用燈號掌握狀態 | 6 站＋6 關練習 |
+| | [Herdr](herdr/) | 在同一個終端機管理多個 AI，用燈號掌握狀態 | 7 站＋6 關練習 |
 | **全程輔助** | [Yazi](yazi/) | 用鍵盤瀏覽與管理檔案，驗收 AI 改的內容 | 6 站 |
 | | [Glow](glow/) | 在終端機裡閱讀排版好的 Markdown 文件 | 4 站 |
 | **開發方法** | [SDD 與 TDD 開發方式](sdd-tdd/) | 從需求釐清、測試與 GitHub Spec Kit 到維護既有專案，實作七個版本的學生成績系統 | 5 章（15 頁） |
@@ -56,3 +56,5 @@
 | **Branch（分支）** | 一條獨立的開發路線，確定沒問題再合併回 main |
 | **Worktree** | 讓同一個專案同時有多個工作資料夾，每個資料夾停在各自的分支上 |
 | **ADE** | Agentic Development Environment，以 agent 工作流程為中心的開發環境。這類工具還在發展中，介面和標準都尚未定型，本教材以 Herdr 為例 |
+
+延伸實作｜[用 Rules 或自訂 Skill 讓 agy 指揮 OpenCode，切換上課資料夾並驗收 SDD 成果](herdr/07-sdd-workflow/)

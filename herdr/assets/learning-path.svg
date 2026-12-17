@@ -81,9 +81,9 @@
   <text x="740" y="270" class="desc" text-anchor="middle">請助理寫稿</text>
   <text x="740" y="287" class="desc" text-anchor="middle">主管驗收</text>
 
-  <text x="870" y="250" class="name" text-anchor="middle">動手練習</text>
-  <text x="870" y="270" class="desc" text-anchor="middle">6 關小範例</text>
-  <text x="870" y="287" class="desc" text-anchor="middle">平行派工</text>
+  <text x="870" y="250" class="name" text-anchor="middle">SDD 派工</text>
+  <text x="870" y="270" class="desc" text-anchor="middle">Rules 或 Skill</text>
+  <text x="870" y="287" class="desc" text-anchor="middle">切換上課目錄</text>
 
   <text x="480" y="335" class="desc" text-anchor="middle">全程使用 Herdr Desktop 與 hc</text>
 </svg>

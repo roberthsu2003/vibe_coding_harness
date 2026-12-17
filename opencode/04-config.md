@@ -306,3 +306,5 @@ OPENCODE_CONFIG_CONTENT='{"default_agent":"plan"}' opencode --standalone
 - [ ] 知道環境變數沒生效時可以用 `opencode service restart`
 
 > 下一站：[05 Skill 配置 →](05-skills.md)
+
+延伸實作｜[用 Rules 或自訂 Skill 讓 agy 指揮 OpenCode，切換上課資料夾並驗收 SDD 成果](../herdr/07-sdd-workflow/)

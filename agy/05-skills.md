@@ -373,3 +373,5 @@ AI 平常只看得到每個 Skill 的 `name` 和 `description`，寫太短就不
 ---
 
 [← 04 環境配置](04-config.md)　｜　[章節首頁](./)　｜　下一站：[06 專案規範與規則 →](06-agents-md.md)
+
+延伸實作｜[用 Rules 或自訂 Skill 讓 agy 指揮 OpenCode，切換上課資料夾並驗收 SDD 成果](../herdr/07-sdd-workflow/)

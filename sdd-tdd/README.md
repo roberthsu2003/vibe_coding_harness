@@ -132,3 +132,5 @@ flowchart TD
 ---
 
 [← 回到專案首頁](../#教材總覽)　｜　[開始閱讀第 1 頁：1-1 SDD 觀念 →](01-sdd/01-concepts.md)
+
+延伸實作｜[用 Rules 或自訂 Skill 讓 agy 指揮 OpenCode，切換上課資料夾並驗收 SDD 成果](../herdr/07-sdd-workflow/)

@@ -26,3 +26,5 @@ AI coding agent = 模型 + Harness
 | **多 Agent 協同與分工** | Agent Orchestration | 支援主代理（Supervisor）與子代理（Subagent）拆分規劃、撰寫與評審（Auto-review）任務，避免單一模型包辦全部而失控。 |
 
 ← [回到專案首頁](./)
+
+延伸實作｜[用 Rules 或自訂 Skill 讓 agy 指揮 OpenCode，切換上課資料夾並驗收 SDD 成果](herdr/07-sdd-workflow/)
