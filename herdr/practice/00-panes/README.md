@@ -1,6 +1,6 @@
 # 第 0 關：主管如何讀回另一個終端機的結果？
 
-> 🎯 第 0 關／共 6 關　｜　[← 準備篇](../prepare.md)　｜　[關卡地圖](../)　｜　[第 1 關 →](../01-first-subagent/)　｜　⏱ 約 2 分鐘
+> 🎯 第 0 關／共 6 關　｜　[← 準備篇](../prepare.md)　｜　[關卡地圖](../README.md)　｜　[第 1 關 →](../01-first-subagent/README.md)　｜　⏱ 約 2 分鐘
 
 完成[準備篇](../prepare.md)後，在 Desktop 的 `~/herdr-lab` 啟動 `agy`。
 
@@ -66,4 +66,4 @@ hc read t7
 
 </details>
 
-[關卡地圖](../)　｜　[卡住了](../../help.md)　｜　[下一關 →](../01-first-subagent/)
+[關卡地圖](../README.md)　｜　[卡住了](../../help.md)　｜　[下一關 →](../01-first-subagent/README.md)

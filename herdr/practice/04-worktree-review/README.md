@@ -1,6 +1,6 @@
 # 第 4 關：隔離與審查
 
-> 🎯 第 4 關／共 6 關　｜　[← 第 3 關](../03-test-loop/)　｜　[關卡地圖](../)　｜　[第 5 關 →](../05-parallel-worktrees/)　｜　⏱ 約 5 分鐘
+> 🎯 第 4 關／共 6 關　｜　[← 第 3 關](../03-test-loop/README.md)　｜　[關卡地圖](../README.md)　｜　[第 5 關 →](../05-parallel-worktrees/README.md)　｜　⏱ 約 5 分鐘
 
 ## 學習目標
 
@@ -10,7 +10,7 @@
 
 ![第 4 關的流程：主管 AI 留在主目錄，助理在 worktree 裡工作，審查後才合併](../../assets/lesson-worktree-review.svg)
 
-> 想深入了解 worktree？見 [Branch 與 Worktree 操作指南](../../../worktree/)。
+> 想深入了解 worktree？見 [Branch 與 Worktree 操作指南](../../../worktree/README.md)。
 
 ---
 
@@ -92,7 +92,7 @@ worktree 讓分支有自己的檔案目錄。主管應先審查再提交。遇�
 - 「讓助理在 worktree 裡寫一個簡單的猜數字遊戲，你先寫測試，測試通過才合併回 main。」
 - 合併完成後問 agy：「幫我用 git log 看看剛才的合併紀錄，並解釋每一行的意思。」
 
-完成後 → [第 5 關：平行開發](../05-parallel-worktrees/)
+完成後 → [第 5 關：平行開發](../05-parallel-worktrees/README.md)
 
 ---
 
@@ -137,4 +137,4 @@ git branch -d feature/git-basics                          # 刪除已合併的�
 
 </details>
 
-[關卡地圖](../)　｜　[卡住了](../../help.md)　｜　[下一關 →](../05-parallel-worktrees/)
+[關卡地圖](../README.md)　｜　[卡住了](../../help.md)　｜　[下一關 →](../05-parallel-worktrees/README.md)

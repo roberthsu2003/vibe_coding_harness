@@ -26,7 +26,7 @@
 
 ## 1. 準備：安裝 Spec Kit
 
-先確認 `uv` 已安裝（安裝方式見[課堂練習準備](../../practice/)）。用檔案總管建立 `~/terminal-ai-labs` 資料夾（之前建過就跳過），再在**一般終端機**執行：
+先確認 `uv` 已安裝（安裝方式見[課堂練習準備](../../practice/README.md)）。用檔案總管建立 `~/terminal-ai-labs` 資料夾（之前建過就跳過），再在**一般終端機**執行：
 
 ```bash
 uv tool install specify-cli

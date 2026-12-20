@@ -90,4 +90,4 @@
 
 **下次自己試試**　把開店公告換成「班級電影欣賞會」，請主管派工寫一篇包含片名、時間、地點的 Markdown 邀請函。這次換你決定怎麼驗收。
 
-[回學習地圖](README.md)　｜　[選做：建立主管規則，製作點單機](challenge-ordering.md)　｜　[第 07 章：SDD 派工 →](07-sdd-workflow/)
+[回學習地圖](README.md)　｜　[選做：建立主管規則，製作點單機](challenge-ordering.md)　｜　[第 07 章：SDD 派工 →](07-sdd-workflow/README.md)

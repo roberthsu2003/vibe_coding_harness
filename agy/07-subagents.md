@@ -1,6 +1,6 @@
 # 07　Subagent 子代理與自訂代理
 
-> ★★★ 深入　｜　[← 06 專案規範與規則](06-agents-md.md)　｜　[章節首頁](./)　｜　下一站：[08 權限設定與沙盒 →](08-permissions.md)
+> ★★★ 深入　｜　[← 06 專案規範與規則](06-agents-md.md)　｜　[章節首頁](./README.md)　｜　下一站：[08 權限設定與沙盒 →](08-permissions.md)
 
 **這一站你會學到**：
 1. **什麼是子代理（Subagent）**：主代理如何把任務派給內建子代理（`research`、`browser`、`self`）。
@@ -12,7 +12,7 @@
 
 ## 開始前：建立本節練習資料夾
 
-先完成[課堂練習準備](../practice/)的工具確認與教材下載，再在**一般終端機**逐行執行：
+先完成[課堂練習準備](../practice/README.md)的工具確認與教材下載，再在**一般終端機**逐行執行：
 
 ```bash
 python3 ~/terminal-ai-course/practice/prepare.py ~/terminal-ai-labs/agy/07
@@ -431,4 +431,4 @@ mainAgent: true
 
 ---
 
-[← 06 專案規範與規則](06-agents-md.md)　｜　[章節首頁](./)　｜　下一站：[08 權限設定與沙盒 →](08-permissions.md)
+[← 06 專案規範與規則](06-agents-md.md)　｜　[章節首頁](./README.md)　｜　下一站：[08 權限設定與沙盒 →](08-permissions.md)

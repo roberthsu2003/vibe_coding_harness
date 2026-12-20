@@ -1,8 +1,8 @@
 # 📚 參考：版本與更新紀錄
 
-> 本頁記錄終端機版 TUI 的操作。視窗版課程請看 [Desktop 學習路線](./)與 [hc 常用指令](desktop.md)。
+> 本頁記錄終端機版 TUI 的操作。視窗版課程請看 [Desktop 學習路線](./README.md)與 [hc 常用指令](desktop.md)。
 
-> 📚 參考　｜　[章節首頁](./)　｜　相關：[01 安裝與啟動](01-install.md)
+> 📚 參考　｜　[章節首頁](./README.md)　｜　相關：[01 安裝與啟動](01-install.md)
 
 ---
 
@@ -62,7 +62,7 @@ herdr channel show        # 顯示 stable 或 preview
 2. 對照官方 Releases，確認 stable 版本與發行日期。
 3. 用 `herdr --help`、`herdr pane`、`herdr agent` 等指令群組核對指令與參數。
 4. 用 `herdr --default-config` 核對快捷鍵與設定項目（教材裡的 SVG 速查卡也要一起更新）。
-5. 在練習用的資料夾實際跑過 [07 動手練習](practice/) 的關卡。
+5. 在練習用的資料夾實際跑過 [07 動手練習](practice/README.md) 的關卡。
 6. 修改文件後，在下方查核紀錄新增一筆；只看文件、沒有實機測試時，標記為「文件查核」。
 
 ---

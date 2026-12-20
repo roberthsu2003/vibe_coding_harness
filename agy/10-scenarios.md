@@ -1,6 +1,6 @@
 # 10　實戰情境
 
-> ★★ 進階　｜　[← 09 指令模式與 Herdr](09-cli-run.md)　｜　[章節首頁](./)　｜　📚 [維護指令與疑難排解](reference.md)
+> ★★ 進階　｜　[← 09 指令模式與 Herdr](09-cli-run.md)　｜　[章節首頁](./README.md)　｜　📚 [維護指令與疑難排解](reference.md)
 
 **這一站你會學到**如何在執行中補充訊息、復原改動、壓縮對話，以及用 `/goal` 修復失敗的測試。
 
@@ -8,7 +8,7 @@
 
 ## 開始前：建立本節練習資料夾
 
-先完成[課堂練習準備](../practice/)的工具確認與教材下載，再在**一般終端機**逐行執行：
+先完成[課堂練習準備](../practice/README.md)的工具確認與教材下載，再在**一般終端機**逐行執行：
 
 ```bash
 python3 ~/terminal-ai-course/practice/prepare.py ~/terminal-ai-labs/agy/10
@@ -74,7 +74,7 @@ agy
 3. 如果覺得還是原本自駕版比較好，輸入 **`/resume`** 就能切換回原本的對話繼續。
 
 > [!WARNING]
-> `/fork` 只會複製**對話紀錄**，不會複製你的程式碼檔案。如果要連檔案一起隔開，請搭配 [Git 分支或 Worktree](../worktree/)。
+> `/fork` 只會複製**對話紀錄**，不會複製你的程式碼檔案。如果要連檔案一起隔開，請搭配 [Git 分支或 Worktree](../worktree/README.md)。
 
 ---
 
@@ -165,4 +165,4 @@ cd ..
 
 ---
 
-[← 09 指令模式與 Herdr](09-cli-run.md)　｜　[章節首頁](./)　｜　📚 [維護指令與疑難排解](reference.md)
+[← 09 指令模式與 Herdr](09-cli-run.md)　｜　[章節首頁](./README.md)　｜　📚 [維護指令與疑難排解](reference.md)

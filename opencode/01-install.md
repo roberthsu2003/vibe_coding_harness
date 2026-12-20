@@ -1,6 +1,6 @@
 # 01　安裝與連線
 
-> ★ 入門　｜　[章節首頁](./)　｜　下一站：[02 基本操作 →](02-basics.md)
+> ★ 入門　｜　[章節首頁](./README.md)　｜　下一站：[02 基本操作 →](02-basics.md)
 
 **連續實作**　[01 讀到正確的筆記](lab/README.md#01-讀到正確的筆記)（沿用複習卡專案，與本站獨立練習分開）
 
@@ -35,7 +35,7 @@ opencode --version
 
 ## 開始前：建立本節練習資料夾
 
-先完成[課堂練習準備](../practice/)的工具確認與教材下載，再在**一般終端機**逐行執行：
+先完成[課堂練習準備](../practice/README.md)的工具確認與教材下載，再在**一般終端機**逐行執行：
 
 ```bash
 python3 ~/terminal-ai-course/practice/prepare.py ~/terminal-ai-labs/opencode/01

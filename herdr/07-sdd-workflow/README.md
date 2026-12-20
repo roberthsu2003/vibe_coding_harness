@@ -1,6 +1,6 @@
 # 07　讓 agy 帶 OpenCode 完成一堂課的教材
 
-[← 第 06 章](../06-supervisor-subagent.md) · [學習地圖](../README.md) · [選修六關](../practice/)
+[← 第 06 章](../06-supervisor-subagent.md) · [學習地圖](../README.md) · [選修六關](../practice/README.md)
 
 上次只交一篇公告。這次要交一份講義和一本可以從頭執行的 Notebook。上午講模型參數，下午改講交叉驗證。**換堂時要換的是成果目錄，兩個 AI 都從同一個課程專案根目錄啟動。**
 
@@ -101,7 +101,7 @@ agy
 
 觀察 agy 是否先寫 [SPEC.md](examples/2026_12_17_上午/SPEC.md) 定義成果，再寫 [PLAN.md](examples/2026_12_17_上午/PLAN.md) 分階段，最後拆成 [tasks.md](examples/2026_12_17_上午/tasks.md)。右邊的 OpenCode 應先回報專案根目錄與本堂課完整路徑。路徑不一致時，先修正再動工。
 
-[上午實際案例](examples/2026_12_17_上午/)保留當時的規格、[講義](examples/2026_12_17_上午/模型參數與超參數說明.md)和 [Notebook](examples/2026_12_17_上午/model_parameters.ipynb)。上面的提示詞是縮短版練習。原規格提到的前一堂講義未隨附，可直接採用本例的繁體中文與比較表風格。
+[上午實際案例](examples/2026_12_17_上午/README.md)保留當時的規格、[講義](examples/2026_12_17_上午/模型參數與超參數說明.md)和 [Notebook](examples/2026_12_17_上午/model_parameters.ipynb)。上面的提示詞是縮短版練習。原規格提到的前一堂講義未隨附，可直接採用本例的繁體中文與比較表風格。
 
 ## 4　驗收一次，再練習續做
 
@@ -122,4 +122,4 @@ uv run jupyter nbconvert --execute --to notebook --output-dir "$(mktemp -d)" "20
 
 **續做練習**　用 B 版貼上「使用 class-sdd，資料夾 2026_12_17_上午，只在講義補一道辨識參數與超參數的練習題，保留原有實驗」。完成後核對下午的 cv.md 沒有變動。A 版先切回上午，再貼相同需求並省略 Skill 名稱。
 
-[回學習地圖](../README.md) · [進階六關 →](../practice/)
+[回學習地圖](../README.md) · [進階六關 →](../practice/README.md)

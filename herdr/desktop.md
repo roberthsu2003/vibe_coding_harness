@@ -1,8 +1,8 @@
 # Herdr Desktop 與 Herdr CLI 差異比較
 
-> [第 01～07 章](./)全程使用視窗版 Herdr Desktop 與 `hc`。
+> [第 01～07 章](./README.md)全程使用視窗版 Herdr Desktop 與 `hc`。
 
-[章節首頁](./)　｜　[安裝與第一次啟動](01-install.md)　｜　[終端機版 TUI 指令](cli.md)
+[章節首頁](./README.md)　｜　[安裝與第一次啟動](01-install.md)　｜　[終端機版 TUI 指令](cli.md)
 
 ## 桌面版速查
 
@@ -69,5 +69,5 @@
 
 ---
 
-← [章節首頁](./)　｜　[01 安裝與第一次啟動](01-install.md)　｜　[官方網站 herdr.dev](https://herdr.dev/)
+← [章節首頁](./README.md)　｜　[01 安裝與第一次啟動](01-install.md)　｜　[官方網站 herdr.dev](https://herdr.dev/)
 

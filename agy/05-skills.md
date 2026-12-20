@@ -1,19 +1,19 @@
 # 05　Skill 配置
 
-> ★★ 進階　｜　[← 04 環境配置](04-config.md)　｜　[章節首頁](./)　｜　下一站：[06 專案規範與規則 →](06-agents-md.md)
+> ★★ 進階　｜　[← 04 環境配置](04-config.md)　｜　[章節首頁](./README.md)　｜　下一站：[06 專案規範與規則 →](06-agents-md.md)
 
 **這一站你會學到**：Skill 的「區域 vs 全域」差異、如何安裝**外部 Skill**、如何從零建立**自訂 Skill**，以及怎麼測試、停用與刪除 Skill。
 
 ![Skill 的運作方式](assets/skill-flow.svg)
 
 > [!TIP]
-> **還沒學過 Rules、Skill、MCP、Hook 的分工？** 這四項幾乎是現代所有 AI Harness 的共同語言。建議先看 [Rules、Skill、MCP、Hook 共通觀念](../harness-extend/) 與 [第 03 章：Skill 技能](../harness-extend/03-skills/)，先用寫 Markdown 講義的範例搞懂什麼該放進 Skill，再回來照這站學 `agy` 的檔案結構與指令操作。
+> **還沒學過 Rules、Skill、MCP、Hook 的分工？** 這四項幾乎是現代所有 AI Harness 的共同語言。建議先看 [Rules、Skill、MCP、Hook 共通觀念](../harness-extend/README.md) 與 [第 03 章：Skill 技能](../harness-extend/03-skills/README.md)，先用寫 Markdown 講義的範例搞懂什麼該放進 Skill，再回來照這站學 `agy` 的檔案結構與指令操作。
 
 ---
 
 ## 開始前：建立本節練習資料夾
 
-先完成[課堂練習準備](../practice/)的工具確認與教材下載，再在**一般終端機**逐行執行：
+先完成[課堂練習準備](../practice/README.md)的工具確認與教材下載，再在**一般終端機**逐行執行：
 
 ```bash
 python3 ~/terminal-ai-course/practice/prepare.py ~/terminal-ai-labs/agy/05
@@ -372,6 +372,6 @@ AI 平常只看得到每個 Skill 的 `name` 和 `description`，寫太短就不
 
 ---
 
-[← 04 環境配置](04-config.md)　｜　[章節首頁](./)　｜　下一站：[06 專案規範與規則 →](06-agents-md.md)
+[← 04 環境配置](04-config.md)　｜　[章節首頁](./README.md)　｜　下一站：[06 專案規範與規則 →](06-agents-md.md)
 
-延伸實作｜[用 Rules 或自訂 Skill 讓 agy 指揮 OpenCode，切換上課資料夾並驗收 SDD 成果](../herdr/07-sdd-workflow/)
+延伸實作｜[用 Rules 或自訂 Skill 讓 agy 指揮 OpenCode，切換上課資料夾並驗收 SDD 成果](../herdr/07-sdd-workflow/README.md)

@@ -55,4 +55,4 @@
 
 ---
 
-[← 回到專案首頁](../#教材總覽)　｜　[開始閱讀第 1 頁：1-1 Session、回合與記憶白板 →](01-overview/01-session-and-memory.md)
+[← 回到專案首頁](../README.md#教材總覽)　｜　[開始閱讀第 1 頁：1-1 Session、回合與記憶白板 →](01-overview/01-session-and-memory.md)

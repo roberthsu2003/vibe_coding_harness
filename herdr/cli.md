@@ -1,8 +1,8 @@
 # 📚 參考：CLI 指令與疑難排解
 
-> 本頁記錄終端機版 TUI 的操作。視窗版課程請看 [Desktop 學習路線](./)與 [hc 常用指令](desktop.md)。
+> 本頁記錄終端機版 TUI 的操作。視窗版課程請看 [Desktop 學習路線](./README.md)與 [hc 常用指令](desktop.md)。
 
-> [章節首頁](./)　｜　相關：[06 多 Agent 協同](06-supervisor-subagent.md)、[07 動手練習](practice/)
+> [章節首頁](./README.md)　｜　相關：[06 多 Agent 協同](06-supervisor-subagent.md)、[07 動手練習](practice/README.md)
 
 本頁指令以 herdr 0.9.3 實測為準。版本不同時，以本機 `herdr --help` 與各指令群組的說明為準（例如執行 `herdr pane`、`herdr agent`）。
 

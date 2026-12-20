@@ -112,7 +112,7 @@ flowchart TD
 - **前三章練習資料夾**：每個範例都有自己的資料夾，放在 `~/terminal-ai-labs/` 底下。
 
 > [!TIP]
-> 想先看看完成後的樣子？[examples/](examples/) 有三個入門範例的完成版與第 05 章的版本差異檔。從專案根目錄執行下面三條指令，可以跑完三個範例的測試：
+> 想先看看完成後的樣子？[examples/](examples/README.md) 有三個入門範例的完成版與第 05 章的版本差異檔。從專案根目錄執行下面三條指令，可以跑完三個範例的測試：
 >
 > ```bash
 > python3 -m unittest discover -s sdd-tdd/examples/01-article -v
@@ -128,10 +128,10 @@ flowchart TD
 | :--- | :--- |
 | [GitHub Spec Kit](https://github.com/github/spec-kit) | 規格驅動開發工具組與官方範本 |
 | [Canon TDD](https://newsletter.kentbeck.com/p/canon-tdd) | Kent Beck 說明如何挑選測試案例、逐一實作與重構 |
-| [Herdr 第 3 關：測試當裁判](../herdr/practice/03-test-loop/) | 練習讓 AI 根據失敗的測試修正程式 |
+| [Herdr 第 3 關：測試當裁判](../herdr/practice/03-test-loop/README.md) | 練習讓 AI 根據失敗的測試修正程式 |
 
 ---
 
-[← 回到專案首頁](../#教材總覽)　｜　[開始閱讀第 1 頁：1-1 SDD 觀念 →](01-sdd/01-concepts.md)
+[← 回到專案首頁](../README.md#教材總覽)　｜　[開始閱讀第 1 頁：1-1 SDD 觀念 →](01-sdd/01-concepts.md)
 
-延伸實作｜[用 Rules 或自訂 Skill 讓 agy 指揮 OpenCode，切換上課資料夾並驗收 SDD 成果](../herdr/07-sdd-workflow/)
+延伸實作｜[用 Rules 或自訂 Skill 讓 agy 指揮 OpenCode，切換上課資料夾並驗收 SDD 成果](../herdr/07-sdd-workflow/README.md)

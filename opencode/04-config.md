@@ -1,6 +1,6 @@
 # 04　環境配置
 
-> ★★ 進階　｜　[← 03 斜線指令](03-slash-commands.md)　｜　[章節首頁](./)　｜　下一站：[05 Skill 配置 →](05-skills.md)
+> ★★ 進階　｜　[← 03 斜線指令](03-slash-commands.md)　｜　[章節首頁](./README.md)　｜　下一站：[05 Skill 配置 →](05-skills.md)
 
 **連續實作**　[04 做一個可以重複出題的指令](lab/README.md#04-做一個可以重複出題的指令)（沿用複習卡專案，與本站獨立練習分開）
 
@@ -9,13 +9,13 @@
 ![OpenCode 設定地圖](assets/config-map.svg)
 
 > [!TIP]
-> **先懂觀念再看設定！** 個人規則（Rules）與外部工具（MCP）幾乎是現在所有 AI Harness 共通的擴充機制。建議先花 10 分鐘讀完 [Rules、Skill、MCP、Hook 共通觀念](../harness-extend/)（尤其是[第 01 章：先看全貌](../harness-extend/01-overview/)），再回來學 OpenCode 的設定檔位置與實作，會更容易理解為什麼這樣設計。
+> **先懂觀念再看設定！** 個人規則（Rules）與外部工具（MCP）幾乎是現在所有 AI Harness 共通的擴充機制。建議先花 10 分鐘讀完 [Rules、Skill、MCP、Hook 共通觀念](../harness-extend/README.md)（尤其是[第 01 章：先看全貌](../harness-extend/01-overview/README.md)），再回來學 OpenCode 的設定檔位置與實作，會更容易理解為什麼這樣設計。
 
 ---
 
 ## 開始前：建立本節練習資料夾
 
-先完成[課堂練習準備](../practice/)的工具確認與教材下載，再在**一般終端機**逐行執行：
+先完成[課堂練習準備](../practice/README.md)的工具確認與教材下載，再在**一般終端機**逐行執行：
 
 ```bash
 python3 ~/terminal-ai-course/practice/prepare.py ~/terminal-ai-labs/opencode/04
@@ -214,7 +214,7 @@ API 金鑰也可透過環境變數引用，但需先有真實供應商與金鑰�
 MCP 伺服器可以幫 AI 加上新能力。這裡使用能實際連線的本機檔案伺服器。先在一般終端機執行 `node --version`、`npx --version`，確認已安裝 Node.js；首次下載需要網路。
 
 > [!TIP]
-> 第一次接觸 MCP？建議先看 [第 04 章：MCP 觀念與安全守則](../harness-extend/04-mcp/)，了解為什麼要限制最小存取範圍與留意提示詞風險，再回來做底下的連線實測。
+> 第一次接觸 MCP？建議先看 [第 04 章：MCP 觀念與安全守則](../harness-extend/04-mcp/README.md)，了解為什麼要限制最小存取範圍與留意提示詞風險，再回來做底下的連線實測。
 
 1. 在本章練習資料夾執行 `pwd`，記下完整路徑。
 2. 在 OpenCode 輸入以下提示詞，最後一行貼上剛才的路徑：
@@ -309,4 +309,4 @@ OPENCODE_CONFIG_CONTENT='{"default_agent":"plan"}' opencode --standalone
 
 > 下一站：[05 Skill 配置 →](05-skills.md)
 
-延伸實作｜[用 Rules 或自訂 Skill 讓 agy 指揮 OpenCode，切換上課資料夾並驗收 SDD 成果](../herdr/07-sdd-workflow/)
+延伸實作｜[用 Rules 或自訂 Skill 讓 agy 指揮 OpenCode，切換上課資料夾並驗收 SDD 成果](../herdr/07-sdd-workflow/README.md)

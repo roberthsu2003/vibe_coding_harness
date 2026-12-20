@@ -65,4 +65,4 @@ git status --short
 
 ---
 
-[← 上一頁](03-regression.md) ｜ [課程總目錄](../README.md) ｜ [回到專案首頁 →](../../#教材總覽)
+[← 上一頁](03-regression.md) ｜ [課程總目錄](../README.md) ｜ [回到專案首頁 →](../../README.md#教材總覽)

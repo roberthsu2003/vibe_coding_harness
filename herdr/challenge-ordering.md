@@ -1,6 +1,6 @@
 # 選做挑戰　用中文指揮兩個 AI，做出全班都能用的飲料點單機
 
-[← 第一次派工](06-supervisor-subagent.md)　｜　[學習地圖](README.md)　｜　[卡住了](help.md)　｜　[進階六關 →](practice/)
+[← 第一次派工](06-supervisor-subagent.md)　｜　[學習地圖](README.md)　｜　[卡住了](help.md)　｜　[進階六關 →](practice/README.md)
 
 班上訂了兩杯紅茶、一杯珍奶。正要收錢，同學突然說「我的紅茶不要了！」你按一下「−」，總額應該從 **120 元變成 90 元**。如果畫面還是 120 元，誰會發現？誰來修？
 
@@ -132,8 +132,8 @@
 
 沒有瀏覽器操作權限時，請主管列出未測項目，依上表自己按一次，回報實際結果和測試者。不要把未執行的測試算成通過。
 
-**做到這裡就完成入門課。** 想學怎麼把驗收寫成自動測試，再進入[選修六關](practice/)。
+**做到這裡就完成入門課。** 想學怎麼把驗收寫成自動測試，再進入[選修六關](practice/README.md)。
 
 ---
 
-[← 第一次派工](06-supervisor-subagent.md)　｜　[學習地圖](README.md)　｜　[卡住了](help.md)　｜　[進階六關 →](practice/)
+[← 第一次派工](06-supervisor-subagent.md)　｜　[學習地圖](README.md)　｜　[卡住了](help.md)　｜　[進階六關 →](practice/README.md)

@@ -14,8 +14,8 @@
 | □ 04 | [抓出算錯的帳單](04-scenarios.md) | 能指出錯在哪裡，確認修好後多少錢 |
 | □ 05 | [看懂畫面背後的工作](05-architecture.md) | 能分辨切換、關窗和結束工作的差別 |
 | □ 06 | [第一次派工寫 Markdown 文章](06-supervisor-subagent.md) | 能指出誰派工、誰寫稿、誰驗收 |
-| □ 07 | [用 Rules 或 Skill 帶一堂 SDD 實作課](07-sdd-workflow/) | 能切換上課目錄、派工並驗收 Notebook |
-| 選修 | [進階自學六關](practice/) | 能讀任務卡，驗收兩位助理的成果 |
+| □ 07 | [用 Rules 或 Skill 帶一堂 SDD 實作課](07-sdd-workflow/README.md) | 能切換上課目錄、派工並驗收 Notebook |
+| 選修 | [進階自學六關](practice/README.md) | 能讀任務卡，驗收兩位助理的成果 |
 
 已經能在同一資料夾開兩個 AI？直接到[第 03 章](03-agents.md)。已經會用中文叫出另一個 AI？直接做[第 06 章](06-supervisor-subagent.md)。完成第 06 章就學會了基本派工。想再練自動評分和重寫，可以選做[飲料點單機挑戰](challenge-ordering.md)。
 
@@ -40,5 +40,5 @@
 ## 查資料時再打開
 
 - 桌面版：[工具對照與安裝](desktop.md) · [用 hc 查狀態、讀畫面和做關窗實驗](lab.md) · [Herdr 官網](https://herdr.dev/)
-- AI 入門：[agy](../agy/) · [OpenCode](../opencode/)
+- AI 入門：[agy](../agy/README.md) · [OpenCode](../opencode/README.md)
 - 另一套終端機版（TUI）：[指令](cli.md) · [OpenCode 整合](opencode-integration.md) · [更新紀錄](updates.md)。桌面版課程可跳過這三份文件。

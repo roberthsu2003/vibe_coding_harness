@@ -1,6 +1,6 @@
 # 05　Skill 配置
 
-> ★★ 進階　｜　[← 04 環境配置](04-config.md)　｜　[章節首頁](./)　｜　下一站：[06 AGENTS.md 專案規則 →](06-agents-md.md)
+> ★★ 進階　｜　[← 04 環境配置](04-config.md)　｜　[章節首頁](./README.md)　｜　下一站：[06 AGENTS.md 專案規則 →](06-agents-md.md)
 
 **連續實作**　[05 用 Skill 做第二張卡](lab/README.md#05-用-Skill-做第二張卡)（沿用複習卡專案，與本站獨立練習分開）
 
@@ -9,13 +9,13 @@
 ![Skill 的運作方式](assets/skill-flow.svg)
 
 > [!TIP]
-> **還沒學過 Rules、Skill、MCP、Hook 的分工？** 這四項幾乎是現代所有 AI Harness 的共同語言。建議先看 [Rules、Skill、MCP、Hook 共通觀念](../harness-extend/) 與 [第 03 章：Skill 技能](../harness-extend/03-skills/)，先用寫 Markdown 講義的範例搞懂什麼該放進 Skill，再回來照這站學 OpenCode 的檔案結構與操作。
+> **還沒學過 Rules、Skill、MCP、Hook 的分工？** 這四項幾乎是現代所有 AI Harness 的共同語言。建議先看 [Rules、Skill、MCP、Hook 共通觀念](../harness-extend/README.md) 與 [第 03 章：Skill 技能](../harness-extend/03-skills/README.md)，先用寫 Markdown 講義的範例搞懂什麼該放進 Skill，再回來照這站學 OpenCode 的檔案結構與操作。
 
 ---
 
 ## 開始前：建立本節練習資料夾
 
-先完成[課堂練習準備](../practice/)的工具確認與教材下載，再在**一般終端機**逐行執行：
+先完成[課堂練習準備](../practice/README.md)的工具確認與教材下載，再在**一般終端機**逐行執行：
 
 ```bash
 python3 ~/terminal-ai-course/practice/prepare.py ~/terminal-ai-labs/opencode/05
@@ -354,4 +354,4 @@ Skill 資料夾裡還可以放參考資料或腳本，AI 只有在 `SKILL.md` �
 
 ---
 
-[← 04 環境配置](04-config.md)　｜　[章節首頁](./)　｜　下一站：[06 AGENTS.md 專案規則 →](06-agents-md.md)
+[← 04 環境配置](04-config.md)　｜　[章節首頁](./README.md)　｜　下一站：[06 AGENTS.md 專案規則 →](06-agents-md.md)

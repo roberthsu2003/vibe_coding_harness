@@ -1,6 +1,6 @@
 # 準備篇　用 Herdr Desktop 建立練習環境
 
-[關卡地圖](./)　｜　[第 0 關 →](00-panes/)
+[關卡地圖](./README.md)　｜　[第 0 關 →](00-panes/README.md)
 
 在 **Herdr.app 的本機終端機** 做以下設定。看到 `%` 或 `$` 時輸入 shell 指令，啟動 agy 後才貼中文需求。
 
@@ -20,8 +20,8 @@
 安裝方式：
 
 - Herdr Desktop：見 [01 安裝與啟動](../01-install.md)。
-- agy：見 [Antigravity CLI 教學](../../agy/)。
-- OpenCode：見 [OpenCode 操作指南](../../opencode/)。
+- agy：見 [Antigravity CLI 教學](../../agy/README.md)。
+- OpenCode：見 [OpenCode 操作指南](../../opencode/README.md)。
 - uv：macOS 已有 Homebrew 時可用 `brew install uv`
 - Git、Python：macOS 可用 `brew install git python`。
 
@@ -88,4 +88,4 @@ hc read --lines 60 t7
 
 若有登入或權限提示，先讀清楚再決定。逾時時先看畫面，避免重複派工。兩個終端機的位置不影響派工。
 
-[開始第 0 關 →](00-panes/)
+[開始第 0 關 →](00-panes/README.md)

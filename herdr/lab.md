@@ -54,7 +54,7 @@ hc read t7
 
 ### 1. 在 B 啟動 OpenCode
 
-沿用實驗一的兩個終端機。A 保留 shell，B 用來和 AI 對話。尚未安裝的同學可先看 [OpenCode 教學](../opencode/)。
+沿用實驗一的兩個終端機。A 保留 shell，B 用來和 AI 對話。尚未安裝的同學可先看 [OpenCode 教學](../opencode/README.md)。
 
 在 **B 的 shell** 輸入以下指令。
 
