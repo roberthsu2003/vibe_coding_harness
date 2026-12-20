@@ -89,4 +89,4 @@ python3 -m unittest -v
 
 ---
 
-[← 上一頁：1-2 動手寫規格](../01-sdd/02-hands-on.md)　｜　[📖 課程總目錄](../README.md)　｜　[下一頁：2-2 動手跑 TDD →](02-hands-on.md)
+[← 上一頁：1-3 專案的持續開發與維護](../01-sdd/03-project-maintenance.md)　｜　[📖 課程總目錄](../README.md)　｜　[下一頁：2-2 動手跑 TDD →](02-hands-on.md)
