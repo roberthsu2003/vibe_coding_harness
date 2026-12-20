@@ -2,6 +2,8 @@
 
 > ★★ 進階　｜　[← 04 環境配置](04-config.md)　｜　[章節首頁](./)　｜　下一站：[06 AGENTS.md 專案規則 →](06-agents-md.md)
 
+**連續實作**　[05 用 Skill 做第二張卡](lab/README.md#05-用-Skill-做第二張卡)（沿用複習卡專案，與本站獨立練習分開）
+
 **這一站你會學到**：Skill 的「區域 vs 全域」差異、如何取得並使用**外部 Skill**、如何從零建立**自訂 Skill**，以及怎麼測試、停用與刪除 Skill。
 
 ![Skill 的運作方式](assets/skill-flow.svg)

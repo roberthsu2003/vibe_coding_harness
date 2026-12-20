@@ -1,0 +1,8 @@
+{
+  "commands": {
+    "recall": {
+      "description": "從筆記出一道自測題",
+      "template": "只讀 $ARGUMENTS，依原文出一道繁體中文簡答題。只顯示問題，等我回答再批改。"
+    }
+  }
+}
