@@ -89,4 +89,4 @@ python3 -m unittest -v
 
 ---
 
-[← 上一頁：1-3 專案的持續開發與維護](../01-sdd/03-project-maintenance.md)　｜　[📖 課程總目錄](../README.md)　｜　[下一頁：2-2 動手跑 TDD →](02-hands-on.md)
+[← 上一頁：1-3 截止日期與整體驗收](../01-sdd/03-02-deadline.md)　｜　[📖 課程總目錄](../README.md)　｜　[下一頁：2-2 動手跑 TDD →](02-hands-on.md)
