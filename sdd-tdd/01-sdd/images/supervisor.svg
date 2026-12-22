@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font:20px system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;text-anchor:middle;fill:#143451}</style>
+<path d="M160 85H800 M800 85V165H160V200 M480 165V200 M800 165V200" fill="none" stroke="#456788" stroke-width="3"/>
+<rect x="25" y="35" width="270" height="100" rx="15" fill="#e5f0fd"/><text x="160" y="78" style="font-weight:700">主管整理需求</text><text x="160" y="111">主索引與子規格</text>
+<rect x="345" y="35" width="270" height="100" rx="15" fill="#e5f0fd"/><text x="480" y="78" style="font-weight:700">主管編列 P1.1</text><text x="480" y="111">計畫與任務清單</text>
+<rect x="665" y="35" width="270" height="100" rx="15" fill="#e5f0fd"/><text x="800" y="78" style="font-weight:700">OpenCode 實作</text><text x="800" y="111">主管重跑測試並評分</text>
+<rect x="25" y="200" width="270" height="100" rx="15" fill="#dcf6ec"/><text x="160" y="243" style="font-weight:700">達 90 分且符合規格</text><text x="160" y="276">同步勾選並通知</text>
+<rect x="345" y="200" width="270" height="100" rx="15" fill="#fff1d4"/><text x="480" y="243" style="font-weight:700">前兩次未滿 90 分</text><text x="480" y="276">列出差異，退回重做</text>
+<rect x="665" y="200" width="270" height="100" rx="15" fill="#ffe7e4"/><text x="800" y="243" style="font-weight:700">第三次仍未滿 90 分</text><text x="800" y="276">主管接手並重新驗收</text>
+<path d="M314 76l12 9 -12 9" fill="#456788"/><path d="M634 76l12 9 -12 9" fill="#456788"/><path d="M151 188h18l-9 12" fill="#456788"/><path d="M471 188h18l-9 12" fill="#456788"/><path d="M791 188h18l-9 12" fill="#456788"/></svg>
