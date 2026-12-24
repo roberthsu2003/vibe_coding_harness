@@ -1,0 +1,38 @@
+<svg width="100%" height="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 362" font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6B7280"/></marker></defs>
+  <rect x="0" y="0" width="810" height="362" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="30" y="40" font-size="18" fill="#111827" font-weight="700">一張圖判斷該用哪一類框架</text>
+  <rect x="30" y="64" width="160" height="268" rx="12" fill="#F3F4F6" stroke="#E5E7EB" stroke-width="1.5"/>
+  <text x="110" y="194.0" font-size="15" fill="#111827" font-weight="700" text-anchor="middle">你想要的</text>
+  <text x="110" y="216.0" font-size="15" fill="#111827" font-weight="700" text-anchor="middle">效果是…</text>
+  <path d="M190 198.0C215 198.0 210 86 232 86" fill="none" stroke="#E5E7EB" stroke-width="2"/>
+  <rect x="234" y="64" width="370" height="44" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <text x="252" y="91" font-size="13.5" fill="#111827">大量會動的圖形、手繪感，或讓使用者可以編輯</text>
+  <path d="M606 86H636" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#m)"/>
+  <rect x="640" y="64" width="140" height="44" rx="22" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="710" y="91" font-size="14" fill="#2563EB" font-weight="700" text-anchor="middle">Canvas 2D</text>
+  <path d="M190 198.0C215 198.0 210 142 232 142" fill="none" stroke="#E5E7EB" stroke-width="2"/>
+  <rect x="234" y="120" width="370" height="44" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <text x="252" y="147" font-size="13.5" fill="#111827">有深度、可以旋轉、有光影材質</text>
+  <path d="M606 142H636" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#m)"/>
+  <rect x="640" y="120" width="140" height="44" rx="22" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="710" y="147" font-size="14" fill="#7C3AED" font-weight="700" text-anchor="middle">3D / WebGL</text>
+  <path d="M190 198.0C215 198.0 210 198 232 198" fill="none" stroke="#E5E7EB" stroke-width="2"/>
+  <rect x="234" y="176" width="370" height="44" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <text x="252" y="203" font-size="13.5" fill="#111827">元素依序登場，像影片剪輯一樣有節奏</text>
+  <path d="M606 198H636" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#m)"/>
+  <rect x="640" y="176" width="140" height="44" rx="22" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="710" y="203" font-size="14" fill="#D97706" font-weight="700" text-anchor="middle">動畫框架</text>
+  <path d="M190 198.0C215 198.0 210 254 232 254" fill="none" stroke="#E5E7EB" stroke-width="2"/>
+  <rect x="234" y="232" width="370" height="44" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <text x="252" y="259" font-size="13.5" fill="#111827">把數字變成圖表</text>
+  <path d="M606 254H636" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#m)"/>
+  <rect x="640" y="232" width="140" height="44" rx="22" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="710" y="259" font-size="14" fill="#16A34A" font-weight="700" text-anchor="middle">資料視覺化</text>
+  <path d="M190 198.0C215 198.0 210 310 232 310" fill="none" stroke="#E5E7EB" stroke-width="2"/>
+  <rect x="234" y="288" width="370" height="44" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <text x="252" y="315" font-size="13.5" fill="#111827">使用者往下捲動時，畫面跟著「演出」</text>
+  <path d="M606 310H636" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#m)"/>
+  <rect x="640" y="288" width="140" height="44" rx="22" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.5"/>
+  <text x="710" y="315" font-size="14" fill="#DB2777" font-weight="700" text-anchor="middle">捲動互動</text>
+</svg>
