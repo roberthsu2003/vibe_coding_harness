@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" font-family="system-ui, -apple-system, &quot;Noto Sans TC&quot;, &quot;PingFang TC&quot;, &quot;Microsoft JhengHei&quot;, sans-serif" role="img">
+  <title>說明網站的五個段落，各配一種做法</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4f665f"/></marker></defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <text x="600.0" y="56" font-size="30" font-weight="800" fill="#16322b" text-anchor="middle">說明網站的五個段落，各配一種做法</text>
+  <text x="150" y="112" font-size="20" fill="#4f665f" text-anchor="middle">網站段落</text>
+  <text x="505" y="112" font-size="20" fill="#4f665f" text-anchor="middle">讀者想問</text>
+  <text x="945" y="112" font-size="20" fill="#4f665f" text-anchor="middle">首選做法</text>
+  <rect x="50" y="132" width="200" height="80" rx="8" fill="#fff0bd" stroke="#c9d6d0" stroke-width="2"/>
+  <text x="150.0" y="179.0" font-size="22" font-weight="800" fill="#16322b" text-anchor="middle">開場</text>
+  <path d="M252 172H296" fill="none" stroke="#4f665f" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="300" y="132" width="410" height="80" rx="8" fill="#f4f7f5" stroke="#c9d6d0" stroke-width="2"/>
+  <text x="505.0" y="179.0" font-size="22" font-weight="800" fill="#16322b" text-anchor="middle">這個專案是什麼？</text>
+  <path d="M712 172H746" fill="none" stroke="#4f665f" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="750" y="132" width="400" height="80" rx="8" fill="#dff0e8" stroke="#c9d6d0" stroke-width="2"/>
+  <text x="950.0" y="164.0" font-size="22" font-weight="800" fill="#16322b" text-anchor="middle">GSAP</text>
+  <text x="950.0" y="194.0" font-size="18" font-weight="400" fill="#16322b" text-anchor="middle">標題與重點依序登場</text>
+  <rect x="50" y="232" width="200" height="80" rx="8" fill="#fff0bd" stroke="#c9d6d0" stroke-width="2"/>
+  <text x="150.0" y="279.0" font-size="22" font-weight="800" fill="#16322b" text-anchor="middle">故事</text>
+  <path d="M252 272H296" fill="none" stroke="#4f665f" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="300" y="232" width="410" height="80" rx="8" fill="#f4f7f5" stroke="#c9d6d0" stroke-width="2"/>
+  <text x="505.0" y="279.0" font-size="22" font-weight="800" fill="#16322b" text-anchor="middle">為什麼要做？遇過什麼問題？</text>
+  <path d="M712 272H746" fill="none" stroke="#4f665f" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="750" y="232" width="400" height="80" rx="8" fill="#dff0e8" stroke="#c9d6d0" stroke-width="2"/>
+  <text x="950.0" y="264.0" font-size="22" font-weight="800" fill="#16322b" text-anchor="middle">ScrollTrigger</text>
+  <text x="950.0" y="294.0" font-size="18" font-weight="400" fill="#16322b" text-anchor="middle">捲到哪裡，說到哪裡</text>
+  <rect x="50" y="332" width="200" height="80" rx="8" fill="#fff0bd" stroke="#c9d6d0" stroke-width="2"/>
+  <text x="150.0" y="379.0" font-size="22" font-weight="800" fill="#16322b" text-anchor="middle">架構</text>
+  <path d="M252 372H296" fill="none" stroke="#4f665f" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="300" y="332" width="410" height="80" rx="8" fill="#f4f7f5" stroke="#c9d6d0" stroke-width="2"/>
+  <text x="505.0" y="379.0" font-size="22" font-weight="800" fill="#16322b" text-anchor="middle">資料怎麼走？</text>
+  <path d="M712 372H746" fill="none" stroke="#4f665f" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="750" y="332" width="400" height="80" rx="8" fill="#dff0e8" stroke="#c9d6d0" stroke-width="2"/>
+  <text x="950.0" y="364.0" font-size="22" font-weight="800" fill="#16322b" text-anchor="middle">SVG + GSAP</text>
+  <text x="950.0" y="394.0" font-size="18" font-weight="400" fill="#16322b" text-anchor="middle">一步一步點亮</text>
+  <rect x="50" y="432" width="200" height="80" rx="8" fill="#fff0bd" stroke="#c9d6d0" stroke-width="2"/>
+  <text x="150.0" y="479.0" font-size="22" font-weight="800" fill="#16322b" text-anchor="middle">成果</text>
+  <path d="M252 472H296" fill="none" stroke="#4f665f" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="300" y="432" width="410" height="80" rx="8" fill="#f4f7f5" stroke="#c9d6d0" stroke-width="2"/>
+  <text x="505.0" y="479.0" font-size="22" font-weight="800" fill="#16322b" text-anchor="middle">有什麼證據？</text>
+  <path d="M712 472H746" fill="none" stroke="#4f665f" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="750" y="432" width="400" height="80" rx="8" fill="#dff0e8" stroke="#c9d6d0" stroke-width="2"/>
+  <text x="950.0" y="464.0" font-size="22" font-weight="800" fill="#16322b" text-anchor="middle">Chart.js</text>
+  <text x="950.0" y="494.0" font-size="18" font-weight="400" fill="#16322b" text-anchor="middle">數字變成圖表</text>
+  <rect x="50" y="532" width="200" height="80" rx="8" fill="#fff0bd" stroke="#c9d6d0" stroke-width="2"/>
+  <text x="150.0" y="579.0" font-size="22" font-weight="800" fill="#16322b" text-anchor="middle">操作</text>
+  <path d="M252 572H296" fill="none" stroke="#4f665f" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="300" y="532" width="410" height="80" rx="8" fill="#f4f7f5" stroke="#c9d6d0" stroke-width="2"/>
+  <text x="505.0" y="579.0" font-size="22" font-weight="800" fill="#16322b" text-anchor="middle">實際用起來如何？</text>
+  <path d="M712 572H746" fill="none" stroke="#4f665f" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="750" y="532" width="400" height="80" rx="8" fill="#fbe3e1" stroke="#c9d6d0" stroke-width="2"/>
+  <text x="950.0" y="564.0" font-size="22" font-weight="800" fill="#16322b" text-anchor="middle">真實畫面或輸出</text>
+  <text x="950.0" y="594.0" font-size="18" font-weight="400" fill="#16322b" text-anchor="middle">不用動畫假裝</text>
+
+</svg>

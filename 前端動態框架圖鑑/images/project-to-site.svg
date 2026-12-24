@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" font-family="system-ui, -apple-system, &quot;Noto Sans TC&quot;, &quot;PingFang TC&quot;, &quot;Microsoft JhengHei&quot;, sans-serif" role="img">
+  <title>從做完專案，到做出說明網站</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4f665f"/></marker></defs>
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <text x="600.0" y="56" font-size="30" font-weight="800" fill="#16322b" text-anchor="middle">從做完專案，到做出說明網站</text>
+  <rect x="40" y="130" width="196" height="120" rx="8" fill="#f4f7f5" stroke="#c9d6d0" stroke-width="2"/>
+  <text x="138.0" y="182.0" font-size="22" font-weight="800" fill="#16322b" text-anchor="middle">做完的專案</text>
+  <text x="138.0" y="212.0" font-size="18" font-weight="400" fill="#16322b" text-anchor="middle">程式、規格、測試</text>
+  <path d="M238 190H265" fill="none" stroke="#4f665f" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="268" y="130" width="196" height="120" rx="8" fill="#fff0bd" stroke="#c9d6d0" stroke-width="2"/>
+  <text x="366.0" y="182.0" font-size="22" font-weight="800" fill="#16322b" text-anchor="middle">整理事實</text>
+  <text x="366.0" y="212.0" font-size="18" font-weight="400" fill="#16322b" text-anchor="middle">AI 讀專案，你核對</text>
+  <path d="M466 190H493" fill="none" stroke="#4f665f" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="496" y="130" width="196" height="120" rx="8" fill="#dff0e8" stroke="#c9d6d0" stroke-width="2"/>
+  <text x="594.0" y="182.0" font-size="22" font-weight="800" fill="#16322b" text-anchor="middle">選框架</text>
+  <text x="594.0" y="212.0" font-size="18" font-weight="400" fill="#16322b" text-anchor="middle">一段內容配一種</text>
+  <path d="M694 190H721" fill="none" stroke="#4f665f" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="724" y="130" width="196" height="120" rx="8" fill="#dff0e8" stroke="#c9d6d0" stroke-width="2"/>
+  <text x="822.0" y="182.0" font-size="22" font-weight="800" fill="#16322b" text-anchor="middle">逐段組合</text>
+  <text x="822.0" y="212.0" font-size="18" font-weight="400" fill="#16322b" text-anchor="middle">做一段，看一段</text>
+  <path d="M922 190H949" fill="none" stroke="#4f665f" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="952" y="130" width="196" height="120" rx="8" fill="#fff0bd" stroke="#c9d6d0" stroke-width="2"/>
+  <text x="1050.0" y="182.0" font-size="22" font-weight="800" fill="#16322b" text-anchor="middle">驗收與發布</text>
+  <text x="1050.0" y="212.0" font-size="18" font-weight="400" fill="#16322b" text-anchor="middle">內容、手機、動態</text>
+  <path d="M1050 252V320H366V256" fill="none" stroke="#4f665f" stroke-width="3" marker-end="url(#a)" stroke-dasharray="8 7"/>
+  <text x="708" y="352" font-size="20" fill="#4f665f" text-anchor="middle">內容和專案對不上，就回到事實重新核對</text>
+
+</svg>

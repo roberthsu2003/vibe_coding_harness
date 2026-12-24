@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>學生成績管理系統｜專案說明</title>
+<meta name="description" content="把全班分數轉成等級與報表的 Python 小專案，用測試守住每一次規則修改。">
+<style>
+:root{
+  --paper:#f4f7f5; --sheet:#fff; --ink:#16322b; --muted:#4f665f; --line:#c9d6d0;
+  --pass:#1d7a5a; --fail:#c8322b; --mark:#ffe08a;
+  --sans:system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans TC","PingFang TC",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.8 var(--sans)}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.9rem,6.5vw,4.6rem);line-height:1.2;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.3;font-weight:800;text-wrap:balance}
+h3{font-size:1.3rem;line-height:1.5}
+.lead{max-width:38em;margin-top:16px;color:var(--muted)}
+code{font-family:var(--mono);font-size:.92em}
+a{color:var(--pass)}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 20px;border:2px solid var(--ink);border-radius:6px;background:var(--sheet);color:var(--ink);cursor:pointer}
+button:hover,button[aria-pressed=true]{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--pass);outline-offset:3px}
+
+/* 開場 */
+.hero{min-height:92vh;min-height:92svh;display:flex;align-items:center;padding:56px 0}
+.hero .lead{font-size:1.2rem}
+.sheet{margin-top:40px;background:var(--sheet);border:1px solid var(--line);max-width:640px}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding:12px 20px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0;color:var(--muted);font-size:.95rem}
+.row b{font-size:1.4rem;line-height:1.3;color:var(--fail)}
+.num{font-variant-numeric:tabular-nums}
+
+/* 故事：右側畫面固定，左側文字捲動 */
+.story{background:var(--sheet);border-block:1px solid var(--line)}
+.scrolly{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:24px}
+.step{min-height:80vh;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.board{position:sticky;top:12vh;align-self:start;padding:24px;background:var(--paper);border:1px solid var(--line)}
+.board pre{margin:0 0 20px;padding:12px 14px;background:var(--sheet);border:1px solid var(--line);font:.95rem/1.7 var(--mono);white-space:pre-wrap}
+.board pre mark{background:var(--mark);color:inherit;padding:0 4px}
+.group{margin-top:14px}
+.group p{font:.88rem/1.6 var(--mono);color:var(--muted)}
+.tests{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.test{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;line-height:1;color:#fff;background:var(--pass)}
+.test::before{content:"✓"}
+.test.fail{background:var(--fail)} .test.fail::before{content:"✕"}
+.test.idle{background:transparent;border:2px solid var(--line)} .test.idle::before{content:""}
+.status{margin-top:20px;font-size:1.3rem;font-weight:800}
+
+/* 架構 */
+.flow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:32px}
+.flow svg{width:100%;height:auto;display:block}
+.node rect{fill:var(--sheet);stroke:var(--line);stroke-width:2}
+.node.on rect{stroke:var(--ink);stroke-width:4;fill:var(--mark)}
+.node text{fill:var(--ink);text-anchor:middle;font-family:var(--sans);font-size:19px}
+.node .name{font-weight:800;font-size:22px}
+.flow .explain{min-height:9em}
+.explain p{margin-top:8px}
+
+/* 成果 */
+.results{background:var(--sheet);border-block:1px solid var(--line)}
+.chart{position:relative;height:340px;margin-top:32px}
+.scroll-x{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:12px}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+details{margin-top:20px} summary{cursor:pointer;font-weight:700;padding:8px 0}
+
+/* 操作 */
+.switch{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 16px}
+.output{margin:0;padding:20px 24px;background:var(--ink);color:#eef6f2;font:1rem/1.9 var(--mono);overflow-x:auto;max-width:640px}
+.output mark{background:var(--mark);color:var(--ink);padding:0 6px}
+footer{padding:48px 0 72px;border-top:1px solid var(--line)}
+
+@media (max-width:760px){
+  section{padding:64px 0}
+  .scrolly{grid-template-columns:1fr;gap:0}
+  .board{order:-1;top:0;margin:0 -24px;padding:14px 24px;border-inline:0;z-index:1}
+  .board pre{margin-bottom:8px;padding:8px 10px;font-size:.85rem}
+  .group{margin-top:6px;display:grid;grid-template-columns:7.6em 1fr;align-items:center}
+  .group p{font-size:.78rem}
+  .tests{gap:4px;margin:0}
+  .test{width:22px;height:22px;font-size:.75rem}
+  .status{margin-top:8px;font-size:1.05rem}
+  .step{min-height:75vh}
+  .flow{grid-template-columns:1fr;gap:24px}
+  .chart{height:280px}
+}
+/* 沒有動態時：文字正常排列，不留捲動用的空白 */
+.static .step{min-height:0;padding:20px 0}
+.static .board{position:static}
+</style>
+</head>
+<body class="static">
+<main>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>改了評分規則，<br>舊成績單還印得對嗎？</h1>
+    <p class="lead">學生成績管理系統把全班分數轉成等級，再匯出試算表能讀的報表。規則改過之後，上學期的成績單仍能照舊制重印。</p>
+    <div class="sheet" role="table" aria-label="新舊制等級對照">
+      <div class="row" role="row"><span role="columnheader">分數</span><span role="columnheader">上學期</span><span role="columnheader">本學期</span></div>
+      <div class="row num" role="row"><span role="cell">95</span><span role="cell">A</span><b role="cell">A+</b></div>
+      <div class="row num" role="row"><span role="cell">94</span><span role="cell">A</span><span role="cell">A</span></div>
+      <div class="row num" role="row"><span role="cell">空白</span><span role="cell">未評分</span><span role="cell">未評分</span></div>
+      <div class="row num" role="row"><span role="cell">0</span><span role="cell">F</span><span role="cell">F</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="story">
+  <div class="wrap">
+    <h2>只改一行，四個測試失敗</h2>
+    <p class="lead">右邊每個圓點都是 v1.4 的一項測試。往下捲，看一行錯誤會影響到哪裡。</p>
+    <div class="scrolly">
+      <div>
+        <div class="step" data-state="ok"><h3>原本一切正常</h3><p>評分、名冊、報表各有測試，共 18 項，全部通過。</p></div>
+        <div class="step" data-state="single"><h3>有人把 A+ 改成 A</h3><p>只跑「空白不等於零分」這一項，結果通過。看起來沒事，其實另外 17 項還沒有檢查。</p></div>
+        <div class="step" data-state="broken"><h3>跑完整套，問題現形</h3><p>4 項失敗，分布在三個檔案。名冊和報表的程式都沒改，但測試資料裡都有人考 95 分，用的是同一條規則。</p></div>
+        <div class="step" data-state="fixed"><h3>復原後，再除去隱患</h3><p>復原那一行，18 項重新通過。v1.5 接著讓報表直接沿用名冊的評分邏輯，同樣的判斷不再寫兩次。</p></div>
+      </div>
+      <div class="board">
+        <pre id="code">95 分以上 → <mark>A+</mark></pre>
+        <div class="group"><p>test_grade.py</p><div class="tests" data-n="12" data-fail="3,4"></div></div>
+        <div class="group"><p>test_students.py</p><div class="tests" data-n="4" data-fail="3" data-single="0"></div></div>
+        <div class="group"><p>test_report.py</p><div class="tests" data-n="2" data-fail="0"></div></div>
+        <p class="status" id="status" aria-live="polite">18 項通過</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>跟著一筆成績走一趟</h2>
+    <p class="lead">三個檔案各做一件事。分數門檻只寫在 grade.py，要調整門檻就只改那裡。</p>
+    <div class="flow">
+      <svg viewBox="0 0 560 440" role="img" aria-label="資料流程：名冊交給 report.py，再交給 students.py，由 grade.py 換算等級，最後回到 report.py 輸出 CSV 報表">
+        <g fill="none" stroke="#4f665f" stroke-width="3">
+          <path d="M230 65H330M440 110V170M440 270V330M330 90L230 200"/>
+        </g>
+        <g class="node" id="n-in"><rect x="10" y="15" width="220" height="95" rx="6"/><text class="name" x="120" y="55">名冊</text><text x="120" y="85">陳同學，95 分</text></g>
+        <g class="node" id="n-report"><rect x="330" y="15" width="220" height="95" rx="6"/><text class="name" x="440" y="55">report.py</text><text x="440" y="85">產生報表</text></g>
+        <g class="node" id="n-students"><rect x="330" y="172" width="220" height="95" rx="6"/><text class="name" x="440" y="212">students.py</text><text x="440" y="242">處理空白與學期</text></g>
+        <g class="node" id="n-grade"><rect x="330" y="330" width="220" height="95" rx="6"/><text class="name" x="440" y="370">grade.py</text><text x="440" y="400">分數換成等級</text></g>
+        <g class="node" id="n-out"><rect x="10" y="172" width="220" height="95" rx="6"/><text class="name" x="120" y="212">CSV 報表</text><text x="120" y="242">陳同學，A+</text></g>
+        <circle id="token" cx="120" cy="110" r="12" fill="#c8322b" stroke="#fff" stroke-width="3"/>
+      </svg>
+      <div>
+        <div class="explain" aria-live="polite"><h3 id="flow-title">從名冊開始</h3><p id="flow-text">老師交出一份名冊，每筆資料是姓名和分數。</p></div>
+        <button id="next" type="button">下一步</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="results">
+  <div class="wrap">
+    <h2>七個版本，測試從 10 項增加到 20 項</h2>
+    <p class="lead">每次改變行為，都先補上測試。v1.5 只整理程式、沒有新增行為，所以測試數不變。</p>
+    <div class="chart" id="chart-box" hidden><canvas id="chart" role="img" aria-label="各版本測試數：10、12、15、16、18、18、20"></canvas></div>
+    <details id="data" open>
+      <summary>各版本改了什麼</summary>
+      <div class="scroll-x"><table>
+        <thead><tr><th>版本</th><th>測試數</th><th>改了什麼</th></tr></thead>
+        <tbody>
+          <tr><td>v1.0</td><td>10</td><td>單筆評分</td></tr>
+          <tr><td>v1.1</td><td>12</td><td>新增 A+</td></tr>
+          <tr><td>v1.2</td><td>15</td><td>支援全班名冊</td></tr>
+          <tr><td>v1.3</td><td>16</td><td>空白顯示未評分</td></tr>
+          <tr><td>v1.4</td><td>18</td><td>匯出 CSV</td></tr>
+          <tr><td>v1.5</td><td>18</td><td>移除重複的判斷</td></tr>
+          <tr><td>v2.0</td><td>20</td><td>支援兩個學期的規則</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>同一份名冊，兩個學期的報表</h2>
+    <p class="lead">以下是 v2.0 實際執行後的輸出，按鈕只切換這兩份結果，不會在網頁上重新計算。名冊為虛構資料。</p>
+    <div class="switch">
+      <button type="button" data-term="previous" aria-pressed="false">上學期</button>
+      <button type="button" data-term="current" aria-pressed="true">本學期</button>
+    </div>
+    <pre class="output" id="output" aria-live="polite">姓名,等級
+"陳,小明",<mark>A+</mark>
+林,A
+張,<mark>A+</mark>
+李,未評分
+王,F</pre>
+    <p class="lead">五位學生的分數依序是 95、94、100、空白、0。姓名裡的逗號也能正確保留。</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p><strong>目前的限制：</strong>只支援兩套學期規則，也沒有儲存資料的功能。</p>
+  <p>內容依據「終端機 AI 開發入門」SDD 與 TDD 教材第 05 章。</p>
+</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canMove = Boolean(window.gsap && window.ScrollTrigger) && !reduced;
+
+/* 測試圓點 */
+$$('.tests').forEach((box) => {
+  const fails = box.dataset.fail.split(',').map(Number);
+  for (let i = 0; i < Number(box.dataset.n); i++) {
+    const dot = document.createElement('span');
+    dot.className = 'test';
+    dot.setAttribute('aria-hidden', 'true');
+    if (fails.includes(i)) dot.dataset.breaks = '1';
+    if (box.dataset.single === String(i)) dot.dataset.single = '1';
+    box.append(dot);
+  }
+});
+const states = {
+  ok:     { grade: 'A+', text: '18 項通過' },
+  single: { grade: 'A',  text: '1 項通過，17 項沒檢查' },
+  broken: { grade: 'A',  text: '14 項通過，4 項失敗' },
+  fixed:  { grade: 'A+', text: '18 項通過' },
+};
+function showState(name) {
+  $('#code mark').textContent = states[name].grade;
+  $('#status').textContent = states[name].text;
+  $$('.test').forEach((dot) => {
+    dot.classList.toggle('fail', name === 'broken' && Boolean(dot.dataset.breaks));
+    dot.classList.toggle('idle', name === 'single' && !dot.dataset.single);
+  });
+  if (canMove && name === 'broken') {
+    gsap.fromTo('.test.fail', { scale: 1.7 }, { scale: 1, duration: .5, stagger: .1, ease: 'back.out(2)', overwrite: true });
+  }
+}
+
+/* 資料流程 */
+const flow = [
+  ['in', 120, 110, '從名冊開始', '老師交出一份名冊，每筆資料是姓名和分數。'],
+  ['report', 440, 110, '報表收到名冊', 'report.py 負責排成表格。它不自己判斷等級，而是交給 students.py。'],
+  ['students', 440, 172, '先看是不是空白', '95 分不是空白，所以繼續換算。如果是空白，這裡就會標成「未評分」。'],
+  ['grade', 440, 330, '換算等級', 'grade.py 由高到低比對門檻，95 分對應 A+。'],
+  ['students', 440, 267, '再看是哪個學期', '本學期維持 A+。如果要重印上學期，這裡會還原成 A。'],
+  ['report', 330, 90, '帶著結果回到報表', 'report.py 收到「陳同學，A+」，寫進表格。'],
+  ['out', 230, 200, '完成', '輸出成 CSV 檔案內容，試算表可以直接讀取。'],
+];
+let at = 0;
+function showFlow(i) {
+  const [id, cx, cy, title, text] = flow[i];
+  $$('.node').forEach((n) => n.classList.toggle('on', n.id === 'n-' + id));
+  $('#flow-title').textContent = title;
+  $('#flow-text').textContent = text;
+  $('#next').textContent = i === flow.length - 1 ? '從頭再看' : '下一步';
+  if (canMove) gsap.to('#token', { attr: { cx, cy }, duration: .6, ease: 'power2.inOut', overwrite: true });
+  else { $('#token').setAttribute('cx', cx); $('#token').setAttribute('cy', cy); }
+}
+$('#next').addEventListener('click', () => { at = (at + 1) % flow.length; showFlow(at); });
+showFlow(0);
+
+/* 兩個學期的實際輸出 */
+const outputs = {
+  current:  '姓名,等級\n"陳,小明",<mark>A+</mark>\n林,A\n張,<mark>A+</mark>\n李,未評分\n王,F',
+  previous: '姓名,等級\n"陳,小明",<mark>A</mark>\n林,A\n張,<mark>A</mark>\n李,未評分\n王,F',
+};
+$$('[data-term]').forEach((btn) => btn.addEventListener('click', () => {
+  $$('[data-term]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+  $('#output').innerHTML = outputs[btn.dataset.term];
+}));
+
+/* 圖表：載入失敗時，保留展開的表格 */
+if (window.Chart) {
+  $('#chart-box').hidden = false;
+  $('#data').open = false;
+  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+  Chart.defaults.font.size = 14;
+  Chart.defaults.color = '#4f665f';
+  new Chart($('#chart'), {
+    type: 'bar',
+    data: {
+      labels: ['v1.0', 'v1.1', 'v1.2', 'v1.3', 'v1.4', 'v1.5', 'v2.0'],
+      datasets: [{ label: '測試數', data: [10, 12, 15, 16, 18, 18, 20], backgroundColor: '#1d7a5a', maxBarThickness: 64 }],
+    },
+    options: {
+      maintainAspectRatio: false,
+      animation: reduced ? false : { duration: 700 },
+      plugins: { legend: { display: false } },
+      scales: { x: { grid: { display: false } }, y: { beginAtZero: true, title: { display: true, text: '測試數（項）' } } },
+    },
+  });
+}
+
+/* 動態：函式庫載入成功，而且使用者沒有要求減少動態，才啟用 */
+if (canMove) {
+  document.body.classList.remove('static');
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.timeline({ defaults: { duration: .6, ease: 'power3.out' } })
+    .from('.hero h1, .hero .lead', { y: 24, opacity: 0, stagger: .12 })
+    .from('.sheet .row', { opacity: 0, x: -20, stagger: .1 }, '-=.2')
+    .from('.sheet b', { scale: 2.2, opacity: 0, duration: .45, ease: 'back.out(2)' });
+  $$('.step').forEach((step) => ScrollTrigger.create({
+    trigger: step, start: 'top 60%', end: 'bottom 60%',
+    onToggle: (self) => { if (self.isActive) showState(step.dataset.state); },
+  }));
+  addEventListener('load', () => ScrollTrigger.refresh());
+} else {
+  showState('broken');
+}
+</script>
+</body>
+</html>

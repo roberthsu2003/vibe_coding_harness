@@ -35,6 +35,7 @@
 | | [Glow](glow/README.md) | 在終端機裡閱讀排版好的 Markdown 文件 | 4 站 |
 | **開發方法** | [SDD 與 TDD 開發方式](sdd-tdd/README.md) | 從需求釐清、測試與 GitHub Spec Kit 到維護既有專案，實作七個版本的學生成績系統 | 5 章（15 頁） |
 | **擴充 Harness** | [Rules、Skill、MCP、Permissions、Hook](harness-extend/README.md) | 以寫 Markdown 講義為例，分清五種擴充與權限控制機制的時機與分工，組成可分享的講義寫作助手 | 7 章（17 頁） |
+| **說明成果** | [用動態網站說明你的專案](前端動態框架圖鑑/README.md) | 整理專案事實，依情境選用 GSAP、ScrollTrigger、Chart.js 等框架，做出專案說明網站 | 6 頁＋附錄 |
 
 
 > [!IMPORTANT]
