@@ -76,7 +76,22 @@ glow -s tokyo-night -p README.md
 | Pink | `glow -s pink README.md` | 粉紅色系 |
 | ASCII | `glow -s ascii README.md` | 極簡純文字 |
 
-### 把喜歡的主題設為預設值
+### 請人工智慧（AI）幫你設定預設主題
+
+選好配色後，把下方的 **提示詞（Prompt）** 貼給能操作你電腦的 AI 助手，例如 Codex。喜歡 Tokyo Night 可以直接複製。想換成其他主題，只要把第一行的 `tokyo-night` 換成上表中 `-s` 後面的名稱，例如 `dracula`。
+
+```text
+請幫我把這台電腦上 Glow 的預設主題設為 tokyo-night。
+先用 glow --help 確認設定檔路徑，再檢查目前的設定。
+只新增或更新最外層的 style 欄位，保留其他設定與註解。
+如果設定檔不存在，請在預設位置建立它。
+完成後，請用 glow README.md 驗證，不要加 -s。
+請告訴我設定檔位置、修改前後的主題，以及如何還原。
+```
+
+完成後，自己執行一次 `glow README.md`，看看配色是否和剛才預覽的一樣。確認後就可以前往 [第 02 章](02-reading.md)。
+
+### 手動設定預設主題
 
 執行 `glow config` 開啟設定檔。找到 `style: "auto"`，將這一行改成你選的主題。以下以 Tokyo Night 為例，若喜歡 Dracula，就填入 `style: "dracula"`。若沒有 `style`，就在最外層新增一行。
 
