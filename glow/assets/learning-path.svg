@@ -35,8 +35,8 @@
   </g>
   <text x="90" y="197" class="num" text-anchor="middle">01</text>
   <text x="90" y="250" class="name" text-anchor="middle">安裝與第一次使用</text>
-  <text x="90" y="270" class="desc" text-anchor="middle">裝好 Glow</text>
-  <text x="90" y="287" class="desc" text-anchor="middle">讀第一份文件</text>
+  <text x="90" y="270" class="desc" text-anchor="middle">安裝並試讀</text>
+  <text x="90" y="287" class="desc" text-anchor="middle">選擇預設主題</text>
   <text x="350" y="197" class="num" text-anchor="middle">02</text>
   <text x="350" y="250" class="name" text-anchor="middle">四種閱讀方式</text>
   <text x="350" y="270" class="desc" text-anchor="middle">分頁、直接輸出</text>
@@ -46,8 +46,8 @@
   <text x="610" y="270" class="desc" text-anchor="middle">檢閱 AI 寫的文件</text>
   <text x="610" y="287" class="desc" text-anchor="middle">與 Herdr 並排</text>
   <text x="870" y="197" class="num" text-anchor="middle">04</text>
-  <text x="870" y="250" class="name" text-anchor="middle">設定與主題</text>
-  <text x="870" y="270" class="desc" text-anchor="middle">glow.yml</text>
-  <text x="870" y="287" class="desc" text-anchor="middle">配色與行寬</text>
+  <text x="870" y="250" class="name" text-anchor="middle">進階設定</text>
+  <text x="870" y="270" class="desc" text-anchor="middle">自訂教材主題</text>
+  <text x="870" y="287" class="desc" text-anchor="middle">分頁與行寬</text>
   <text x="480" y="335" class="desc" text-anchor="middle">遇到問題時查閱：參數速查與疑難排解</text>
 </svg>

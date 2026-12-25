@@ -1,6 +1,6 @@
 # 03　搭配 AI 與 Herdr
 
-> ★★ 進階　｜　[← 02 四種閱讀方式](02-reading.md)　｜　[章節首頁](./README.md)　｜　下一站：[04 設定與主題 →](04-config.md)
+> ★★ 進階　｜　[← 02 四種閱讀方式](02-reading.md)　｜　[章節首頁](./README.md)　｜　下一站：[04 自訂主題與閱讀設定 →](04-config.md)
 
 **這一站你會學到**：檢閱 AI 產出的文件，並讓 Glow 和 AI 並排工作。
 
@@ -61,4 +61,4 @@ git show HEAD~1:README.md | glow -p      # 上上次 commit 的 README
 - [ ] 能用 `glow -p` 檢閱一份 AI 寫的文件
 - [ ] 能把其他指令的輸出接到 `| glow -p`
 
-> 下一站：[04 設定與主題 →](04-config.md)
+> 下一站：[04 自訂主題與閱讀設定 →](04-config.md)

@@ -13,7 +13,7 @@
 | `-p`、`--pager` | 分頁閱讀 | `glow -p README.md` |
 | `-t`、`--tui` | 用瀏覽模式開啟 | `glow -t docs/` |
 | `-w`、`--width` | 每行最多幾個字元（`0` 為不換行） | `glow -w 80 README.md` |
-| `-s`、`--style` | 指定主題名稱或自訂樣式檔路徑，見 [設定與主題](04-config.md)（另支援 `notty`） | `glow -s tokyo-night -p README.md` |
+| `-s`、`--style` | 指定主題名稱或自訂樣式檔路徑，見 [選擇預設主題](01-install.md#4-選擇預設主題) 與 [自訂主題](04-config.md)（另支援 `notty`） | `glow -s tokyo-night -p README.md` |
 | `-a`、`--all` | 瀏覽模式也顯示隱藏檔 | `glow -a` |
 | `-l`、`--line-numbers` | 瀏覽模式顯示行號 | `glow -t -l README.md` |
 | `-n`、`--preserve-new-lines` | 保留原本的換行 | `glow -n notes.md` |
