@@ -1,0 +1,23 @@
+{
+  "document": { "block_prefix": "\n", "block_suffix": "\n", "margin": 2, "color": "#D4DEEF" },
+  "heading": { "block_suffix": "\n", "bold": true, "color": "#91CAFF" },
+  "h1": { "prefix": "  ", "suffix": "  ", "color": "#172135", "background_color": "#A6DDDB" },
+  "h2": { "prefix": "▌ ", "color": "#B8B5FF" },
+  "h3": { "prefix": "◆ ", "color": "#A6DDDB" },
+  "h4": { "prefix": "◇ " },
+  "h5": { "prefix": "· " },
+  "h6": { "prefix": "· " },
+  "strong": { "bold": true, "color": "#FFD580" },
+  "emph": { "italic": true, "color": "#F5BED8" },
+  "code": { "prefix": " ", "suffix": " ", "color": "#AAF0CE", "background_color": "#27354A" },
+  "code_block": { "indent": 2, "theme": "dracula" },
+  "block_quote": { "indent": 1, "indent_token": "│ " },
+  "link": { "underline": true, "color": "#91CAFF" },
+  "link_text": { "bold": true, "color": "#A6DDDB" },
+  "list": { "level_indent": 2 },
+  "item": { "block_prefix": "• " },
+  "enumeration": { "block_suffix": ". " },
+  "task": { "ticked": "☑ ", "unticked": "☐ " },
+  "horizontal_rule": { "format": "────────────\n" },
+  "table": { "center_separator": "┼", "column_separator": "│", "row_separator": "─" }
+}
